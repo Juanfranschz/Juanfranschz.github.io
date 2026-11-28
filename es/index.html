@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-hLEEiw4os5+6cOmSLYb7E/+1AYmoKT/iCRYuwM2C+g8='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; media-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-ty0hrsH72ldv+ecg0x29uuw7Bswq+MOYuYJaL2cUk8s='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; media-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Juan Cedeño Sánchez</title>
@@ -834,6 +834,63 @@ h2{font-size:clamp(34px,5vw,64px)}
 .ouverture .boutons .btn.clair{display:none}
 .ouverture .boutons .btn{width:100%;justify-content:center}
 }
+/* v52 (28/11) */
+.portrait-mini{display:none}
+.coupe-m{display:none}
+/* Matécito (tous formats) : planche plus courte, jus remontés, étiquette remontée, mascotte plus petite */
+.mate-plan{aspect-ratio:10/11}
+.mate-concu.c3{bottom:5%}
+.mate-etiquette{bottom:31%}
+.mate-masc{width:19%;height:auto;right:0;top:-5%}
+@keyframes masc{from{translate:0 18%;rotate:10deg;opacity:0}to{translate:0 0;rotate:0deg;opacity:1}}
+@media(max-width:640px){.mate-masc{width:17%;top:-7%}}
+/* visionneuse : animation d'ouverture */
+dialog[open]{animation:dlg-ouvre .5s cubic-bezier(.22,1,.36,1)}
+dialog[open]::backdrop{animation:dlg-fond .35s ease-out}
+@keyframes dlg-ouvre{from{opacity:0;transform:scale(.9) translateY(14px)}}
+@keyframes dlg-fond{from{opacity:0}}
+@media(prefers-reduced-motion:reduce){dialog[open],dialog[open]::backdrop{animation:none}}
+/* portable : un seul portrait, petit, cliquable ; pas de bouton showreel (le showreel suit) ; titre plus petit ; longs textes coupés en deux */
+@media(max-width:640px){
+.ident::before{content:none}
+.ident{flex-direction:row;align-items:center;gap:16px}
+.portrait-mini{display:block;flex:none;width:112px;height:112px;margin:0;border-radius:50%;overflow:hidden;cursor:zoom-in;box-shadow:0 0 0 3px var(--papier),0 0 0 4px rgba(26,23,20,.14);transition:transform .3s}
+.portrait-mini:active{transform:scale(.96)}
+.portrait-mini img{width:100%;height:100%;object-fit:cover;object-position:50% 18%}
+.portrait-mini:focus-visible{outline:2px solid var(--encre);outline-offset:4px}
+.ouverture .boutons,.ouverture .reel.scene{display:none}
+.ouverture h1{font-size:clamp(25px,7vw,29px);line-height:1.1}
+.ouverture{padding-bottom:40px}
+.coupe-m{display:block;height:.85em}
+.autre{grid-template-columns:minmax(0,1fr)!important;gap:14px}
+}
+/* ordinateur : encore plus compact, tout un peu plus petit */
+@media(min-width:900px){
+section{padding-block:clamp(32px,3.6vw,52px)}
+.chap{padding-block:clamp(34px,3.8vw,56px)}
+.parole{padding-block:clamp(36px,4vw,60px)}
+.bande-reel{padding-bottom:48px}
+.bandeau{padding-bottom:clamp(20px,3vw,44px)}
+.chap-tete{margin-bottom:clamp(20px,2.6vw,34px);padding-bottom:16px}
+h2,.titre-projets{font-size:clamp(30px,4vw,52px)}
+.bande-reel h2{font-size:clamp(48px,7.6vw,116px)}
+.contact h2{font-size:clamp(36px,5.4vw,78px)}
+.perso .tete-section h2{font-size:clamp(28px,3.3vw,46px)}
+.cas h3{font-size:clamp(23px,2.3vw,32px)}
+.cas .defi{font-size:clamp(16px,1.25vw,17.5px)}
+.ouverture h1{font-size:clamp(36px,3.9vw,56px)}
+.ouverture{padding-bottom:clamp(40px,5vw,72px)}
+.reel.scene{width:clamp(250px,27vw,390px)}
+.reel.scene .ecran{aspect-ratio:1/1.1}
+.scene .ecran>img{object-position:50% 80%}
+.medias .tel,.avec-coulisse{width:clamp(160px,16.5vw,205px)}
+.medias.deux .tel{width:clamp(135px,13.5vw,175px)}
+.mate-plan{width:min(100%,380px)}
+html.hz .pc-photo{max-height:50vh}
+.parole-g{margin-top:clamp(24px,3vw,40px)}
+}
+.parole-g{grid-template-columns:minmax(0,1fr)!important}
+.parole-txt{max-width:68ch}
 </style>
 </head>
 <body>
@@ -865,6 +922,7 @@ h2{font-size:clamp(34px,5vw,64px)}
     <div class="wrap">
       <div>
         <div class="ident entree">
+          <figure class="portrait-mini" tabindex="0" role="button" aria-label="Ampliar mi retrato"><img src="../media/portrait.jpg" data-grand="../media/portrait-l.jpg" alt="Retrato de Juan Cedeño Sánchez" width="640" height="800" decoding="async"></figure>
           <p><b>Juan Cedeño Sánchez</b>Comunicación internacional<br>Edición de vídeo y contenido para redes sociales<br>Toulouse</p>
         </div>
         <h1 id="titre" class="entree d1">Ayudo a empresas y asociaciones a dar a conocer sus proyectos con <em>foto</em> y <em>vídeo</em>.</h1>
@@ -989,7 +1047,7 @@ h2{font-size:clamp(34px,5vw,64px)}
           </div>
           <div>
             <h3 id="t-breakaway">Hacer de puente entre los institutos franceses y sus socios en Malta</h3>
-            <p class="defi">En Breakaway acompañé las estancias Erasmus+ de más de 160 alumnos y me ocupé del seguimiento de más de 50 centros. Antes y durante las movilidades, estaba en contacto con los institutos franceses y su profesorado. En Malta recibía a los alumnos, me aseguraba de que la estancia fuera bien y hacía de enlace con los socios y las instituciones locales.</p>
+            <p class="defi">En Breakaway acompañé las estancias Erasmus+ de más de 160 alumnos y me ocupé del seguimiento de más de 50 centros. Antes y durante las movilidades, estaba en contacto con los institutos franceses y su profesorado. <span class="coupe-m"></span>En Malta recibía a los alumnos, me aseguraba de que la estancia fuera bien y hacía de enlace con los socios y las instituciones locales.</p>
             <blockquote class="lecon"><p>Un profesor que prepara un viaje y un alumno que acaba de llegar a la isla no tienen las mismas preguntas. Aprendí a anticiparme a las del primero y a dar al segundo referencias concretas sobre el terreno.</p></blockquote>
             <p class="freelance"><b>Trabajo freelance, 2025-2026</b>En 2025 y 2026 gestioné como freelance las cuentas de Instagram y Facebook de la agencia. Hice las fotos, los vídeos y las entrevistas publicadas en las dos redes.</p>
           </div>
@@ -1005,7 +1063,7 @@ h2{font-size:clamp(34px,5vw,64px)}
           <div>
             <p class="geant"><b>45.400</b>visualizaciones en mi primer Reel</p>
             <h3 id="t-moulin">Dar vida a la residencia en Instagram</h3>
-            <p class="defi">Le Moulin es el local de estudiantes de la Universidad Toulouse Jean Jaurès, en el edificio Erasme. Un equipo de voluntarios lo mantiene en marcha y organiza durante todo el año fiestas, karaokes y muchos otros eventos. Mi papel es que los estudiantes tengan ganas de cruzar la puerta. Lancé la cuenta de Instagram del local sin presupuesto: escribo los vídeos, los grabo, los monto y a veces salgo delante de la cámara. En 17 publicaciones, la cuenta pasó de 0 a 627 seguidores y superó las 155 000 visualizaciones.</p>
+            <p class="defi">Le Moulin es el local de estudiantes de la Universidad Toulouse Jean Jaurès, en el edificio Erasme. Un equipo de voluntarios lo mantiene en marcha y organiza durante todo el año fiestas, karaokes y muchos otros eventos. Mi papel es que los estudiantes tengan ganas de cruzar la puerta. <span class="coupe-m"></span>Lancé la cuenta de Instagram del local sin presupuesto: escribo los vídeos, los grabo, los monto y a veces salgo delante de la cámara. En 17 publicaciones, la cuenta pasó de 0 a 627 seguidores y superó las 155 000 visualizaciones.</p>
           </div>
           <div class="reels">
             <button type="button" class="tel" data-src="../media/moulin1.mp4" aria-label="Ver el primer Reel de Le Moulin, 20 segundos">
@@ -1039,7 +1097,7 @@ h2{font-size:clamp(34px,5vw,64px)}
           </div>
           <div>
             <h3 id="t-swap">Un minuto para dar a conocer la ropa al peso</h3>
-            <p class="defi">¿Cómo explicar en un minuto que puedes intercambiar tu ropa y también comprarla al peso? Ese fue el punto de partida de este vídeo, hecho en clase para presentar Swap, una tienda de segunda mano con locales en Madrid y Barcelona. Escribí el guion en español para un público joven, lo grabé con dos compañeros y luego monté el vídeo yo solo.</p>
+            <p class="defi">¿Cómo explicar en un minuto que puedes intercambiar tu ropa y también comprarla al peso? Ese fue el punto de partida de este vídeo, hecho en clase para presentar Swap, una tienda de segunda mano con locales en Madrid y Barcelona. <span class="coupe-m"></span>Escribí el guion en español para un público joven, lo grabé con dos compañeros y luego monté el vídeo yo solo.</p>
             <p class="note-real">Rodado con una Sony A7 IV, montado y subtitulado para redes sociales.</p>
           </div>
         </div>
@@ -1081,8 +1139,8 @@ h2{font-size:clamp(34px,5vw,64px)}
       <div class="briques" aria-hidden="true"><i style="left:-3%;top:22%;--z:.9;--w:150px"></i><i style="left:6%;top:70%;--z:.5;--w:110px"></i><i style="left:-1%;top:92%;--z:.7;--w:90px"></i><i style="left:92%;top:14%;--z:1;--w:170px"></i><i style="left:86%;top:58%;--z:.45;--w:120px"></i><i style="left:95%;top:84%;--z:.75;--w:100px"></i><i style="left:46%;top:2%;--z:.35;--w:80px"></i></div>
       <h3>Otro proyecto</h3>
       <article class="autre">
-        <p class="meta"><b>CHU de Toulouse</b><br><span class="ctx">Encargo del CHU</span>A mi promoción de primer año del máster en Comunicación Internacional, 2026</p>
-        <div><h4>Crear la identidad visual de las Rencontres des Data Managers</h4><p class="desc">Con mi promoción diseñamos la comunicación de las 12.ª Rencontres des Data Managers, organizadas por la ACADM el 6 y 7 de mayo de 2026 en Toulouse. Creamos una identidad gráfica común y la aplicamos al programa, los carteles y las publicaciones para redes sociales, para que los participantes encontraran las mismas referencias visuales en cada soporte. Fue un verdadero trabajo en equipo: yo propuse carteles y visuales, y participé en el logo, la identidad gráfica y la elección de la tipografía.</p><div class="planche-grille defile"><button type="button" class="zoom"><img src="../media/acadm-1-m.jpg" width="311" height="440" alt="Cartel ACADM 2026" loading="lazy" decoding="async" data-grand="../media/acadm-1-l.jpg"></button><button type="button" class="zoom"><img src="../media/acadm-2-m.jpg" width="311" height="440" alt="Cartel de los 12.º encuentros de Data Managers" loading="lazy" decoding="async" data-grand="../media/acadm-2-l.jpg"></button><button type="button" class="zoom"><img src="../media/acadm-3-m.jpg" width="311" height="440" alt="Programa del día" loading="lazy" decoding="async" data-grand="../media/acadm-3-l.jpg"></button><button type="button" class="zoom"><img src="../media/acadm-4-m.jpg" width="311" height="440" alt="Propuestas de publicaciones de LinkedIn" loading="lazy" decoding="async" data-grand="../media/acadm-4-l.jpg"></button><button type="button" class="zoom"><img src="../media/acadm-5-m.jpg" width="311" height="440" alt="Guía de marca: logo, colores y tipografía" loading="lazy" decoding="async" data-grand="../media/acadm-5-l.jpg"></button></div></div>
+        <p class="meta"><b>CHU de Toulouse</b><br>Encargo del CHU a mi promoción de primer año del máster en Comunicación Internacional, 2026</p>
+        <div><h4>Crear la identidad visual de las Rencontres des Data Managers</h4><p class="desc">Con mi promoción diseñamos la comunicación de las 12.ª Rencontres des Data Managers, organizadas por la ACADM el 6 y 7 de mayo de 2026 en Toulouse. <span class="coupe-m"></span>Creamos una identidad gráfica común y la aplicamos al programa, los carteles y las publicaciones para redes sociales, para que los participantes encontraran las mismas referencias visuales en cada soporte. Fue un verdadero trabajo en equipo: yo propuse carteles y visuales, y participé en el logo, la identidad gráfica y la elección de la tipografía.</p><div class="planche-grille defile"><button type="button" class="zoom"><img src="../media/acadm-1-m.jpg" width="311" height="440" alt="Cartel ACADM 2026" loading="lazy" decoding="async" data-grand="../media/acadm-1-l.jpg"></button><button type="button" class="zoom"><img src="../media/acadm-2-m.jpg" width="311" height="440" alt="Cartel de los 12.º encuentros de Data Managers" loading="lazy" decoding="async" data-grand="../media/acadm-2-l.jpg"></button><button type="button" class="zoom"><img src="../media/acadm-3-m.jpg" width="311" height="440" alt="Programa del día" loading="lazy" decoding="async" data-grand="../media/acadm-3-l.jpg"></button><button type="button" class="zoom"><img src="../media/acadm-4-m.jpg" width="311" height="440" alt="Propuestas de publicaciones de LinkedIn" loading="lazy" decoding="async" data-grand="../media/acadm-4-l.jpg"></button><button type="button" class="zoom"><img src="../media/acadm-5-m.jpg" width="311" height="440" alt="Guía de marca: logo, colores y tipografía" loading="lazy" decoding="async" data-grand="../media/acadm-5-l.jpg"></button></div></div>
       </article>
     </div>
   </section>
@@ -1092,20 +1150,11 @@ h2{font-size:clamp(34px,5vw,64px)}
       <p class="chapitre"><i>03</i><span>Hablar en público</span></p>
       <div class="tete-section"><h2 id="t-parole">Adaptar mi forma de <em>hablar</em></h2><p>Presentar, animar, captar a una sala: lo que sé hacer en directo.</p></div>
       <div class="parole-g">
-        <a class="conf" href="https://www.youtube.com/watch?v=SUihJyzuqno&amp;t=7705s" target="_blank" rel="noopener noreferrer">
-          <span class="conf-ecran">
-            <span class="conf-direct">Graines de chercheur.e.s</span>
-            <img class="conf-logo" src="../media/logos/graines.png" alt="" width="165" height="56" loading="lazy" decoding="async">
-            <span class="conf-play" aria-hidden="true"><svg viewBox="0 0 18 18"><path d="M6.5 4.5l7 4.5-7 4.5z" fill="currentColor"/></svg></span>
-            <span class="conf-tc" aria-hidden="true">02:08:25</span>
-            <span class="conf-barre" aria-hidden="true"><i></i></span>
-          </span>
-          <span class="conf-bas"><b>Ver la edición que presenté</b><span>En YouTube, desde el momento en que tomo la palabra<span aria-hidden="true"> ↗</span></span></span>
-        </a>
         <div class="parole-txt">
           <p class="meta logos-asso"><img src="../media/logos/graines.png" alt="Graines de chercheur.e.s" width="165" height="56" loading="lazy" decoding="async"><img src="../media/logos/cordees.png" alt="Les Cordées de la réussite" width="87" height="40" loading="lazy" decoding="async"></p>
           <p class="meta"><span class="ctx">Universidad de Pau</span></p>
           <p class="defi">En la Universidad de Pau presenté en un anfiteatro una edición de Graines de chercheur.e.s, un encuentro de divulgación en ciencias humanas donde estudiantes de máster explican su investigación en pocos minutos.</p>
+          <a class="lien-video" href="https://www.youtube.com/watch?v=SUihJyzuqno&amp;t=7705s" target="_blank" rel="noopener noreferrer">Disponible en YouTube<span aria-hidden="true"> ↗</span></a>
           <p class="defi">También animé actividades científicas con alumnos de secundaria en el programa Cordées de la réussite.</p>
           <p class="resultat">Estas experiencias me enseñaron a dar ritmo a un evento, a dirigir un grupo y a adaptar mi forma de hablar al público.</p>
         </div>
@@ -1224,7 +1273,7 @@ h2{font-size:clamp(34px,5vw,64px)}
           <p class="logos-parcours"><img src="../media/logos/ut2j.png" alt="Universidad Toulouse Jean Jaurès" width="168" height="40" loading="lazy" decoding="async"><img src="../media/logos/arimoc.png" alt="ARIMOC du Béarn" width="104" height="40" loading="lazy" decoding="async"></p>
           <p class="grand">Busco unas prácticas en el equipo de comunicación de una gran empresa, para hacer vídeo y aprender de gente con experiencia.</p>
           <h3 class="contact-autres">Trabajar en contacto con los demás</h3>
-          <p>Durante mis estudios trabajé en hostelería y en un centro de llamadas. También acompañé durante tres años a personas con discapacidad en la ARIMOC du Béarn, en Pau. Estas experiencias me enseñaron a encontrar rápido mi sitio en un equipo y a adaptar mi forma de comunicar. Hoy, en un rodaje o en una entrevista, sé seguir el ritmo del equipo sin perder de vista a la persona que tengo delante.</p>
+          <p>Durante mis estudios trabajé en hostelería y en un centro de llamadas. También acompañé durante tres años a personas con discapacidad en la ARIMOC du Béarn, en Pau. <span class="coupe-m"></span>Estas experiencias me enseñaron a encontrar rápido mi sitio en un equipo y a adaptar mi forma de comunicar. Hoy, en un rodaje o en una entrevista, sé seguir el ritmo del equipo sin perder de vista a la persona que tengo delante.</p>
           <ul class="fiche">
             <li><span>Máster en Comunicación Internacional</span><span>UT2J, 2025-2027</span></li>
             <li><span>Grado en Lenguas Extranjeras Aplicadas, matrícula de honor</span><span>Pau, 2022-2025</span></li>
@@ -1382,7 +1431,7 @@ h2{font-size:clamp(34px,5vw,64px)}
     serie = groupe ? [...groupe.querySelectorAll('.zoom')].filter(x => !x.closest('[hidden]')) : [z];
     retour = z; montrer(serie.indexOf(z)); ancrer(vis, z); vis.showModal();
   }));
-  document.querySelectorAll('figure.portrait, figure.photo-apropos').forEach(fp => {
+  document.querySelectorAll('figure.portrait, figure.photo-apropos, figure.portrait-mini').forEach(fp => {
     const ouvrirPortrait = () => { serie = [fp]; retour = fp; montrer(0); ancrer(vis, fp); vis.showModal(); };
     fp.addEventListener('click', ouvrirPortrait);
     fp.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); ouvrirPortrait(); } });
@@ -1641,7 +1690,7 @@ h2{font-size:clamp(34px,5vw,64px)}
   if (gl) {
     const vs = 'attribute vec2 p;varying vec2 v;void main(){v=p*.5+.5;gl_Position=vec4(p,0.,1.);}';
     const fs = `precision highp float;varying vec2 v;uniform sampler2D uP,uT;uniform vec2 uR;uniform float uPA,uTime;
-vec2 cover(vec2 uv,float b,float m){vec2 s=b>m?vec2(1.,m/b):vec2(b/m,1.);return (uv-.5)*s+.5;}
+vec2 cover(vec2 uv,float b,float m){vec2 s=b>m?vec2(1.,m/b):vec2(b/m,1.);return uv*s+vec2(.5*(1.-s.x),.2*(1.-s.y));}
 float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
 float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}
 float fbm(vec2 p){return n(p)*.5+n(p*2.03)*.3+n(p*4.1)*.2;}

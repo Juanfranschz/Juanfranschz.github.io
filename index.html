@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-hLEEiw4os5+6cOmSLYb7E/+1AYmoKT/iCRYuwM2C+g8='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; media-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-ty0hrsH72ldv+ecg0x29uuw7Bswq+MOYuYJaL2cUk8s='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; media-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Juan Cedeño Sánchez</title>
@@ -834,6 +834,63 @@ h2{font-size:clamp(34px,5vw,64px)}
 .ouverture .boutons .btn.clair{display:none}
 .ouverture .boutons .btn{width:100%;justify-content:center}
 }
+/* v52 (28/11) */
+.portrait-mini{display:none}
+.coupe-m{display:none}
+/* Matécito (tous formats) : planche plus courte, jus remontés, étiquette remontée, mascotte plus petite */
+.mate-plan{aspect-ratio:10/11}
+.mate-concu.c3{bottom:5%}
+.mate-etiquette{bottom:31%}
+.mate-masc{width:19%;height:auto;right:0;top:-5%}
+@keyframes masc{from{translate:0 18%;rotate:10deg;opacity:0}to{translate:0 0;rotate:0deg;opacity:1}}
+@media(max-width:640px){.mate-masc{width:17%;top:-7%}}
+/* visionneuse : animation d'ouverture */
+dialog[open]{animation:dlg-ouvre .5s cubic-bezier(.22,1,.36,1)}
+dialog[open]::backdrop{animation:dlg-fond .35s ease-out}
+@keyframes dlg-ouvre{from{opacity:0;transform:scale(.9) translateY(14px)}}
+@keyframes dlg-fond{from{opacity:0}}
+@media(prefers-reduced-motion:reduce){dialog[open],dialog[open]::backdrop{animation:none}}
+/* portable : un seul portrait, petit, cliquable ; pas de bouton showreel (le showreel suit) ; titre plus petit ; longs textes coupés en deux */
+@media(max-width:640px){
+.ident::before{content:none}
+.ident{flex-direction:row;align-items:center;gap:16px}
+.portrait-mini{display:block;flex:none;width:112px;height:112px;margin:0;border-radius:50%;overflow:hidden;cursor:zoom-in;box-shadow:0 0 0 3px var(--papier),0 0 0 4px rgba(26,23,20,.14);transition:transform .3s}
+.portrait-mini:active{transform:scale(.96)}
+.portrait-mini img{width:100%;height:100%;object-fit:cover;object-position:50% 18%}
+.portrait-mini:focus-visible{outline:2px solid var(--encre);outline-offset:4px}
+.ouverture .boutons,.ouverture .reel.scene{display:none}
+.ouverture h1{font-size:clamp(25px,7vw,29px);line-height:1.1}
+.ouverture{padding-bottom:40px}
+.coupe-m{display:block;height:.85em}
+.autre{grid-template-columns:minmax(0,1fr)!important;gap:14px}
+}
+/* ordinateur : encore plus compact, tout un peu plus petit */
+@media(min-width:900px){
+section{padding-block:clamp(32px,3.6vw,52px)}
+.chap{padding-block:clamp(34px,3.8vw,56px)}
+.parole{padding-block:clamp(36px,4vw,60px)}
+.bande-reel{padding-bottom:48px}
+.bandeau{padding-bottom:clamp(20px,3vw,44px)}
+.chap-tete{margin-bottom:clamp(20px,2.6vw,34px);padding-bottom:16px}
+h2,.titre-projets{font-size:clamp(30px,4vw,52px)}
+.bande-reel h2{font-size:clamp(48px,7.6vw,116px)}
+.contact h2{font-size:clamp(36px,5.4vw,78px)}
+.perso .tete-section h2{font-size:clamp(28px,3.3vw,46px)}
+.cas h3{font-size:clamp(23px,2.3vw,32px)}
+.cas .defi{font-size:clamp(16px,1.25vw,17.5px)}
+.ouverture h1{font-size:clamp(36px,3.9vw,56px)}
+.ouverture{padding-bottom:clamp(40px,5vw,72px)}
+.reel.scene{width:clamp(250px,27vw,390px)}
+.reel.scene .ecran{aspect-ratio:1/1.1}
+.scene .ecran>img{object-position:50% 80%}
+.medias .tel,.avec-coulisse{width:clamp(160px,16.5vw,205px)}
+.medias.deux .tel{width:clamp(135px,13.5vw,175px)}
+.mate-plan{width:min(100%,380px)}
+html.hz .pc-photo{max-height:50vh}
+.parole-g{margin-top:clamp(24px,3vw,40px)}
+}
+.parole-g{grid-template-columns:minmax(0,1fr)!important}
+.parole-txt{max-width:68ch}
 </style>
 </head>
 <body>
@@ -865,6 +922,7 @@ h2{font-size:clamp(34px,5vw,64px)}
     <div class="wrap">
       <div>
         <div class="ident entree">
+          <figure class="portrait-mini" tabindex="0" role="button" aria-label="Agrandir mon portrait"><img src="media/portrait.jpg" data-grand="media/portrait-l.jpg" alt="Portrait de Juan Cedeño Sánchez" width="640" height="800" decoding="async"></figure>
           <p><b>Juan Cedeño Sánchez</b>Communication internationale<br>Montage vidéo et contenus réseaux sociaux<br>Toulouse</p>
         </div>
         <h1 id="titre" class="entree d1">J’aide les entreprises et les associations à faire connaître leurs projets en <em>photo</em> et en <em>vidéo</em>.</h1>
@@ -961,7 +1019,7 @@ h2{font-size:clamp(34px,5vw,64px)}
           <div>
             <h3 id="t-sterilub">Faire découvrir Sterilub, des réseaux sociaux aux congrès professionnels</h3>
             <p class="defi">Dans le cadre d’une mission tutorée à l’université, j’accompagne Christophe Micheau, inventeur de Sterilub, dans la communication autour de son produit destiné aux instruments chirurgicaux. Je crée des contenus pour les réseaux sociaux, je réalise des vidéos publicitaires et je l’accompagne lors de cérémonies de remise de prix.</p>
-            <div class="exemple"><p class="ex-tete">Exemple : la vidéo en quatre langues</p><p>En congrès, Christophe Micheau diffuse cette vidéo sur son stand pour présenter Sterilub aux visiteurs. J’en ai écrit le script, assuré le tournage et réalisé le montage sur DaVinci Resolve. J’ai également enregistré la voix off de la version espagnole.</p></div>
+            <div class="exemple"><p class="ex-tete">Exemple : la vidéo en quatre langues</p><p>En congrès, Christophe Micheau diffuse cette vidéo sur son stand pour présenter Sterilub aux visiteurs. J’en ai écrit le script, assuré le tournage et réalisé le montage sur DaVinci Resolve. J’ai également enregistré la voix off de la version espagnole.</p></div>
             <div class="choix-langue" role="group" aria-label="Choisir la langue de la vidéo Sterilub">
               <p>Regarder la vidéo en</p>
               <div class="cl"><button type="button" data-src="media/sterilub-fr.mp4" lang="fr"><b>FR</b>Français</button><button type="button" data-src="media/sterilub-es.mp4" lang="es"><b>ES</b>Español</button><button type="button" data-src="media/sterilub-en.mp4" lang="en"><b>EN</b>English</button><button type="button" data-src="media/sterilub-de.mp4" lang="de"><b>DE</b>Deutsch</button></div>
@@ -989,7 +1047,7 @@ h2{font-size:clamp(34px,5vw,64px)}
           </div>
           <div>
             <h3 id="t-breakaway">Faire le lien entre les lycées français et leurs partenaires à Malte</h3>
-            <p class="defi">Chez Breakaway, j’ai accompagné les séjours Erasmus+ de plus de 160 élèves et assuré le suivi de plus de 50 établissements. Avant et pendant les mobilités, j’étais en contact avec les lycées français et leurs enseignants. À Malte, j’accueillais les élèves, je veillais au bon déroulement de leur séjour et j’assurais le lien avec les partenaires et les institutions sur place.</p>
+            <p class="defi">Chez Breakaway, j’ai accompagné les séjours Erasmus+ de plus de 160 élèves et assuré le suivi de plus de 50 établissements. Avant et pendant les mobilités, j’étais en contact avec les lycées français et leurs enseignants. <span class="coupe-m"></span>À Malte, j’accueillais les élèves, je veillais au bon déroulement de leur séjour et j’assurais le lien avec les partenaires et les institutions sur place.</p>
             <blockquote class="lecon"><p>Un enseignant qui prépare un départ et un élève qui vient d’arriver sur l’île ont des questions différentes. J’ai appris à anticiper celles du premier et à donner au second des repères concrets sur place.</p></blockquote>
             <p class="freelance"><b>Mission freelance, 2025-2026</b>En 2025 et 2026, j’ai géré en freelance les comptes Instagram et Facebook de l’agence. J’ai réalisé les photos, les vidéos et les interviews publiées sur ces deux réseaux.</p>
           </div>
@@ -1005,7 +1063,7 @@ h2{font-size:clamp(34px,5vw,64px)}
           <div>
             <p class="geant"><b>45 400</b>vues sur mon premier Reel</p>
             <h3 id="t-moulin">Faire vivre le foyer sur Instagram</h3>
-            <p class="defi">Le Moulin est le foyer étudiant de l’université Toulouse Jean Jaurès, au bâtiment Erasme. Une équipe de bénévoles le fait tourner et y organise toute l’année des soirées, des karaokés et bien d’autres événements. De mon côté, je suis chargé de donner aux étudiants l’envie de pousser la porte. J’ai lancé le compte Instagram du foyer sans budget : j’écris les vidéos, je les filme, je les monte, et il m’arrive de passer devant la caméra. En 17 publications, le compte est passé de 0 à 627 abonnés et a dépassé les 155 000 vues.</p>
+            <p class="defi">Le Moulin est le foyer étudiant de l’université Toulouse Jean Jaurès, au bâtiment Erasme. Une équipe de bénévoles le fait tourner et y organise toute l’année des soirées, des karaokés et bien d’autres événements. De mon côté, je suis chargé de donner aux étudiants l’envie de pousser la porte. <span class="coupe-m"></span>J’ai lancé le compte Instagram du foyer sans budget : j’écris les vidéos, je les filme, je les monte, et il m’arrive de passer devant la caméra. En 17 publications, le compte est passé de 0 à 627 abonnés et a dépassé les 155 000 vues.</p>
           </div>
           <div class="reels">
             <button type="button" class="tel" data-src="media/moulin1.mp4" aria-label="Regarder le premier Reel du Moulin, 20 secondes">
@@ -1039,7 +1097,7 @@ h2{font-size:clamp(34px,5vw,64px)}
           </div>
           <div>
             <h3 id="t-swap">Une minute pour faire découvrir la mode au kilo</h3>
-            <p class="defi">Comment expliquer en une minute qu’on peut à la fois échanger ses vêtements et en acheter au kilo ? C’était le point de départ de cette vidéo réalisée en cours pour présenter Swap, une friperie implantée à Madrid et à Barcelone. J’ai écrit le script en espagnol pour un public jeune, tourné avec deux camarades, puis monté la vidéo seul.</p>
+            <p class="defi">Comment expliquer en une minute qu’on peut à la fois échanger ses vêtements et en acheter au kilo ? C’était le point de départ de cette vidéo réalisée en cours pour présenter Swap, une friperie implantée à Madrid et à Barcelone. <span class="coupe-m"></span>J’ai écrit le script en espagnol pour un public jeune, tourné avec deux camarades, puis monté la vidéo seul.</p>
             <p class="note-real">Tournage au Sony A7 IV, montage et sous-titrage pour les réseaux sociaux.</p>
           </div>
         </div>
@@ -1052,7 +1110,7 @@ h2{font-size:clamp(34px,5vw,64px)}
         <div class="cas">
           <div class="mate-scene" aria-hidden="true">
             <div class="mate-plan">
-              <div class="mate-carte"><span class="mate-k">La question de départ</span><p>Comment faire connaître Matécito aux consommateurs français ?</p></div>
+              <div class="mate-carte"><span class="mate-k">La question de départ</span><p>Comment faire connaître Matécito aux consommateurs français ?</p></div>
               <img class="mate-masc" src="media/matecito-mascotte.png" alt="" width="171" height="181" loading="lazy" decoding="async">
               <figure class="mate-concu c1"><img src="media/matecito-concu-1.jpg" alt="" width="193" height="163" loading="lazy" decoding="async"></figure>
               <figure class="mate-concu c2"><img src="media/matecito-concu-2.jpg" alt="" width="328" height="163" loading="lazy" decoding="async"></figure>
@@ -1065,7 +1123,7 @@ h2{font-size:clamp(34px,5vw,64px)}
             <p class="defi">Matécito est une jeune marque de maté. En groupe, nous devions trouver comment la faire connaître aux consommateurs français. Nous avons étudié le marché des boissons naturelles et analysé la concurrence, puis présenté nos recommandations.</p>
             <p class="mate-sous">Nos recommandations</p>
             <ol class="mate-reco">
-              <li>Garder ce qui fait Matécito : une marque proche des gens, entre culture et musique.</li>
+              <li>Garder ce qui fait Matécito : une marque proche des gens, entre culture et musique.</li>
               <li>Lancer des saveurs pensées pour le goût français.</li>
               <li>Rester sur un prix premium, mais accessible.</li>
               <li>Commencer par des lieux alternatifs, puis entrer dans quelques grandes surfaces choisies.</li>
@@ -1081,8 +1139,8 @@ h2{font-size:clamp(34px,5vw,64px)}
       <div class="briques" aria-hidden="true"><i style="left:-3%;top:22%;--z:.9;--w:150px"></i><i style="left:6%;top:70%;--z:.5;--w:110px"></i><i style="left:-1%;top:92%;--z:.7;--w:90px"></i><i style="left:92%;top:14%;--z:1;--w:170px"></i><i style="left:86%;top:58%;--z:.45;--w:120px"></i><i style="left:95%;top:84%;--z:.75;--w:100px"></i><i style="left:46%;top:2%;--z:.35;--w:80px"></i></div>
       <h3>Autre projet</h3>
       <article class="autre">
-        <p class="meta"><b>CHU de Toulouse</b><br><span class="ctx">Commande du CHU</span>Auprès de ma promo de M1 Communication internationale, 2026</p>
-        <div><h4>Créer l’identité visuelle des Rencontres des Data Managers</h4><p class="desc">Avec ma promotion, nous avons conçu la communication des 12es Rencontres des Data Managers, organisées par l’ACADM les 6 et 7 mai 2026 à Toulouse. Nous avons créé une charte graphique commune, puis l’avons déclinée sur le programme, les affiches et les publications pour les réseaux sociaux. Les participants retrouvaient ainsi les mêmes repères visuels d’un support à l’autre. C’était un vrai travail d’équipe : de mon côté, j’ai proposé des affiches et des visuels, et j’ai participé au logo, à la charte et au choix de la police.</p><div class="planche-grille defile"><button type="button" class="zoom"><img src="media/acadm-1-m.jpg" width="311" height="440" alt="Affiche ACADM 2026" loading="lazy" decoding="async" data-grand="media/acadm-1-l.jpg"></button><button type="button" class="zoom"><img src="media/acadm-2-m.jpg" width="311" height="440" alt="Affiche des 12es rencontres des Data Managers" loading="lazy" decoding="async" data-grand="media/acadm-2-l.jpg"></button><button type="button" class="zoom"><img src="media/acadm-3-m.jpg" width="311" height="440" alt="Programme de la journée" loading="lazy" decoding="async" data-grand="media/acadm-3-l.jpg"></button><button type="button" class="zoom"><img src="media/acadm-4-m.jpg" width="311" height="440" alt="Propositions de posts LinkedIn" loading="lazy" decoding="async" data-grand="media/acadm-4-l.jpg"></button><button type="button" class="zoom"><img src="media/acadm-5-m.jpg" width="311" height="440" alt="Charte graphique : logo, couleurs et typographie" loading="lazy" decoding="async" data-grand="media/acadm-5-l.jpg"></button></div></div>
+        <p class="meta"><b>CHU de Toulouse</b><br>Commande du CHU auprès de ma promo de M1 Communication internationale, 2026</p>
+        <div><h4>Créer l’identité visuelle des Rencontres des Data Managers</h4><p class="desc">Avec ma promotion, nous avons conçu la communication des 12es Rencontres des Data Managers, organisées par l’ACADM les 6 et 7 mai 2026 à Toulouse. Nous avons créé une charte graphique commune, puis l’avons déclinée sur le programme, les affiches et les publications pour les réseaux sociaux. <span class="coupe-m"></span>Les participants retrouvaient ainsi les mêmes repères visuels d’un support à l’autre. C’était un vrai travail d’équipe : de mon côté, j’ai proposé des affiches et des visuels, et j’ai participé au logo, à la charte et au choix de la police.</p><div class="planche-grille defile"><button type="button" class="zoom"><img src="media/acadm-1-m.jpg" width="311" height="440" alt="Affiche ACADM 2026" loading="lazy" decoding="async" data-grand="media/acadm-1-l.jpg"></button><button type="button" class="zoom"><img src="media/acadm-2-m.jpg" width="311" height="440" alt="Affiche des 12es rencontres des Data Managers" loading="lazy" decoding="async" data-grand="media/acadm-2-l.jpg"></button><button type="button" class="zoom"><img src="media/acadm-3-m.jpg" width="311" height="440" alt="Programme de la journée" loading="lazy" decoding="async" data-grand="media/acadm-3-l.jpg"></button><button type="button" class="zoom"><img src="media/acadm-4-m.jpg" width="311" height="440" alt="Propositions de posts LinkedIn" loading="lazy" decoding="async" data-grand="media/acadm-4-l.jpg"></button><button type="button" class="zoom"><img src="media/acadm-5-m.jpg" width="311" height="440" alt="Charte graphique : logo, couleurs et typographie" loading="lazy" decoding="async" data-grand="media/acadm-5-l.jpg"></button></div></div>
       </article>
     </div>
   </section>
@@ -1090,22 +1148,13 @@ h2{font-size:clamp(34px,5vw,64px)}
   <section id="parole" class="parole" aria-labelledby="t-parole">
     <div class="wrap">
       <p class="chapitre"><i>03</i><span>À l’oral</span></p>
-      <div class="tete-section"><h2 id="t-parole">Adapter ma prise de <em>parole</em></h2><p>Présenter, animer, tenir une salle : ce que je sais faire à l’oral.</p></div>
+      <div class="tete-section"><h2 id="t-parole">Adapter ma prise de <em>parole</em></h2><p>Présenter, animer, tenir une salle : ce que je sais faire à l’oral.</p></div>
       <div class="parole-g">
-        <a class="conf" href="https://www.youtube.com/watch?v=SUihJyzuqno&amp;t=7705s" target="_blank" rel="noopener noreferrer">
-          <span class="conf-ecran">
-            <span class="conf-direct">Graines de chercheur.e.s</span>
-            <img class="conf-logo" src="media/logos/graines.png" alt="" width="165" height="56" loading="lazy" decoding="async">
-            <span class="conf-play" aria-hidden="true"><svg viewBox="0 0 18 18"><path d="M6.5 4.5l7 4.5-7 4.5z" fill="currentColor"/></svg></span>
-            <span class="conf-tc" aria-hidden="true">02:08:25</span>
-            <span class="conf-barre" aria-hidden="true"><i></i></span>
-          </span>
-          <span class="conf-bas"><b>Revoir l’édition que j’ai présentée</b><span>Sur YouTube, à partir du moment où je prends la parole<span aria-hidden="true"> ↗</span></span></span>
-        </a>
         <div class="parole-txt">
           <p class="meta logos-asso"><img src="media/logos/graines.png" alt="Graines de chercheur.e.s" width="165" height="56" loading="lazy" decoding="async"><img src="media/logos/cordees.png" alt="Les Cordées de la réussite" width="87" height="40" loading="lazy" decoding="async"></p>
           <p class="meta"><span class="ctx">Université de Pau</span></p>
           <p class="defi">À l’Université de Pau, j’ai présenté en amphithéâtre une édition de Graines de chercheur.e.s, une rencontre de vulgarisation en sciences humaines où des étudiants de master exposent leurs recherches en quelques minutes.</p>
+          <a class="lien-video" href="https://www.youtube.com/watch?v=SUihJyzuqno&amp;t=7705s" target="_blank" rel="noopener noreferrer">Disponible sur YouTube<span aria-hidden="true"> ↗</span></a>
           <p class="defi">J’ai également animé des activités scientifiques auprès d’élèves dans le cadre des Cordées de la réussite.</p>
           <p class="resultat">Ces expériences m’ont appris à rythmer un événement, à encadrer un groupe et à adapter ma prise de parole au public.</p>
         </div>
@@ -1144,7 +1193,7 @@ h2{font-size:clamp(34px,5vw,64px)}
       <div class="photos" id="galerie">
         <div class="photos-tete">
           <h3>Photo</h3>
-          <p>Événements : photographe bénévole pour l’association COP1 Toulouse. La suite sur <a href="https://www.instagram.com/juanframed/" target="_blank" rel="noopener noreferrer">@juanframed</a>.</p>
+          <p>Événements : photographe bénévole pour l’association COP1 Toulouse. La suite sur <a href="https://www.instagram.com/juanframed/" target="_blank" rel="noopener noreferrer">@juanframed</a>.</p>
         </div>
         <div class="filtres" role="group" aria-label="Choisir une série"><!--filtres--><button type="button" data-f="sel" aria-pressed="true">Sélection<span>10</span></button><button type="button" data-f="voyage" aria-pressed="false">Voyages<span>11</span></button><button type="button" data-f="toulouse" aria-pressed="false">Toulouse<span>8</span></button><button type="button" data-f="animaux" aria-pressed="false">Animaux<span>4</span></button><button type="button" data-f="sport" aria-pressed="false">Sport<span>5</span></button><button type="button" data-f="scene" aria-pressed="false">Mises en scène<span>7</span></button><button type="button" data-f="evenement" aria-pressed="false">Événements<span>5</span></button><!--/filtres--></div>
         <p class="sr" id="nb-photos" aria-live="polite" data-mot="photos"></p>
@@ -1224,7 +1273,7 @@ h2{font-size:clamp(34px,5vw,64px)}
           <p class="logos-parcours"><img src="media/logos/ut2j.png" alt="Université Toulouse Jean Jaurès" width="168" height="40" loading="lazy" decoding="async"><img src="media/logos/arimoc.png" alt="ARIMOC du Béarn" width="104" height="40" loading="lazy" decoding="async"></p>
           <p class="grand">Je cherche un stage dans l’équipe communication d’un grand groupe, pour faire de la vidéo et apprendre auprès de gens expérimentés.</p>
           <h3 class="contact-autres">Travailler au contact des autres</h3>
-          <p>Pendant mes études, j’ai travaillé en restauration et en centre d’appels. J’ai aussi accompagné pendant trois ans des personnes en situation de handicap à l’ARIMOC du Béarn, à Pau. Ces expériences m’ont appris à trouver rapidement ma place dans une équipe et à adapter ma façon de communiquer. Aujourd’hui, en tournage comme en interview, je sais tenir le rythme d’une équipe tout en restant attentif à la personne que j’ai en face de moi.</p>
+          <p>Pendant mes études, j’ai travaillé en restauration et en centre d’appels. J’ai aussi accompagné pendant trois ans des personnes en situation de handicap à l’ARIMOC du Béarn, à Pau. <span class="coupe-m"></span>Ces expériences m’ont appris à trouver rapidement ma place dans une équipe et à adapter ma façon de communiquer. Aujourd’hui, en tournage comme en interview, je sais tenir le rythme d’une équipe tout en restant attentif à la personne que j’ai en face de moi.</p>
           <ul class="fiche">
             <li><span>Master Communication internationale</span><span>UT2J, 2025-2027</span></li>
             <li><span>Licence LEA, mention très bien</span><span>Pau, 2022-2025</span></li>
@@ -1242,7 +1291,7 @@ h2{font-size:clamp(34px,5vw,64px)}
 
   <section id="contact" class="contact">
     <div class="wrap">
-      <p class="chapitre"><i>07</i><span>On en parle ?</span></p>
+      <p class="chapitre"><i>07</i><span>On en parle ?</span></p>
       <h2>Me <em>contacter</em></h2>
       <p class="chapeau">Disponible pour un échange, en visio ou à Toulouse.</p>
       <div class="coords">
@@ -1251,7 +1300,7 @@ h2{font-size:clamp(34px,5vw,64px)}
         <a href="https://www.linkedin.com/in/juan-cedeno-s%C3%A1nchez-24a3b8312/" target="_blank" rel="noopener noreferrer"><span><img src="media/apps/linkedin.svg" alt="" width="22" height="22" loading="lazy" decoding="async">LinkedIn</span><b>Juan Cedeño Sánchez</b></a>
         <a href="https://www.instagram.com/juanfran.cs/" target="_blank" rel="noopener noreferrer"><span><img src="media/apps/instagram.svg" alt="" width="22" height="22" loading="lazy" decoding="async">Instagram</span><b>@juanfran.cs</b></a>
       </div>
-      <p class="comptes">Comptes que j’ai gérés : <a href="https://www.instagram.com/solia.toulouse/" target="_blank" rel="noopener noreferrer">@solia.toulouse</a>, <a href="https://www.instagram.com/foyer_lemoulin/" target="_blank" rel="noopener noreferrer">@foyer_lemoulin</a> et <a href="https://www.instagram.com/breakaway_agency/" target="_blank" rel="noopener noreferrer">@breakaway_agency</a>.</p>
+      <p class="comptes">Comptes que j’ai gérés : <a href="https://www.instagram.com/solia.toulouse/" target="_blank" rel="noopener noreferrer">@solia.toulouse</a>, <a href="https://www.instagram.com/foyer_lemoulin/" target="_blank" rel="noopener noreferrer">@foyer_lemoulin</a> et <a href="https://www.instagram.com/breakaway_agency/" target="_blank" rel="noopener noreferrer">@breakaway_agency</a>.</p>
     </div>
   </section>
 </main>
@@ -1262,7 +1311,7 @@ h2{font-size:clamp(34px,5vw,64px)}
   <div class="wrap">
     <img src="media/jc-monogramme-noir.svg" alt="Logo JC" loading="lazy" decoding="async">
     <span>© 2026 Juan Cedeño Sánchez, Toulouse</span>
-    <details class="legal"><summary>Mentions légales</summary><p>Site personnel et non commercial édité par Juan Cedeño Sánchez, Toulouse (contact ci-dessus). Hébergement : GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis. Aucun cookie, aucune mesure d’audience, aucune donnée collectée. Les vidéos sont présentées avec l’accord des structures et des personnes qui y apparaissent ; elles restent la propriété de leurs commanditaires. Musiques sous licence libre ou créées pour les projets. Polices Archivo, Instrument Sans et Instrument Serif (licence SIL OFL), hébergées sur ce site. Textes et photos © Juan Cedeño Sánchez, reproduction interdite sans accord. Pour toute demande, y compris de retrait, écrire à l’adresse e-mail ci-dessus.</p></details>
+    <details class="legal"><summary>Mentions légales</summary><p>Site personnel et non commercial édité par Juan Cedeño Sánchez, Toulouse (contact ci-dessus). Hébergement : GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis. Aucun cookie, aucune mesure d’audience, aucune donnée collectée. Les vidéos sont présentées avec l’accord des structures et des personnes qui y apparaissent ; elles restent la propriété de leurs commanditaires. Musiques sous licence libre ou créées pour les projets. Polices Archivo, Instrument Sans et Instrument Serif (licence SIL OFL), hébergées sur ce site. Textes et photos © Juan Cedeño Sánchez, reproduction interdite sans accord. Pour toute demande, y compris de retrait, écrire à l’adresse e-mail ci-dessus.</p></details>
   </div>
 </footer>
 
@@ -1382,7 +1431,7 @@ h2{font-size:clamp(34px,5vw,64px)}
     serie = groupe ? [...groupe.querySelectorAll('.zoom')].filter(x => !x.closest('[hidden]')) : [z];
     retour = z; montrer(serie.indexOf(z)); ancrer(vis, z); vis.showModal();
   }));
-  document.querySelectorAll('figure.portrait, figure.photo-apropos').forEach(fp => {
+  document.querySelectorAll('figure.portrait, figure.photo-apropos, figure.portrait-mini').forEach(fp => {
     const ouvrirPortrait = () => { serie = [fp]; retour = fp; montrer(0); ancrer(vis, fp); vis.showModal(); };
     fp.addEventListener('click', ouvrirPortrait);
     fp.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); ouvrirPortrait(); } });
@@ -1641,7 +1690,7 @@ h2{font-size:clamp(34px,5vw,64px)}
   if (gl) {
     const vs = 'attribute vec2 p;varying vec2 v;void main(){v=p*.5+.5;gl_Position=vec4(p,0.,1.);}';
     const fs = `precision highp float;varying vec2 v;uniform sampler2D uP,uT;uniform vec2 uR;uniform float uPA,uTime;
-vec2 cover(vec2 uv,float b,float m){vec2 s=b>m?vec2(1.,m/b):vec2(b/m,1.);return (uv-.5)*s+.5;}
+vec2 cover(vec2 uv,float b,float m){vec2 s=b>m?vec2(1.,m/b):vec2(b/m,1.);return uv*s+vec2(.5*(1.-s.x),.2*(1.-s.y));}
 float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
 float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}
 float fbm(vec2 p){return n(p)*.5+n(p*2.03)*.3+n(p*4.1)*.2;}
