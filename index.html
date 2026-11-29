@@ -1046,6 +1046,14 @@ html.hzg .gal-colle{height:auto;padding-block:8px}
 .solia .planche-grille::-webkit-scrollbar,.sterilub .produits::-webkit-scrollbar{display:none}
 .solia .planche-grille .zoom{flex:0 0 30%;scroll-snap-align:start}
 .sterilub .produits .zoom{flex:0 0 36%;scroll-snap-align:start}}
+
+/* v56 : photos de la galerie cliquables malgré la 3D, Sterilub resserré, portrait du haut plus grand */
+html.hzg .grille-photos{pointer-events:none}
+html.hzg .grille-photos .ph{pointer-events:auto}
+.sterilub .planche{margin-top:clamp(10px,1.4vw,18px)}
+.sterilub .planche-grille.produits{margin-top:8px}
+.sterilub.chap{padding-bottom:clamp(20px,2.4vw,32px)}
+@media(min-width:900px){.reel.scene{width:clamp(320px,36vw,520px)}.ouverture .reel.scene{margin-right:clamp(0px,2vw,32px)}}
 </style>
 </head>
 <body>
