@@ -2,22 +2,22 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-OT8joonRMpwEu+3qjjUlR0vKPiNbPg3gfMq0Oyg0GrU='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; media-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-/ML2Bh38aSfc7Gv3DC1ll8atVoqrRhzrStHr0X4mt/k=' 'sha256-PCpELYS3BIiGrkeMjc9+ZfeKlhFc9508DsZn/Jrt3UY='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; media-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Juan Cedeño Sánchez</title>
-<meta name="description" content="Juan Cedeño Sánchez, comunicación internacional, edición de vídeo y contenido para redes sociales. Showreel, casos y contacto. Busco unas prácticas de fin de estudios de 6 meses desde finales de marzo de 2027, Toulouse.">
+<meta name="description" content="Juan Cedeño Sánchez: comunicación internacional, edición de vídeo y contenido para redes sociales. Showreel, proyectos y contacto. Busco prácticas de fin de máster de 6 meses a partir de finales de marzo de 2027, desde Toulouse.">
 <link rel="canonical" href="https://juan-cedeno.com/">
 <meta property="og:type" content="profile">
 <meta property="og:url" content="https://juan-cedeno.com/">
 <meta property="og:site_name" content="Juan Cedeño Sánchez">
 <meta property="og:locale" content="es_ES">
 <meta property="og:title" content="Juan Cedeño Sánchez · Comunicación internacional, edición de vídeo y contenido para redes sociales">
-<meta property="og:description" content="Showreel, casos y contacto. Prácticas de 6 meses desde finales de marzo de 2027.">
+<meta property="og:description" content="Showreel, proyectos y contacto. Prácticas de 6 meses a partir de finales de marzo de 2027.">
 <meta property="og:image" content="https://juan-cedeno.com/media/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Juan Cedeño Sánchez, edición de vídeo y contenido para redes sociales">
+<meta property="og:image:alt" content="Juan Cedeño Sánchez, edición de vídeo y contenido para redes">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Juan Cedeño Sánchez","url":"https://juan-cedeno.com/","jobTitle":"Comunicación internacional, edición de vídeo y contenido para redes sociales","address":{"@type":"PostalAddress","addressLocality":"Toulouse","addressCountry":"FR"},"alumniOf":"Université Toulouse - Jean Jaurès","knowsLanguage":["es","fr","ca","en"],"sameAs":["https://www.linkedin.com/in/juan-cedeno-s%C3%A1nchez-24a3b8312/","https://www.instagram.com/juanfran.cs/","https://www.instagram.com/juanframed/"]}</script>
 <meta name="theme-color" content="#F4F1EB">
@@ -1054,6 +1054,140 @@ html.hzg .grille-photos .ph{pointer-events:auto}
 .sterilub .planche-grille.produits{margin-top:8px}
 .sterilub.chap{padding-bottom:clamp(20px,2.4vw,32px)}
 @media(min-width:900px){.reel.scene{width:clamp(320px,36vw,520px)}.ouverture .reel.scene{margin-right:clamp(0px,2vw,32px)}}
+
+/* v58 : hero clair façon carte, tête détourée qui suit un appareil photo, signature JC droite au défilement */
+.ouverture.om{position:relative;height:185vh;padding:0;background:var(--papier);--m:clamp(20px,4vw,56px)}
+.om-colle{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;isolation:isolate;background:var(--papier)}
+.om-topo{position:absolute;left:-25%;top:-25%;width:150%;height:150%;pointer-events:none;z-index:0;animation:omTopo 200s linear infinite}
+.om-topo path{fill:none;stroke-width:1.1;vector-effect:non-scaling-stroke}
+.om-fond .om-topo path{stroke:rgba(232,181,48,.09)}
+.om-carte .om-topo path{stroke:rgba(26,23,20,.075)}
+@keyframes omTopo{to{transform:rotate(360deg)}}
+.om-fond{position:absolute;inset:0;z-index:0;overflow:hidden;background:#1A1714;will-change:opacity}
+.om-carte{position:absolute;inset:0;z-index:1;overflow:hidden;background:var(--papier);transform-origin:50% 50%;will-change:transform,border-radius;border-radius:0}
+.om-scene{position:absolute;left:50%;bottom:0;width:min(92vh,60vw);aspect-ratio:1160/1140;margin-left:calc(min(92vh,60vw) / -2);z-index:2;perspective:1200px;pointer-events:none}
+.om-rig{position:absolute;inset:0;transform-style:preserve-3d;will-change:transform}
+.om-scene{-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 14%,#000 86%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 14%,#000 86%,transparent 100%)}
+.om-moi,.om-gris{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.om-gris{opacity:0}
+.om-moi.bump{animation:omBump .45s var(--rebond)}
+@keyframes omBump{40%{scale:1.025}}
+.om-textes{position:absolute;left:var(--m);right:var(--m);top:clamp(96px,14vh,140px);z-index:3;display:flex;justify-content:space-between;align-items:flex-start;gap:32px;pointer-events:none}
+.om-textes a{pointer-events:auto}
+.om-ident{margin:0 0 14px;font-size:14px;line-height:1.45;color:var(--doux)}
+.om-g{width:min(30vw,460px)}
+.ouverture.om h1{font-size:clamp(26px,2.6vw,42px);line-height:1.06;color:var(--encre);text-wrap:balance}
+.ouverture.om h1 em{color:var(--or)}
+.om-d{width:min(25vw,360px);text-align:right;padding-top:2px}
+.ouverture.om .ligne{margin:0;font-size:clamp(16px,1.25vw,19px);line-height:1.4;color:var(--gris);max-width:none}
+.ouverture.om .dispo{margin:12px 0 0;font-size:14px;color:var(--doux);max-width:none}
+.om-indice{position:absolute;right:var(--m);bottom:clamp(22px,4vh,40px);z-index:3;margin:0;display:flex;align-items:center;gap:10px;font:600 11px/1 var(--texte);letter-spacing:.14em;text-transform:uppercase;color:var(--doux);transition:opacity .4s}
+.om-indice::before{content:"";width:8px;height:8px;border-radius:50%;background:#D8352A;animation:omRec 1.2s steps(2) infinite}
+@keyframes omRec{50%{opacity:.2}}
+.om-sig{position:absolute;left:50%;top:50%;width:min(44vh,32vw);margin:calc(min(44vh,32vw) / -2) 0 0 calc(min(44vh,32vw) / -2);z-index:4;pointer-events:none;overflow:visible;color:var(--encre)}
+.om-sig path{stroke-dasharray:1;stroke-dashoffset:var(--d,1)}
+.om-sig .sig-l{stroke:currentColor;stroke-width:1.3;fill:currentColor;fill-opacity:var(--f,0)}
+.om-sig .sig-t{stroke:var(--or);stroke-width:1.3;fill:var(--or);fill-opacity:var(--f,0)}
+.om-sig .sig-c{fill:none;stroke:var(--or);stroke-width:5}
+.om-flash{position:absolute;inset:0;z-index:9;background:#fff;opacity:0;pointer-events:none}
+.om-flash.go{animation:omFlash .55s ease-out}
+@keyframes omFlash{0%{opacity:.8}100%{opacity:0}}
+/* appareil (dos d'un hybride plein format) */
+.om-cam{position:absolute;left:0;top:0;z-index:8;width:clamp(170px,16vw,250px);pointer-events:none;opacity:0;will-change:transform}
+.om-cam .cam-corps{scale:.55;transition:scale .55s var(--rebond)}
+.om.cam-on .om-cam{opacity:1;transition:opacity .3s}
+.om.cam-on .om-cam .cam-corps{scale:1}
+.om.cam-on .om-carte{cursor:none}
+.cam-corps{position:relative;aspect-ratio:1.52/1;border-radius:12px 16px 14px 12px;background:radial-gradient(120% 90% at 30% 10%,#3b3b3d 0,#232325 38%,#151516 75%),#1b1b1c;box-shadow:0 30px 60px -18px rgba(0,0,0,.6),0 8px 16px -6px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.14),inset 0 -2px 0 rgba(0,0,0,.6),inset 1px 0 0 rgba(255,255,255,.05)}
+.cam-corps::before{content:"";position:absolute;inset:0;border-radius:inherit;background:repeating-radial-gradient(circle at 20% 30%,rgba(255,255,255,.025) 0 1px,transparent 1px 3px);mix-blend-mode:screen;pointer-events:none}
+.cam-corps::after{content:"";position:absolute;right:-5%;top:6%;width:22%;height:90%;border-radius:10px 22px 22px 10px;background:repeating-linear-gradient(115deg,#1c1c1d 0 2px,#252527 2px 4px);box-shadow:inset 2px 0 4px rgba(0,0,0,.6),inset -1px 0 0 rgba(255,255,255,.06);z-index:-1}
+.cam-viseur{position:absolute;left:20%;bottom:95%;width:32%;height:27%;border-radius:12px 12px 2px 2px;background:linear-gradient(180deg,#38383a,#1e1e20 60%,#18181a);box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 -2px 4px rgba(0,0,0,.25)}
+.cam-viseur::before{content:"";position:absolute;left:14%;right:14%;top:16%;bottom:-8%;border-radius:10px 10px 6px 6px;background:radial-gradient(70% 60% at 50% 40%,#0a0a0b 40%,#161617 70%,#2a2a2c 100%);box-shadow:inset 0 0 0 2px #0c0c0d}
+.cam-viseur::after{content:"";position:absolute;left:34%;right:34%;top:34%;height:30%;border-radius:4px;background:radial-gradient(circle at 40% 35%,#3a4a5a,#05070a 70%);opacity:.9}
+.cam-molette{position:absolute;right:10%;bottom:96%;width:17%;height:11%;border-radius:4px 4px 1px 1px;background:repeating-linear-gradient(90deg,#4a4a4c 0 1.5px,#1d1d1f 1.5px 3.5px);box-shadow:inset 0 1px 0 rgba(255,255,255,.2)}
+.cam-declencheur{position:absolute;right:30%;bottom:97%;width:9%;height:7%;border-radius:50% 50% 2px 2px/80% 80% 2px 2px;background:linear-gradient(#8a8a8c,#4a4a4c);transition:translate .08s}
+.cam-ecran{position:absolute;left:5.5%;top:13%;width:64%;height:74%;border-radius:4px;overflow:hidden;background:#000;box-shadow:0 0 0 3px #0b0b0c,0 0 0 4px #2c2c2e,0 0 0 5px rgba(255,255,255,.05)}
+.cam-ecran::after{content:"";position:absolute;inset:0;background:linear-gradient(125deg,rgba(255,255,255,.16) 0,rgba(255,255,255,.04) 30%,transparent 46%);pointer-events:none}
+.cam-ecran img{position:absolute;left:0;top:0;width:300%;max-width:none;height:auto;will-change:transform}
+.cam-af{position:absolute;left:0;top:0;width:26%;aspect-ratio:1;translate:-50% -50%;border:1.5px solid rgba(255,255,255,.85);border-radius:2px;transition:border-color .2s}
+.cam-af.ok{border-color:#3BE36B}
+.cam-hud{position:absolute;inset:auto 0 0;display:flex;justify-content:space-between;gap:4px;padding:3px 5px;font:600 8px/1.2 var(--texte);color:#fff;background:linear-gradient(transparent,rgba(0,0,0,.6));font-variant-numeric:tabular-nums}
+.cam-hud span{opacity:.85}
+.cam-haut{position:absolute;inset:0 0 auto;display:flex;justify-content:space-between;padding:3px 5px;font:600 7px/1 var(--texte);color:#fff;opacity:.9}
+.cam-noir{position:absolute;inset:0;background:#000;opacity:0}
+.om-cam.clic .cam-noir{animation:omNoir .32s steps(1)}
+@keyframes omNoir{0%{opacity:1}60%{opacity:0}}
+.om-cam.clic .cam-declencheur{translate:0 2px}
+.cam-modele{position:absolute;left:5.5%;top:3%;font:600 8.5px/1 var(--texte);color:#7d7d80;letter-spacing:.05em}
+.cam-boutons{position:absolute;right:6%;top:12%;width:19%;height:78%}
+.cam-boutons i{position:absolute;left:50%;translate:-50% 0;border-radius:50%;background:radial-gradient(circle at 35% 30%,#4d4d50,#18181a 70%);box-shadow:0 1px 1px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.12)}
+.cam-boutons i:nth-child(1){top:0;width:46%;aspect-ratio:1}
+.cam-boutons i:nth-child(2){top:22%;width:40%;aspect-ratio:1;background:radial-gradient(circle at 35% 30%,#5a5a5d,#1c1c1e 70%)}
+.cam-boutons i:nth-child(3){top:44%;width:84%;aspect-ratio:1;background:radial-gradient(circle,#202022 30%,#0f0f10 31%,#0f0f10 35%,transparent 36%),repeating-conic-gradient(#3a3a3d 0 6deg,#1f1f21 6deg 12deg);box-shadow:inset 0 0 0 1px rgba(0,0,0,.7),0 1px 2px rgba(0,0,0,.5)}
+.cam-boutons i:nth-child(4){top:86%;width:34%;aspect-ratio:1}
+.om-tirage{position:absolute;z-index:7;width:clamp(70px,7vw,104px);aspect-ratio:4/5;padding:5px 5px 16px;background:#fff;border-radius:3px;box-shadow:0 18px 30px -10px rgba(0,0,0,.35);pointer-events:none;animation:omTirage 1.6s cubic-bezier(.2,.7,.3,1) forwards}
+.om-tirage img{width:100%;height:100%;object-fit:cover;object-position:50% 30%}
+@keyframes omTirage{0%{opacity:0;transform:translate(-50%,-50%) scale(.4) rotate(0)}15%{opacity:1}70%{opacity:1}100%{opacity:0;transform:translate(calc(-50% + var(--tx)),calc(-50% + 160px)) scale(1) rotate(var(--tr))}}
+html.haut-hero .barre .logo img{width:44px;height:44px;transition:width .35s,height .35s}
+.barre .logo img{transition:width .35s,height .35s}
+html.haut-hero .barre .logo{font-size:16px}
+html.om-nuit .barre::before{background:linear-gradient(180deg,rgba(26,23,20,.85) 0,rgba(26,23,20,.5) 55%,rgba(26,23,20,0) 100%)}
+html.om-nuit .barre .logo,html.om-nuit .barre nav a,html.om-nuit .barre .langues a{color:#E2DCCF}
+html.om-nuit .barre .logo img{filter:invert(1)}
+html.om-nuit .barre .langues.verre{background:rgba(255,255,255,.08);box-shadow:none}
+html.om-nuit .barre .langues.verre a[aria-current]{background:#F4F1EB;color:#1A1714}
+@media(max-width:900px){
+.om-scene{width:min(58vh,90vw);margin-left:calc(min(58vh,90vw) / -2)}
+.om-sig{width:min(38vh,50vw);margin:calc(min(38vh,50vw) / -2) 0 0 calc(min(38vh,50vw) / -2)}
+.om-textes{top:clamp(80px,11vh,110px);flex-direction:column;gap:12px}
+.om-g{width:auto;max-width:620px}.ouverture.om h1{font-size:clamp(25px,4.2vw,36px)}
+.om-d{width:auto;max-width:520px;text-align:left;padding:0}
+.ouverture.om .ligne{font-size:15px}.ouverture.om .dispo{font-size:13.5px;margin-top:6px}
+.om-indice{display:none}.om-cam .cam-hud span,.om-cam .cam-haut{display:none}}
+@media(max-width:640px){
+.ouverture.om{height:165vh}
+.om-ident{font-size:12.5px;margin-bottom:10px}
+.ouverture.om h1{font-size:clamp(24px,7vw,30px)}
+.ouverture.om .ligne{display:none}
+.om-scene{width:min(104vw,52vh);margin-left:calc(min(104vw,52vh) / -2)}
+.om-cam{width:128px}
+}
+@media(prefers-reduced-motion:reduce){.ouverture.om{height:auto}.om-colle{position:relative}.om-topo{animation:none}.om-cam,.om-indice{display:none}.om-sig{display:none}}
+
+/* v57 : corrections de mise en page */
+.mate-reco,.mate-reco[class]{grid-template-columns:minmax(0,1fr)!important;max-width:62ch}
+@media(min-width:761px){
+.solia .planche-duo{grid-template-columns:repeat(11,minmax(0,1fr));column-gap:10px}
+.solia .planche-duo .pl-groupe{display:grid;grid-template-columns:subgrid;grid-column:span 7;margin:0}
+.solia .planche-duo .pl-groupe.moi{grid-column:span 4}
+.solia .planche-duo .pl-groupe .planche-grille{display:grid;grid-template-columns:subgrid;grid-column:1/-1;column-gap:10px}
+.solia .planche-duo .pl-groupe figcaption{grid-column:1/-1}}
+.profondeur{pointer-events:none}.profondeur .prof{pointer-events:auto}
+.gal-indice{display:none}
+html.hzg .gal-indice{display:inline-flex;align-self:center;align-items:center;gap:8px;margin:0;padding:8px 16px;border-radius:99px;border:1px solid rgba(244,241,235,.22);font:600 12px/1 var(--texte);letter-spacing:.08em;text-transform:uppercase;color:#E2DCCF;transition:opacity .4s}
+html.hzg .gal-indice span{display:inline-block;animation:galIndice 1.4s ease-in-out infinite}
+@keyframes galIndice{50%{translate:0 4px}}
+/* v59 : défilement Lenis, barre de progression, tête de lecture qui accompagne la lecture de la page */
+html.lenis,html.lenis body{height:auto}
+.lenis.lenis-smooth{scroll-behavior:auto!important}
+.lenis.lenis-smooth [data-lenis-prevent]{overscroll-behavior:contain}
+.lenis.lenis-stopped{overflow:hidden}
+.defile{position:fixed;top:0;left:0;right:0;height:2px;z-index:60;pointer-events:none}
+.defile span{position:absolute;inset:0;background:var(--or);transform-origin:0 50%;transform:scaleX(0)}
+.fil{position:fixed;right:clamp(14px,1.6vw,26px);top:50%;height:min(52vh,460px);width:1px;z-index:35;pointer-events:none;color:#fff;mix-blend-mode:difference;opacity:0;transform:translate3d(0,-50%,0);transition:opacity .5s}
+html.fil-on .fil{opacity:1}
+.fil::before{content:"";position:absolute;inset:0;background:currentColor;opacity:.28}
+.fil i{position:absolute;right:0;width:7px;height:1px;background:currentColor;opacity:.55;font:600 9px/1 var(--texte);font-style:normal;letter-spacing:.08em}
+.fil i::after{content:attr(data-n);position:absolute;right:12px;top:-4px;opacity:0;transition:opacity .3s}
+.fil i.ici{opacity:1;width:11px}.fil i.ici::after{opacity:.9}
+.fil b{position:absolute;right:-4px;top:0;width:9px;height:9px;margin-top:-4.5px;border-radius:50%;background:currentColor;will-change:transform}
+.fil b::before{content:"";position:absolute;left:4px;top:-30vh;width:1px;height:30vh;background:currentColor;opacity:0}
+.fil-tc{position:absolute;right:18px;top:0;margin-top:-7px;white-space:nowrap;text-align:right;font:600 10.5px/1.25 var(--texte);letter-spacing:.06em;font-variant-numeric:tabular-nums;will-change:transform}
+.fil-tc small{display:none;font-size:9.5px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;opacity:.7}
+@media(max-width:1179px),(hover:none){.fil{display:none}}
+@media(prefers-reduced-motion:reduce){.fil{display:none}}
+.ouverture.om+.bande-reel{position:relative;z-index:2;margin-top:-24vh;background:var(--papier)}
+@media(prefers-reduced-motion:reduce){.ouverture.om+.bande-reel{margin-top:0}}
 </style>
 </head>
 <body>
@@ -1066,7 +1200,7 @@ html.hzg .grille-photos .ph{pointer-events:auto}
   <span class="compte" id="compte">100</span><span class="compte-ligne"><span id="compte-barre"></span></span>
 </div>
 
-<a class="evitement" href="#contenu">Saltar al contenido</a>
+<a class="evitement" href="#contenu">Ir al contenido</a>
 <header class="barre"><span class="progres" aria-hidden="true"></span>
   <div class="wrap">
     <a class="logo" href="#" aria-label="Volver arriba"><img src="../media/jc-monogramme-noir.svg" alt=""><span>Juan Cedeño Sánchez</span></a>
@@ -1081,25 +1215,39 @@ html.hzg .grille-photos .ph{pointer-events:auto}
 </header>
 
 <main id="contenu">
-  <section class="ouverture" aria-labelledby="titre">
-    <div class="wrap">
-      <div>
-        <div class="ident entree">
-          <figure class="portrait-mini" tabindex="0" role="button" aria-label="Ampliar mi retrato"><img src="../media/portrait.jpg" data-grand="../media/portrait-l.jpg" alt="Retrato de Juan Cedeño Sánchez" width="640" height="800" decoding="async"></figure>
-          <p>Comunicación internacional<br>Edición de vídeo y contenido para redes sociales<br>Toulouse</p>
+  <section class="ouverture om" aria-labelledby="titre">
+    <div class="om-colle">
+      <div class="om-fond" aria-hidden="true"><svg class="om-topo" viewBox="0 0 1000 1000" preserveAspectRatio="xMidYMid slice" focusable="false"></svg></div>
+      <div class="om-carte">
+        <svg class="om-topo" viewBox="0 0 1000 1000" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"></svg>
+        <div class="om-scene">
+          <div class="om-rig">
+            <img class="om-moi" src="../media/hero-moi.webp" srcset="../media/hero-moi-s.webp 600w, ../media/hero-moi.webp 900w" sizes="(max-width: 640px) 100vw, 60vw" alt="Retrato de Juan Cedeño Sánchez" width="900" height="884" fetchpriority="high" decoding="async">
+            <img class="om-gris" src="../media/hero-moi-gris.webp" alt="" width="900" height="884" decoding="async">
+          </div>
         </div>
-        <h1 id="titre" class="entree d1">Ayudo a empresas y asociaciones a dar a conocer sus proyectos con <em>foto</em> y <em>vídeo</em>.</h1>
-        <p class="ligne entree d2">Anuncios, testimonios y contenido para Instagram, TikTok y LinkedIn, del guion al montaje.</p>
-        <p class="dispo entree d2">Busco unas prácticas de 6 meses, de finales de marzo a septiembre de 2027, en Francia o en Europa. Máster en la Universidad Toulouse Jean Jaurès.</p>
-      </div>
-      <div class="reel scene entree d3">
-        <div class="ecran" tabindex="0" role="button" aria-label="Ampliar mi retrato">
-          <img id="portrait-img" class="scene-photo" src="../media/portrait-l.jpg" srcset="../media/portrait.jpg 640w, ../media/portrait-l.jpg 1200w" sizes="(max-width: 640px) 92vw, 36vw" alt="Retrato de Juan Cedeño Sánchez" width="1200" height="1500" fetchpriority="high" data-grand="../media/portrait-l.jpg">
-          <canvas class="liquide" aria-hidden="true"></canvas>
-          <span class="viseur" aria-hidden="true"><span class="v-coins"></span><span class="v-rec">REC</span><span class="v-tc">00:00:00:00</span><span class="v-info">4K · 25p</span></span>
+        <div class="om-textes">
+          <div class="om-g">
+            <p class="om-ident">Comunicación internacional<br>Edición de vídeo y contenido para redes<br>Toulouse</p>
+            <h1 id="titre" class="entree d1">Ayudo a empresas y asociaciones a que su trabajo se vea, con <em>foto</em> y <em>vídeo</em>.</h1>
+          </div>
+          <div class="om-d">
+            <p class="ligne">Anuncios, testimonios y contenido para Instagram, TikTok y LinkedIn. Escribo el guion, grabo y monto.</p>
+            <p class="dispo">Busco prácticas de 6 meses, de finales de marzo a septiembre de 2027, en Francia o en cualquier país de Europa. Estudio un máster en la Universidad Toulouse Jean Jaurès.</p>
+          </div>
         </div>
-        <span class="coin hg" aria-hidden="true"></span><span class="coin bd" aria-hidden="true"></span>
+        <p class="om-indice" aria-hidden="true">Haz clic y sácame una foto</p>
       </div>
+      <svg class="om-sig" viewBox="116.18 28.68 176.65 176.65" aria-hidden="true" focusable="false"><path class="sig-l" pathLength="1" d="M163.24 149.74Q155.64 149.74 150.29 147.69Q144.93 145.64 142.12 141.34Q139.3 137.05 139.3 130.21V129.07H154.05V130.51Q154.05 134.54 156.33 136.4Q158.61 138.26 162.71 138.26Q167.35 138.26 169.7 135.98Q172.06 133.7 172.06 128.69V96.54H187.49V128.08Q187.49 135.68 184.56 140.47Q181.64 145.26 176.24 147.5Q170.84 149.74 163.24 149.74ZM228.24 149.74Q217.3 149.74 210 146.66Q202.71 143.58 199.06 137.58Q195.41 131.58 195.41 122.68Q195.41 109.69 203.81 102.66Q212.21 95.63 228.32 95.63Q237.29 95.63 244.13 98.33Q250.97 101.02 254.81 105.93Q258.64 110.83 258.64 117.52H243.6Q243.6 114.25 241.66 111.93Q239.72 109.61 236.22 108.36Q232.73 107.1 228.09 107.1Q222.62 107.1 218.9 108.97Q215.17 110.83 213.23 114.1Q211.3 117.36 211.3 121.7V123.6Q211.3 127.93 213.23 131.23Q215.17 134.54 218.86 136.4Q222.54 138.26 227.86 138.26Q232.88 138.26 236.49 137.09Q240.1 135.91 242.04 133.63Q243.98 131.35 243.98 128.16H258.72Q258.72 134.62 255 139.48Q251.27 144.34 244.47 147.04Q237.67 149.74 228.24 149.74Z"/><path class="sig-t" pathLength="1" d="M170.98 89.63 Q170.98 86.68 173.18 83.54 Q175.38 80.39 179.42 78.29 Q183.47 76.17 189.01 76.17 Q193.41 76.17 197.51 77.15 Q201.62 78.13 205.49 79.22 Q209.36 80.3 212.95 80.3 Q215.61 80.3 217.29 79.07 Q218.96 77.84 219.54 76.17 L229.02 76.17 Q229.02 79.12 226.77 82.26 Q224.51 85.41 220.52 87.52 Q216.53 89.63 210.99 89.63 Q206.59 89.63 202.43 88.6 Q198.27 87.57 194.39 86.54 Q190.52 85.5 187.05 85.5 Q184.27 85.5 182.66 86.74 Q181.04 87.96 180.23 89.63Z"/><path class="sig-c" pathLength="1" d="M142.68 78.68V55.18H166.18M266.32 155.32V178.82H242.82"/></svg>
+      <div class="om-cam" aria-hidden="true">
+        <div class="cam-corps">
+          <span class="cam-viseur"></span><span class="cam-molette"></span><span class="cam-declencheur"></span>
+          <div class="cam-ecran"><img src="../media/portrait-l.jpg" alt="" width="1200" height="1500" decoding="async"><span class="cam-haut"><b>P</b><span>4K 25p</span><span>▮▮▮</span></span><span class="cam-af"></span><span class="cam-hud"><b class="cam-cpt">0000</b><span>1/250 · F2.8 · ISO 200</span></span><span class="cam-noir"></span></div>
+          <span class="cam-modele">α7 IV</span>
+          <span class="cam-boutons"><i></i><i></i><i></i><i></i></span>
+        </div>
+      </div>
+      <span class="om-flash" aria-hidden="true"></span>
     </div>
   </section>
 
@@ -1109,8 +1257,8 @@ html.hzg .grille-photos .ph{pointer-events:auto}
       <div class="reel-texte">
         <p class="chapitre"><i>01</i><span>En un minuto</span></p>
         <h2 id="t-reel">Show<em>reel</em></h2>
-        <p>Mi recorrido en un minuto, contado con mi voz, de Colombia a Toulouse. Mejor con sonido.</p>
-        <button type="button" class="btn" data-src="../media/showreel-720.mp4" data-poster="../media/showreel.jpg" data-repli="../media/sterilub-fr.mp4"><svg viewBox="0 0 18 18"><circle cx="9" cy="9" r="9" fill="#F4F1EB"/><path d="M7 5.5l5 3.5-5 3.5z" fill="#1A1714"/></svg>Ver con sonido</button>
+        <p>Un minuto, con mi propia voz, sobre cómo llegué de Colombia a Toulouse. Mejor con el sonido activado.</p>
+        <button type="button" class="btn" data-src="../media/showreel-720.mp4" data-poster="../media/showreel.jpg" data-repli="../media/sterilub-fr.mp4"><svg viewBox="0 0 18 18"><circle cx="9" cy="9" r="9" fill="#F4F1EB"/><path d="M7 5.5l5 3.5-5 3.5z" fill="#1A1714"/></svg>Reproducir con sonido</button>
       </div>
       <div class="reel">
         <button type="button" class="ecran" aria-label="Ver el showreel con sonido" data-src="../media/showreel-720.mp4" data-poster="../media/showreel.jpg" data-repli="../media/sterilub-fr.mp4">
@@ -1125,50 +1273,50 @@ html.hzg .grille-photos .ph{pointer-events:auto}
 
   <div class="bandeau" aria-hidden="true">
     <p class="bandeau-l"><span>Vídeo · Foto · Montaje · Redes sociales · </span></p>
-    <p class="bandeau-l serif"><span>Del guion al montaje · Prácticas de 6 meses desde finales de marzo de 2027 · </span></p>
+    <p class="bandeau-l serif"><span>Del guion al montaje final · Prácticas de 6 meses desde finales de marzo de 2027 · </span></p>
   </div>
 
   <section id="travaux" class="travaux">
     <nav class="sommaire" aria-label="Índice de proyectos"><a href="#p-solia"><i>01</i>Solia</a><a href="#p-sterilub"><i>02</i>Sterilub</a><a href="#p-breakaway"><i>03</i>Breakaway</a><a href="#p-moulin"><i>04</i>Le Moulin</a><a href="#p-swap"><i>05</i>Swap</a><a href="#p-matecito"><i>06</i>Matécito</a><a href="#p-autres"><i>07</i>CHU</a></nav>
-    <div class="wrap"><p class="chapitre"><i>02</i><span>Lo que me confiaron</span></p><h2 class="titre-projets">Proyectos y experiencia <em>profesional</em></h2></div>
+    <div class="wrap"><p class="chapitre"><i>02</i><span>Lo que me han encargado</span></p><h2 class="titre-projets">Proyectos y experiencia <em>profesional</em></h2></div>
 
     <article class="chap solia" id="p-solia" aria-labelledby="t-solia">
             <div class="wrap">
         <header class="chap-tete"><img class="logo-client" src="../media/logos/solia.png" alt="Solia Toulouse" width="172" height="60" loading="lazy" decoding="async"><p class="meta"><span class="ctx">Prácticas</span>2 meses, de abril a junio de 2026</p></header>
         <div class="cas">
           <div class="medias deux">
-            <button type="button" class="tel" data-src="../media/solia-pub.mp4" aria-label="Ver el anuncio de Meta de Solia, 13 segundos">
+            <button type="button" class="tel" data-src="../media/solia-pub.mp4" aria-label="Ver el anuncio de Solia para Meta (13 segundos)">
               <img src="../media/solia-pub.jpg" alt="" loading="lazy" decoding="async"><video src="../media/solia-pub-apercu.mp4" muted loop playsinline preload="none"></video>
               <span class="lire"><svg viewBox="0 0 18 18"><circle cx="9" cy="9" r="9" fill="#1A1714"/><path d="M7 5.5l5 3.5-5 3.5z" fill="#F4F1EB"/></svg>Anuncio Meta, 0:13</span>
             </button>
-            <button type="button" class="tel" data-src="../media/solia-temoignages.mp4" aria-label="Ver los testimonios de Solia, 35 segundos">
+            <button type="button" class="tel" data-src="../media/solia-temoignages.mp4" aria-label="Ver los testimonios de clientas de Solia (35 segundos)">
               <img src="../media/solia-temoignages.jpg" alt="" loading="lazy" decoding="async"><video src="../media/solia-temoignages-apercu.mp4" muted loop playsinline preload="none"></video>
               <span class="lire"><svg viewBox="0 0 18 18"><circle cx="9" cy="9" r="9" fill="#1A1714"/><path d="M7 5.5l5 3.5-5 3.5z" fill="#F4F1EB"/></svg>Testimonios, 0:35</span>
             </button>
           </div>
           <div>
-            <h3 id="t-solia">Acercar la fotobiomodulación al gran público</h3>
-            <p class="defi">Durante mis prácticas en SOLIA, una start-up de Toulouse, me encargué de la comunicación sobre la fotobiomodulación, una terapia suave que utiliza la luz para estimular los mecanismos naturales de reparación del cuerpo. Mi papel era encontrar las palabras y las imágenes para que quien la descubre entienda en qué consiste.</p>
+            <h3 id="t-solia">Explicar la fotobiomodulación a todo el mundo</h3>
+            <p class="defi">Durante mis prácticas en SOLIA, una start-up de Toulouse, llevé la comunicación sobre la fotobiomodulación, una terapia suave que usa la luz para activar los mecanismos naturales de reparación del cuerpo. Mi trabajo consistía en encontrar las palabras y las imágenes adecuadas para que alguien que nunca había oído hablar de ella entendiera de qué se trata.</p>
             <ul class="fait">
-              <li>Diseñé un anuncio para Meta, desde la idea inicial hasta el montaje final.</li>
-              <li>Grabé y monté testimonios de clientas para que contaran su experiencia con sus propias palabras.</li>
-              <li>Creé más de 30 contenidos para Instagram, TikTok, LinkedIn y Facebook.</li>
+              <li>Hice un anuncio para Meta de principio a fin, desde la idea hasta el montaje final.</li>
+              <li>Grabé y monté testimonios para que las clientas contaran su experiencia con sus propias palabras.</li>
+              <li>Creé más de 30 publicaciones para Instagram, TikTok, LinkedIn y Facebook.</li>
             </ul>
-            <p class="resultat"><b>6</b> clientes nuevos en 3 semanas gracias al anuncio, y 11 000 visualizaciones en una entrevista a una clienta.</p>
+            <p class="resultat"><b>6</b> clientes nuevos en tres semanas gracias al anuncio, y 11.000 reproducciones en una entrevista a una clienta.</p>
           </div>
         </div>
-        <div class="planche"><p class="planche-titre">SOLIA en imágenes</p><div class="planche-duo"><figure class="pl-groupe"><div class="planche-grille"><!--solia--><button type="button" class="zoom"><img src="../media/photos/solia-lets-go-led-m.jpg" srcset="../media/photos/solia-lets-go-led-m.jpg 667w, ../media/photos/solia-lets-go-led-l.jpg 1200w" sizes="(min-width: 860px) 150px, 25vw" width="667" height="1000" alt="Joven cruzando con un cartel «Let’s go LED»" loading="lazy" decoding="async" data-grand="../media/photos/solia-lets-go-led-l.jpg"></button><button type="button" class="zoom"><img src="../media/photos/solia-capitole-pancarte-m.jpg" srcset="../media/photos/solia-capitole-pancarte-m.jpg 800w, ../media/photos/solia-capitole-pancarte-l.jpg 1440w" sizes="(min-width: 860px) 150px, 25vw" width="800" height="1000" alt="Joven con un cartel delante del Capitolio" loading="lazy" decoding="async" data-grand="../media/photos/solia-capitole-pancarte-l.jpg"></button><button type="button" class="zoom"><img src="../media/photos/solia-visage-led-m.jpg" srcset="../media/photos/solia-visage-led-m.jpg 800w, ../media/photos/solia-visage-led-l.jpg 1440w" sizes="(min-width: 860px) 150px, 25vw" width="800" height="1000" alt="Rostro iluminado por la luz roja del tratamiento" loading="lazy" decoding="async" data-grand="../media/photos/solia-visage-led-l.jpg"></button><button type="button" class="zoom"><img src="../media/photos/solia-visage-rouge-m.jpg" srcset="../media/photos/solia-visage-rouge-m.jpg 667w, ../media/photos/solia-visage-rouge-l.jpg 1200w" sizes="(min-width: 860px) 150px, 25vw" width="667" height="1000" alt="Clienta tumbada bajo los LED rojos" loading="lazy" decoding="async" data-grand="../media/photos/solia-visage-rouge-l.jpg"></button><button type="button" class="zoom"><img src="../media/photos/solia-lumiere-bleue-m.jpg" srcset="../media/photos/solia-lumiere-bleue-m.jpg 667w, ../media/photos/solia-lumiere-bleue-l.jpg 1200w" sizes="(min-width: 860px) 150px, 25vw" width="667" height="1000" alt="Perfil de un rostro con luz azul" loading="lazy" decoding="async" data-grand="../media/photos/solia-lumiere-bleue-l.jpg"></button><button type="button" class="zoom"><img src="../media/photos/solia-panneau-led-m.jpg" srcset="../media/photos/solia-panneau-led-m.jpg 667w, ../media/photos/solia-panneau-led-l.jpg 1200w" sizes="(min-width: 860px) 150px, 25vw" width="667" height="1000" alt="Persona tumbada bajo el panel LED rojo" loading="lazy" decoding="async" data-grand="../media/photos/solia-panneau-led-l.jpg"></button><button type="button" class="zoom"><img src="../media/photos/solia-cabine-m.jpg" srcset="../media/photos/solia-cabine-m.jpg 667w, ../media/photos/solia-cabine-l.jpg 1200w" sizes="(min-width: 860px) 150px, 25vw" width="667" height="1000" alt="La cabina de tratamiento de Solia" loading="lazy" decoding="async" data-grand="../media/photos/solia-cabine-l.jpg"></button><!--/solia--></div><figcaption>Fotos que hice durante mis prácticas</figcaption></figure><figure class="pl-groupe moi"><div class="planche-grille"><!--solia2--><button type="button" class="zoom"><img src="../media/photos/solia-coulisses-camera-m.jpg" srcset="../media/photos/solia-coulisses-camera-m.jpg 800w, ../media/photos/solia-coulisses-camera-l.jpg 1440w" sizes="(min-width: 860px) 150px, 25vw" width="800" height="1000" alt="Yo grabando a una clienta bajo la luz roja" loading="lazy" decoding="async" data-grand="../media/photos/solia-coulisses-camera-l.jpg"></button><button type="button" class="zoom"><img src="../media/photos/solia-coulisses-miroir-m.jpg" srcset="../media/photos/solia-coulisses-miroir-m.jpg 460w, ../media/photos/solia-coulisses-miroir-l.jpg 829w" sizes="(min-width: 860px) 150px, 25vw" width="460" height="1000" alt="Yo en el espejo, cámara en mano, bajo la luz roja" loading="lazy" decoding="async" data-grand="../media/photos/solia-coulisses-miroir-l.jpg"></button><button type="button" class="zoom"><img src="../media/photos/scene-coulisses-portrait-m.jpg" srcset="../media/photos/scene-coulisses-portrait-m.jpg 800w, ../media/photos/scene-coulisses-portrait-l.jpg 1440w" sizes="(min-width: 860px) 150px, 25vw" width="800" height="1000" alt="Yo fotografiando a una joven en un pasillo" loading="lazy" decoding="async" data-grand="../media/photos/scene-coulisses-portrait-l.jpg"></button><button type="button" class="zoom"><img src="../media/photos/solia-moi-led-rouge-m.jpg" srcset="../media/photos/solia-moi-led-rouge-m.jpg 460w, ../media/photos/solia-moi-led-rouge-l.jpg 829w" sizes="(min-width: 860px) 150px, 25vw" width="460" height="1000" alt="Yo bajo la luz roja del tratamiento" loading="lazy" decoding="async" data-grand="../media/photos/solia-moi-led-rouge-l.jpg"></button><!--/solia2--></div></figure></div></div>
+        <div class="planche"><p class="planche-titre">SOLIA en imágenes</p><div class="planche-duo"><figure class="pl-groupe"><div class="planche-grille"><!--solia--><button type="button" class="zoom"><img src="../media/photos/solia-lets-go-led-m.jpg" srcset="../media/photos/solia-lets-go-led-m.jpg 667w, ../media/photos/solia-lets-go-led-l.jpg 1200w" sizes="(min-width: 860px) 150px, 25vw" width="667" height="1000" alt="Joven cruzando con un cartel «Let’s go LED»" loading="lazy" decoding="async" data-grand="../media/photos/solia-lets-go-led-l.jpg"></button><button type="button" class="zoom"><img src="../media/photos/solia-capitole-pancarte-m.jpg" srcset="../media/photos/solia-capitole-pancarte-m.jpg 800w, ../media/photos/solia-capitole-pancarte-l.jpg 1440w" sizes="(min-width: 860px) 150px, 25vw" width="800" height="1000" alt="Joven con un cartel delante del Capitolio" loading="lazy" decoding="async" data-grand="../media/photos/solia-capitole-pancarte-l.jpg"></button><button type="button" class="zoom"><img src="../media/photos/solia-visage-led-m.jpg" srcset="../media/photos/solia-visage-led-m.jpg 800w, ../media/photos/solia-visage-led-l.jpg 1440w" sizes="(min-width: 860px) 150px, 25vw" width="800" height="1000" alt="Rostro iluminado por la luz roja del tratamiento" loading="lazy" decoding="async" data-grand="../media/photos/solia-visage-led-l.jpg"></button><button type="button" class="zoom"><img src="../media/photos/solia-visage-rouge-m.jpg" srcset="../media/photos/solia-visage-rouge-m.jpg 667w, ../media/photos/solia-visage-rouge-l.jpg 1200w" sizes="(min-width: 860px) 150px, 25vw" width="667" height="1000" alt="Clienta tumbada bajo los LED rojos" loading="lazy" decoding="async" data-grand="../media/photos/solia-visage-rouge-l.jpg"></button><button type="button" class="zoom"><img src="../media/photos/solia-lumiere-bleue-m.jpg" srcset="../media/photos/solia-lumiere-bleue-m.jpg 667w, ../media/photos/solia-lumiere-bleue-l.jpg 1200w" sizes="(min-width: 860px) 150px, 25vw" width="667" height="1000" alt="Perfil de un rostro con luz azul" loading="lazy" decoding="async" data-grand="../media/photos/solia-lumiere-bleue-l.jpg"></button><button type="button" class="zoom"><img src="../media/photos/solia-panneau-led-m.jpg" srcset="../media/photos/solia-panneau-led-m.jpg 667w, ../media/photos/solia-panneau-led-l.jpg 1200w" sizes="(min-width: 860px) 150px, 25vw" width="667" height="1000" alt="Persona tumbada bajo el panel LED rojo" loading="lazy" decoding="async" data-grand="../media/photos/solia-panneau-led-l.jpg"></button><button type="button" class="zoom"><img src="../media/photos/solia-cabine-m.jpg" srcset="../media/photos/solia-cabine-m.jpg 667w, ../media/photos/solia-cabine-l.jpg 1200w" sizes="(min-width: 860px) 150px, 25vw" width="667" height="1000" alt="La cabina de tratamiento de Solia" loading="lazy" decoding="async" data-grand="../media/photos/solia-cabine-l.jpg"></button><!--/solia--></div><figcaption>Fotos que hice durante las prácticas</figcaption></figure><figure class="pl-groupe moi"><div class="planche-grille"><!--solia2--><button type="button" class="zoom"><img src="../media/photos/solia-coulisses-camera-m.jpg" srcset="../media/photos/solia-coulisses-camera-m.jpg 800w, ../media/photos/solia-coulisses-camera-l.jpg 1440w" sizes="(min-width: 860px) 150px, 25vw" width="800" height="1000" alt="Yo grabando a una clienta bajo la luz roja" loading="lazy" decoding="async" data-grand="../media/photos/solia-coulisses-camera-l.jpg"></button><button type="button" class="zoom"><img src="../media/photos/solia-coulisses-miroir-m.jpg" srcset="../media/photos/solia-coulisses-miroir-m.jpg 460w, ../media/photos/solia-coulisses-miroir-l.jpg 829w" sizes="(min-width: 860px) 150px, 25vw" width="460" height="1000" alt="Yo en el espejo, cámara en mano, bajo la luz roja" loading="lazy" decoding="async" data-grand="../media/photos/solia-coulisses-miroir-l.jpg"></button><button type="button" class="zoom"><img src="../media/photos/scene-coulisses-portrait-m.jpg" srcset="../media/photos/scene-coulisses-portrait-m.jpg 800w, ../media/photos/scene-coulisses-portrait-l.jpg 1440w" sizes="(min-width: 860px) 150px, 25vw" width="800" height="1000" alt="Yo fotografiando a una joven en un pasillo" loading="lazy" decoding="async" data-grand="../media/photos/scene-coulisses-portrait-l.jpg"></button><button type="button" class="zoom"><img src="../media/photos/solia-moi-led-rouge-m.jpg" srcset="../media/photos/solia-moi-led-rouge-m.jpg 460w, ../media/photos/solia-moi-led-rouge-l.jpg 829w" sizes="(min-width: 860px) 150px, 25vw" width="460" height="1000" alt="Yo bajo la luz roja del tratamiento" loading="lazy" decoding="async" data-grand="../media/photos/solia-moi-led-rouge-l.jpg"></button><!--/solia2--></div></figure></div></div>
       </div>
     </article>
 
     <article class="chap sterilub" id="p-sterilub" aria-labelledby="t-sterilub">
       <span class="goutte g1" aria-hidden="true"></span><span class="goutte g2" aria-hidden="true"></span><span class="goutte g3" aria-hidden="true"></span>
       <div class="wrap">
-        <header class="chap-tete"><img class="logo-client" src="../media/logos/sterilub.png" alt="Sterilub de CM Medical" width="278" height="60" loading="lazy" decoding="async"><p class="meta"><span class="ctx">Proyecto tutorizado</span>Máster, en equipo, 2026-2027</p></header>
+        <header class="chap-tete"><img class="logo-client" src="../media/logos/sterilub.png" alt="Sterilub, de CM Medical" width="278" height="60" loading="lazy" decoding="async"><p class="meta"><span class="ctx">Proyecto tutorizado</span>Máster, en equipo, 2026-2027</p></header>
         <div class="cas inverse">
           <div class="medias">
             <div class="avec-coulisse">
-            <button type="button" class="tel" data-src="../media/sterilub-es.mp4" aria-label="Ver el vídeo de Sterilub, 1 minuto 2 segundos">
+            <button type="button" class="tel" data-src="../media/sterilub-es.mp4" aria-label="Ver el vídeo de Sterilub (1 min 2 s)">
               <img src="../media/sterilub.jpg" alt="" loading="lazy" decoding="async"><video src="../media/sterilub-apercu.mp4" muted loop playsinline preload="none"></video>
               <span class="lire"><svg viewBox="0 0 18 18"><circle cx="9" cy="9" r="9" fill="#1A1714"/><path d="M7 5.5l5 3.5-5 3.5z" fill="#F4F1EB"/></svg>1:02</span>
             </button>
@@ -1176,17 +1324,17 @@ html.hzg .grille-photos .ph{pointer-events:auto}
             </div>
           </div>
           <div>
-            <h3 id="t-sterilub">Dar a conocer Sterilub, de las redes sociales a los congresos profesionales</h3>
-            <p class="defi">En un proyecto tutorizado de la universidad, acompaño a Christophe Micheau, inventor de Sterilub, en la comunicación de su producto para instrumental quirúrgico. Creo contenidos para redes sociales, realizo vídeos promocionales y le acompaño a ceremonias de entrega de premios.</p>
-            <div class="exemple"><p class="ex-tete">Ejemplo: el vídeo en cuatro idiomas</p><p>En los congresos, Christophe Micheau proyecta este vídeo en su stand para presentar Sterilub a los visitantes. Escribí el guion, me encargué del rodaje y lo monté con DaVinci Resolve. También grabé la voz en off de la versión en español.</p></div>
+            <h3 id="t-sterilub">Dar a conocer Sterilub, de las redes sociales a los congresos del sector</h3>
+            <p class="defi">En el marco de un proyecto tutorizado de la universidad, ayudo a Christophe Micheau, el inventor de Sterilub, a comunicar sobre su producto para instrumental quirúrgico. Creo contenido para redes sociales, hago vídeos promocionales y le acompaño a entregas de premios.</p>
+            <div class="exemple"><p class="ex-tete">Un ejemplo: un vídeo en cuatro idiomas</p><p>Christophe Micheau lo proyecta en su stand en los congresos para presentar Sterilub a quien se acerca. Escribí el guion, lo grabé y lo monté con DaVinci Resolve. La voz en off de la versión en español también es mía.</p></div>
             <div class="choix-langue" role="group" aria-label="Elegir el idioma del vídeo de Sterilub">
-              <p>Ver el vídeo en</p>
+              <p>Verlo en</p>
               <div class="cl"><button type="button" data-src="../media/sterilub-fr.mp4" lang="fr"><b>FR</b>Francés</button><button type="button" data-src="../media/sterilub-es.mp4" lang="es"><b>ES</b>Español</button><button type="button" data-src="../media/sterilub-en.mp4" lang="en"><b>EN</b>Inglés</button><button type="button" data-src="../media/sterilub-de.mp4" lang="de"><b>DE</b>Alemán</button></div>
             </div>
-            <p class="equipe">En equipo, también participé en el rediseño de la web y en la creación de publicaciones para LinkedIn.</p>
+            <p class="equipe">Con el equipo, también colaboré en el rediseño de la web y en las publicaciones de LinkedIn.</p>
           </div>
         </div>
-        <div class="planche"><p class="planche-titre">Mis fotografías de Sterilub</p><div class="planche-grille produits"><button type="button" class="zoom"><img src="../media/sterilub-p1-m.jpg" width="267" height="400" alt="Una gota de Sterilub en una pieza de mano" loading="lazy" decoding="async" data-grand="../media/sterilub-p1-l.jpg"></button><button type="button" class="zoom"><img src="../media/sterilub-p2-m.jpg" width="267" height="400" alt="Lubricación de un instrumento con una gasa" loading="lazy" decoding="async" data-grand="../media/sterilub-p2-l.jpg"></button><button type="button" class="zoom"><img src="../media/sterilub-p3-m.jpg" width="267" height="400" alt="Aplicación de Sterilub en un contraángulo" loading="lazy" decoding="async" data-grand="../media/sterilub-p3-l.jpg"></button><button type="button" class="zoom"><img src="../media/sterilub-p4-m.jpg" width="267" height="400" alt="Sterilub aplicado en una pieza de mano" loading="lazy" decoding="async" data-grand="../media/sterilub-p4-l.jpg"></button><button type="button" class="zoom"><img src="../media/sterilub-p5-m.jpg" width="267" height="400" alt="Christophe Micheau de espaldas, con camisa de Sterilub" loading="lazy" decoding="async" data-grand="../media/sterilub-p5-l.jpg"></button><button type="button" class="zoom tournage"><img src="../media/sterilub-tournage-m.jpg" width="267" height="400" alt="Yo rodando con Christophe Micheau, el inventor de Sterilub" loading="lazy" decoding="async" data-grand="../media/sterilub-tournage-l.jpg"><span class="tag">Rodando</span></button></div></div>
+        <div class="planche"><p class="planche-titre">Mis fotos de Sterilub</p><div class="planche-grille produits"><button type="button" class="zoom"><img src="../media/sterilub-p1-m.jpg" width="267" height="400" alt="Una gota de Sterilub sobre una pieza de mano" loading="lazy" decoding="async" data-grand="../media/sterilub-p1-l.jpg"></button><button type="button" class="zoom"><img src="../media/sterilub-p2-m.jpg" width="267" height="400" alt="Lubricando un instrumento con una gasa" loading="lazy" decoding="async" data-grand="../media/sterilub-p2-l.jpg"></button><button type="button" class="zoom"><img src="../media/sterilub-p3-m.jpg" width="267" height="400" alt="Aplicando Sterilub en un contraángulo" loading="lazy" decoding="async" data-grand="../media/sterilub-p3-l.jpg"></button><button type="button" class="zoom"><img src="../media/sterilub-p4-m.jpg" width="267" height="400" alt="Sterilub aplicado sobre una pieza de mano" loading="lazy" decoding="async" data-grand="../media/sterilub-p4-l.jpg"></button><button type="button" class="zoom"><img src="../media/sterilub-p5-m.jpg" width="267" height="400" alt="Christophe Micheau de espaldas, con una camisa de Sterilub" loading="lazy" decoding="async" data-grand="../media/sterilub-p5-l.jpg"></button><button type="button" class="zoom tournage"><img src="../media/sterilub-tournage-m.jpg" width="267" height="400" alt="Yo grabando con Christophe Micheau, el inventor de Sterilub" loading="lazy" decoding="async" data-grand="../media/sterilub-tournage-l.jpg"><span class="tag">En rodaje</span></button></div></div>
       </div>
     </article>
 
@@ -1194,21 +1342,21 @@ html.hzg .grille-photos .ph{pointer-events:auto}
       <svg class="croix-malte" aria-hidden="true" viewBox="0 0 100 100"><path fill="currentColor" d="M50 50 L28 6 L50 18 L72 6 Z M50 50 L94 28 L82 50 L94 72 Z M50 50 L72 94 L50 82 L28 94 Z M50 50 L6 72 L18 50 L6 28 Z"/></svg>
       <div class="malte-photos" aria-hidden="true"><figure class="mp mp1"><img src="../media/photos/voyage-la-valette-malte-m.jpg" alt="" loading="lazy" decoding="async"></figure><figure class="mp mp2"><img src="../media/malte-bus.jpg" alt="" loading="lazy" decoding="async"></figure><figure class="mp mp3"><img src="../media/malte-port.jpg" alt="" loading="lazy" decoding="async"></figure></div>
       <div class="wrap">
-        <header class="chap-tete"><img class="logo-client" src="../media/logos/breakaway.png" alt="Breakaway, Malta" width="223" height="60" loading="lazy" decoding="async"><p class="meta"><span class="ctx">Prácticas y después freelance</span>Malta, de septiembre de 2024 a enero de 2025</p></header>
+        <header class="chap-tete"><img class="logo-client" src="../media/logos/breakaway.png" alt="Breakaway, Malta" width="223" height="60" loading="lazy" decoding="async"><p class="meta"><span class="ctx">Prácticas y luego freelance</span>Malta, de septiembre de 2024 a enero de 2025</p></header>
         <div class="cas">
           <div class="medias">
             <div class="avec-coulisse">
-            <button type="button" class="tel" data-src="../media/breakaway.mp4" aria-label="Ver el vídeo de Breakaway, 46 segundos">
+            <button type="button" class="tel" data-src="../media/breakaway.mp4" aria-label="Ver el vídeo de Breakaway (46 segundos)">
               <img src="../media/breakaway-cover.jpg" alt="" loading="lazy" decoding="async"><video src="../media/breakaway-v12-apercu.mp4" muted loop playsinline preload="none"></video>
               <span class="lire"><svg viewBox="0 0 18 18"><circle cx="9" cy="9" r="9" fill="#1A1714"/><path d="M7 5.5l5 3.5-5 3.5z" fill="#F4F1EB"/></svg>0:46</span>
             </button>
             </div>
           </div>
           <div>
-            <h3 id="t-breakaway">Hacer de puente entre los institutos franceses y sus socios en Malta</h3>
-            <p class="defi">En Breakaway acompañé las estancias Erasmus+ de más de 160 alumnos y me ocupé del seguimiento de más de 50 centros. Antes y durante las movilidades, estaba en contacto con los institutos franceses y su profesorado. <span class="coupe-m"></span>En Malta recibía a los alumnos, me aseguraba de que la estancia fuera bien y hacía de enlace con los socios y las instituciones locales.</p>
-            <blockquote class="lecon"><p>Un profesor que prepara un viaje y un alumno que acaba de llegar a la isla no tienen las mismas preguntas. Aprendí a anticiparme a las del primero y a dar al segundo referencias concretas sobre el terreno.</p></blockquote>
-            <p class="freelance"><b>Trabajo freelance, 2025-2026</b>En 2025 y 2026 gestioné como freelance las cuentas de Instagram y Facebook de la agencia. Hice las fotos, los vídeos y las entrevistas publicadas en las dos redes.</p>
+            <h3 id="t-breakaway">Conectar institutos franceses con sus socios en Malta</h3>
+            <p class="defi">En Breakaway gestioné las estancias Erasmus+ de más de 160 alumnos y llevé el seguimiento de más de 50 centros. Antes y durante cada movilidad, estaba en contacto con los institutos franceses y sus profesores. <span class="coupe-m"></span>Ya en Malta, recibía a los alumnos, me aseguraba de que todo saliera bien durante su estancia y hacía de enlace con los socios y las instituciones de la isla.</p>
+            <blockquote class="lecon"><p>Un profesor que prepara un viaje y un alumno recién llegado a la isla no se hacen las mismas preguntas. Aprendí a adelantarme a las del primero y a darle al segundo pautas claras sobre el terreno.</p></blockquote>
+            <p class="freelance"><b>Freelance, 2025-2026</b>Durante 2025 y 2026 llevé como freelance las cuentas de Instagram y Facebook de la agencia, con las fotos, los vídeos y las entrevistas que se publicaban en ellas.</p>
           </div>
         </div>
       </div>
@@ -1217,43 +1365,43 @@ html.hzg .grille-photos .ph{pointer-events:auto}
     <article class="chap moulin" id="p-moulin" aria-labelledby="t-moulin">
       <svg class="moulin-deco" aria-hidden="true" viewBox="0 0 200 200"><g fill="none" stroke="currentColor" stroke-width="3"><path d="M100 100 L100 12 L124 18 L108 100"/><path d="M100 100 L188 100 L182 124 L100 108"/><path d="M100 100 L100 188 L76 182 L92 100"/><path d="M100 100 L12 100 L18 76 L100 92"/><circle cx="100" cy="100" r="7"/></g></svg><svg class="moulin-deco gauche" aria-hidden="true" viewBox="0 0 200 200"><g fill="none" stroke="currentColor" stroke-width="3"><path d="M100 100 L100 12 L124 18 L108 100"/><path d="M100 100 L188 100 L182 124 L100 108"/><path d="M100 100 L100 188 L76 182 L92 100"/><path d="M100 100 L12 100 L18 76 L100 92"/><circle cx="100" cy="100" r="7"/></g></svg>
       <div class="wrap">
-        <header class="chap-tete"><div class="moulin-id"><img src="../media/logos/moulin.png" alt="Le Moulin" width="74" height="80" loading="lazy" decoding="async"><p class="nom-client">Le Moulin<span>Residencia de estudiantes, Toulouse</span></p></div><p class="meta"><span class="ctx">Voluntariado</span>Voluntario desde enero de 2026</p></header>
+        <header class="chap-tete"><div class="moulin-id"><img src="../media/logos/moulin.png" alt="Le Moulin" width="74" height="80" loading="lazy" decoding="async"><p class="nom-client">Le Moulin<span>Local de estudiantes, Toulouse</span></p></div><p class="meta"><span class="ctx">Voluntariado</span>Voluntario desde enero de 2026</p></header>
         <div class="moulin-g">
           <div>
-            <p class="geant"><b>45.400</b>visualizaciones en mi primer Reel</p>
-            <h3 id="t-moulin">Dar vida a la residencia en Instagram</h3>
-            <p class="defi">Le Moulin es el local de estudiantes de la Universidad Toulouse Jean Jaurès, en el edificio Erasme. Un equipo de voluntarios lo mantiene en marcha y organiza durante todo el año fiestas, karaokes y muchos otros eventos. Mi papel es que los estudiantes tengan ganas de cruzar la puerta. <span class="coupe-m"></span>Lancé la cuenta de Instagram del local sin presupuesto: escribo los vídeos, los grabo, los monto y a veces salgo delante de la cámara. En 17 publicaciones, la cuenta pasó de 0 a 627 seguidores y superó las 155 000 visualizaciones.</p>
+            <p class="geant"><b>45.400</b>reproducciones en mi primer Reel</p>
+            <h3 id="t-moulin">Dar vida al local de estudiantes en Instagram</h3>
+            <p class="defi">Le Moulin es el local de estudiantes de la Universidad Toulouse Jean Jaurès, en el edificio Erasme. Lo lleva un equipo de voluntarios que organiza fiestas, karaokes y todo tipo de actividades durante el curso. Lo mío es conseguir que los estudiantes tengan ganas de pasarse. <span class="coupe-m"></span>Abrí la cuenta de Instagram desde cero y sin presupuesto: escribo los vídeos, los grabo, los monto y a veces me toca salir delante de la cámara. En 17 publicaciones, la cuenta pasó de 0 a 627 seguidores y superó las 155.000 reproducciones.</p>
           </div>
           <div class="reels">
-            <button type="button" class="tel" data-src="../media/moulin1.mp4" aria-label="Ver el primer Reel de Le Moulin, 20 segundos">
+            <button type="button" class="tel" data-src="../media/moulin1.mp4" aria-label="Ver el primer Reel de Le Moulin (20 segundos)">
               <img src="../media/moulin1.jpg" alt="" loading="lazy" decoding="async"><video src="../media/moulin1-apercu.mp4" muted loop playsinline preload="none"></video>
               <span class="lire"><svg viewBox="0 0 18 18"><circle cx="9" cy="9" r="9" fill="#1A1714"/><path d="M7 5.5l5 3.5-5 3.5z" fill="#F4F1EB"/></svg>Lanzamiento, 0:20</span>
             </button>
-            <button type="button" class="tel" data-src="../media/moulin3.mp4" aria-label="Ver el Reel sobre la apertura de la residencia, 10 segundos">
+            <button type="button" class="tel" data-src="../media/moulin3.mp4" aria-label="Ver el Reel de la apertura del local (10 segundos)">
               <img src="../media/moulin3.jpg" alt="" loading="lazy" decoding="async"><video src="../media/moulin3-apercu.mp4" muted loop playsinline preload="none"></video>
               <span class="lire"><svg viewBox="0 0 18 18"><circle cx="9" cy="9" r="9" fill="#1A1714"/><path d="M7 5.5l5 3.5-5 3.5z" fill="#F4F1EB"/></svg>Apertura, 0:10</span>
             </button>
           </div>
         </div>
-        <div class="planche graphisme"><p class="meta">También rediseñé el logo del local en Illustrator (el antiguo a la izquierda, el nuevo a la derecha). Después lo usamos en sus tarjetas de visita.</p><div class="planche-grille"><button type="button" class="zoom aimant" data-zone="#p-moulin" data-force="1.8"><img src="../media/moulin-logos.jpg" width="713" height="399" alt="Logo antiguo y nuevo de Le Moulin" loading="lazy" decoding="async" data-grand="../media/moulin-logos.jpg"></button></div></div>
+        <div class="planche graphisme"><p class="meta">También rediseñé el logo del local con Illustrator (el antiguo a la izquierda, el nuevo a la derecha). Ahora es el que aparece en sus tarjetas de visita.</p><div class="planche-grille"><button type="button" class="zoom aimant" data-zone="#p-moulin" data-force="1.8"><img src="../media/moulin-logos.jpg" width="713" height="399" alt="El logo antiguo y el nuevo de Le Moulin" loading="lazy" decoding="async" data-grand="../media/moulin-logos.jpg"></button></div></div>
       </div>
     </article>
 
     <article class="chap swap" id="p-swap" aria-labelledby="t-swap">
       <span class="deco d1" aria-hidden="true"></span><span class="deco d2" aria-hidden="true"></span><span class="deco d3" aria-hidden="true"></span><span class="deco d4" aria-hidden="true"></span>
       <div class="wrap">
-        <header class="chap-tete"><img class="logo-client logo-swap" src="../media/logos/swap.png" alt="Swap Thrift Store" width="94" height="90" loading="lazy" decoding="async"><p class="meta"><span class="ctx">Proyecto universitario</span>2026, con dos compañeros</p></header>
+        <header class="chap-tete"><img class="logo-client logo-swap" src="../media/logos/swap.png" alt="Swap Thrift Store" width="94" height="90" loading="lazy" decoding="async"><p class="meta"><span class="ctx">Proyecto universitario</span>2026, con dos compañeras de clase</p></header>
         <div class="cas inverse">
           <div class="medias">
-            <button type="button" class="tel" data-src="../media/swap.mp4" aria-label="Ver el vídeo de Swap, 1 minuto">
+            <button type="button" class="tel" data-src="../media/swap.mp4" aria-label="Ver el vídeo de Swap (1 minuto)">
               <img src="../media/swap.jpg" alt="" loading="lazy" decoding="async"><video src="../media/swap-apercu.mp4" muted loop playsinline preload="none"></video>
               <span class="lire"><svg viewBox="0 0 18 18"><circle cx="9" cy="9" r="9" fill="#1A1714"/><path d="M7 5.5l5 3.5-5 3.5z" fill="#F4F1EB"/></svg>1:00</span>
             </button>
           </div>
           <div>
-            <h3 id="t-swap">Un minuto para dar a conocer la ropa al peso</h3>
-            <p class="defi">¿Cómo explicar en un minuto que puedes intercambiar tu ropa y también comprarla al peso? Ese fue el punto de partida de este vídeo, hecho en clase para presentar Swap, una tienda de segunda mano con locales en Madrid y Barcelona. <span class="coupe-m"></span>Escribí el guion en español para un público joven, lo grabé con dos compañeros y luego monté el vídeo yo solo.</p>
-            <p class="note-real">Rodado con una Sony A7 IV, montado y subtitulado para redes sociales.</p>
+            <h3 id="t-swap">Un minuto para explicar la ropa al peso</h3>
+            <p class="defi">¿Cómo se explica en un minuto que puedes cambiar tu ropa y, además, comprarla al peso? Ese era el reto de este vídeo de clase para Swap, una tienda de ropa de segunda mano con locales en Madrid y Barcelona. <span class="coupe-m"></span>Escribí el guion en español pensando en un público joven, lo grabé con dos compañeras y lo monté yo solo.</p>
+            <p class="note-real">Grabado con una Sony A7 IV, montado y subtitulado para redes sociales.</p>
           </div>
         </div>
       </div>
@@ -1261,11 +1409,11 @@ html.hzg .grille-photos .ph{pointer-events:auto}
 
     <article class="chap matecito" id="p-matecito" aria-labelledby="t-matecito">
       <div class="wrap">
-        <header class="chap-tete"><img class="logo-client logo-mate" src="../media/matecito-logo.png" alt="Matécito" width="517" height="173" loading="lazy" decoding="async"><p class="meta"><span class="ctx">Proyecto universitario</span>Estrategia de comunicación, máster, en grupo</p></header>
+        <header class="chap-tete"><img class="logo-client logo-mate" src="../media/matecito-logo.png" alt="Matécito" width="517" height="173" loading="lazy" decoding="async"><p class="meta"><span class="ctx">Proyecto universitario</span>Estrategia de comunicación, máster, trabajo en grupo</p></header>
         <div class="cas">
           <div class="mate-scene" aria-hidden="true">
             <div class="mate-plan">
-              <div class="mate-carte"><span class="mate-k">La pregunta de partida</span><p>¿Cómo dar a conocer Matécito al consumidor francés?</p></div>
+              <div class="mate-carte"><span class="mate-k">El punto de partida</span><p>¿Cómo puede Matécito darse a conocer en Francia?</p></div>
               <img class="mate-masc" src="../media/matecito-mascotte-entiere.png" alt="" width="260" height="323" loading="lazy" decoding="async">
               <figure class="mate-concu c1"><img src="../media/matecito-concu-1.jpg" alt="" width="193" height="163" loading="lazy" decoding="async"></figure>
               <figure class="mate-concu c2"><img src="../media/matecito-concu-2.jpg" alt="" width="328" height="163" loading="lazy" decoding="async"></figure>
@@ -1274,17 +1422,16 @@ html.hzg .grille-photos .ph{pointer-events:auto}
             </div>
           </div>
           <div>
-            <h3 id="t-matecito">Dar a conocer una marca de mate en Francia</h3>
-            <p class="defi">Matécito es una marca joven de mate. En grupo, estudiamos el mercado de las bebidas naturales, analizamos la competencia y presentamos nuestras recomendaciones.</p>
+            <h3 id="t-matecito">Llevar una marca de mate a Francia</h3>
+            <p class="defi">Matécito es una marca joven de bebidas de mate. En grupo estudiamos el mercado de las bebidas naturales, analizamos la competencia y presentamos nuestras recomendaciones.</p>
             <p class="mate-sous">Nuestras recomendaciones</p>
             <ol class="mate-reco">
-              <li>Mantener lo que hace única a Matécito: una marca cercana, entre cultura y música.</li>
-              <li>Lanzar sabores pensados para el gusto francés.</li>
-              <li>Mantener un precio premium, pero asequible.</li>
-              <li>Empezar por lugares alternativos y después entrar en algunos supermercados elegidos.</li>
-              <li>Darse a conocer en redes sociales con influencers, eventos y ediciones limitadas.</li>
+              <li>Apostar por la identidad de Matécito: una marca cercana, ligada a la cultura y a la música.</li>
+              <li>Desarrollar sabores adaptados al gusto del público francés.</li>
+              <li>Mantener un posicionamiento premium sin dejar de ser asequible.</li>
+              <li>Empezar por puntos de venta alternativos y, después, entrar en una selección de cadenas de supermercados.</li>
+              <li>Ganar notoriedad en redes sociales con influencers, eventos y ediciones limitadas.</li>
             </ol>
-            <p class="resultat mate-role">En el grupo, yo me encargaba de la parte de comunicación.</p>
           </div>
         </div>
       </div>
@@ -1294,8 +1441,8 @@ html.hzg .grille-photos .ph{pointer-events:auto}
       <div class="briques" aria-hidden="true"><i style="left:-3%;top:22%;--z:.9;--w:150px"></i><i style="left:6%;top:70%;--z:.5;--w:110px"></i><i style="left:-1%;top:92%;--z:.7;--w:90px"></i><i style="left:92%;top:14%;--z:1;--w:170px"></i><i style="left:86%;top:58%;--z:.45;--w:120px"></i><i style="left:95%;top:84%;--z:.75;--w:100px"></i><i style="left:46%;top:2%;--z:.35;--w:80px"></i></div>
       <h3>Otro proyecto</h3>
       <article class="autre">
-        <p class="meta"><b>CHU de Toulouse</b><br>Encargo del CHU a mi promoción de primer año del máster en Comunicación Internacional, 2026</p>
-        <div><h4>Crear la identidad visual de las Rencontres des Data Managers</h4><p class="desc">Con mi promoción diseñamos la comunicación de las 12.ª Rencontres des Data Managers, organizadas por la ACADM el 6 y 7 de mayo de 2026 en Toulouse. <span class="coupe-m"></span>Creamos una identidad gráfica común y la aplicamos al programa, los carteles y las publicaciones para redes sociales, para que los participantes encontraran las mismas referencias visuales en cada soporte. Fue un verdadero trabajo en equipo: yo propuse carteles y visuales, y participé en el logo, la identidad gráfica y la elección de la tipografía.</p><div class="planche-grille defile"><button type="button" class="zoom"><img src="../media/acadm-1-m.jpg" width="311" height="440" alt="Cartel ACADM 2026" loading="lazy" decoding="async" data-grand="../media/acadm-1-l.jpg"></button><button type="button" class="zoom"><img src="../media/acadm-2-m.jpg" width="311" height="440" alt="Cartel de los 12.º encuentros de Data Managers" loading="lazy" decoding="async" data-grand="../media/acadm-2-l.jpg"></button><button type="button" class="zoom"><img src="../media/acadm-3-m.jpg" width="311" height="440" alt="Programa del día" loading="lazy" decoding="async" data-grand="../media/acadm-3-l.jpg"></button><button type="button" class="zoom"><img src="../media/acadm-4-m.jpg" width="311" height="440" alt="Propuestas de publicaciones de LinkedIn" loading="lazy" decoding="async" data-grand="../media/acadm-4-l.jpg"></button><button type="button" class="zoom"><img src="../media/acadm-5-m.jpg" width="311" height="440" alt="Guía de marca: logo, colores y tipografía" loading="lazy" decoding="async" data-grand="../media/acadm-5-l.jpg"></button></div></div>
+        <p class="meta"><b>CHU de Toulouse</b><br>Encargo del Hospital Universitario de Toulouse (CHU) a mi clase de primero del máster en Comunicación Internacional, 2026</p>
+        <div><h4>La identidad visual de las Rencontres des Data Managers</h4><p class="desc">Con mi clase diseñamos la comunicación de las 12.ª Rencontres des Data Managers, dos jornadas organizadas por la ACADM en Toulouse el 6 y el 7 de mayo de 2026. <span class="coupe-m"></span>Creamos una identidad visual común y la aplicamos al programa, a los carteles y a las publicaciones en redes, para que los asistentes la reconocieran en cada soporte. Fue un trabajo de equipo de verdad: yo propuse carteles y visuales, y participé en el logo, en la identidad visual y en la elección de la tipografía.</p><div class="planche-grille defile"><button type="button" class="zoom"><img src="../media/acadm-1-m.jpg" width="311" height="440" alt="Cartel de ACADM 2026" loading="lazy" decoding="async" data-grand="../media/acadm-1-l.jpg"></button><button type="button" class="zoom"><img src="../media/acadm-2-m.jpg" width="311" height="440" alt="Cartel del 12.º encuentro de Data Managers" loading="lazy" decoding="async" data-grand="../media/acadm-2-l.jpg"></button><button type="button" class="zoom"><img src="../media/acadm-3-m.jpg" width="311" height="440" alt="Programa de la jornada" loading="lazy" decoding="async" data-grand="../media/acadm-3-l.jpg"></button><button type="button" class="zoom"><img src="../media/acadm-4-m.jpg" width="311" height="440" alt="Propuestas de publicaciones para LinkedIn" loading="lazy" decoding="async" data-grand="../media/acadm-4-l.jpg"></button><button type="button" class="zoom"><img src="../media/acadm-5-m.jpg" width="311" height="440" alt="Identidad visual: logo, colores y tipografía" loading="lazy" decoding="async" data-grand="../media/acadm-5-l.jpg"></button></div></div>
       </article>
     </div>
   </section>
@@ -1303,7 +1450,7 @@ html.hzg .grille-photos .ph{pointer-events:auto}
   <section id="parole" class="parole" aria-labelledby="t-parole">
     <div class="wrap">
       <p class="chapitre"><i>03</i><span>Hablar en público</span></p>
-      <div class="tete-section"><h2 id="t-parole">Adaptar mi forma de <em>hablar</em></h2><p>Presentar, animar, captar a una sala: lo que sé hacer en directo.</p></div>
+      <div class="tete-section"><h2 id="t-parole">Saber adaptar mi <em>discurso</em></h2><p>Presentar, animar, mantener la atención de una sala: lo que hago cuando me toca hablar.</p></div>
       <div class="parole-g">
         <a class="conf" href="https://www.youtube.com/watch?v=SUihJyzuqno" target="_blank" rel="noopener noreferrer">
           <span class="conf-ecran">
@@ -1317,9 +1464,9 @@ html.hzg .grille-photos .ph{pointer-events:auto}
         <div class="parole-txt">
           <p class="meta logos-asso"><img src="../media/logos/graines.png" alt="Graines de chercheur.e.s" width="165" height="56" loading="lazy" decoding="async"><img src="../media/logos/cordees.png" alt="Les Cordées de la réussite" width="87" height="40" loading="lazy" decoding="async"></p>
           <p class="meta"><span class="ctx">Universidad de Pau</span></p>
-          <p class="defi">En la Universidad de Pau presenté en un anfiteatro una edición de Graines de chercheur.e.s, un encuentro de divulgación en ciencias humanas donde estudiantes de máster explican su investigación en pocos minutos.</p>
-          <p class="defi">También animé actividades científicas con alumnos de secundaria en el programa Cordées de la réussite.</p>
-          <p class="resultat">Estas experiencias me enseñaron a dar ritmo a un evento, a dirigir un grupo y a adaptar mi forma de hablar al público.</p>
+          <p class="defi">En la Universidad de Pau presenté, en un salón de actos, una edición de Graines de chercheur.e.s, un encuentro de divulgación en el que estudiantes de máster de humanidades explican su investigación en pocos minutos.</p>
+          <p class="defi">También dirigí talleres de ciencia para alumnos de secundaria dentro del programa Cordées de la réussite.</p>
+          <p class="resultat">Gracias a estas experiencias aprendí a marcar el ritmo de un evento, a llevar un grupo y a adaptar mi forma de hablar a cada público.</p>
         </div>
       </div>
     </div>
@@ -1329,11 +1476,12 @@ html.hzg .grille-photos .ph{pointer-events:auto}
     <div class="wrap">
       <div class="tete-section">
         <p class="chapitre"><i>04</i><span>Lo que fotografío</span></p>
-        <h2>Fotografía de viaje y reportajes <em>asociativos</em></h2>
-        <p>Esta selección reúne mis fotos personales y reportajes hechos para asociaciones y profesionales (concierto solidario y reparto de alimentos de COP1 Toulouse, gala de los másteres Take Off, retratos de profesionales).</p>
+        <h2>Fotografía de viajes y reportajes <em>solidarios</em></h2>
+        <p>Aquí se mezclan mis fotos personales con encargos para asociaciones y profesionales: un concierto solidario y un reparto de alimentos de COP1 Toulouse, la gala de los másteres Take Off y retratos para profesionales.</p>
       </div>
       <div class="photos" id="galerie"><div class="gal-pin"><div class="gal-colle">
         <div class="filtres" role="group" aria-label="Elegir una serie"><!--filtres--><button type="button" data-f="voyage" aria-pressed="true">Viajes<span>13</span></button><button type="button" data-f="espagne" aria-pressed="false">España<span>6</span></button><button type="button" data-f="france" aria-pressed="false">Francia<span>5</span></button><button type="button" data-f="toulouse" aria-pressed="false">Toulouse<span>9</span></button><button type="button" data-f="evenement" aria-pressed="false">Eventos<span>10</span></button><button type="button" data-f="portrait" aria-pressed="false">Retratos<span>3</span></button><button type="button" data-f="scene" aria-pressed="false">Sesiones creativas<span>9</span></button><button type="button" data-f="animaux" aria-pressed="false">Animales<span>6</span></button><button type="button" data-f="sport" aria-pressed="false">Deporte<span>5</span></button><!--/filtres--></div>
+        <p class="gal-indice" aria-hidden="true">Sigue bajando para ver todas las fotos <span>↓</span></p>
         <p class="sr" id="nb-photos" aria-live="polite" data-mot="fotos"></p>
         <div class="grille-photos" id="grille"><!--galerie-->
 <figure class="ph" data-cat="voyage"><button type="button" class="zoom"><img src="../media/photos/voyage-split-croatie-m.jpg" srcset="../media/photos/voyage-split-croatie-m.jpg 800w, ../media/photos/voyage-split-croatie-l.jpg 1080w" sizes="(min-width: 1100px) 280px, (min-width: 700px) 23vw, 48vw" width="800" height="1000" alt="Tejados de Split entre los árboles, montañas al fondo" loading="lazy" decoding="async" data-grand="../media/photos/voyage-split-croatie-l.jpg"></button><figcaption>Split, Croacia</figcaption></figure>
@@ -1406,14 +1554,14 @@ html.hzg .grille-photos .ph{pointer-events:auto}
         <div class="gal-barre" aria-hidden="true"><span></span></div>
       </div></div></div>
       <div class="iguazu">
-        <button type="button" class="tel" data-src="../media/iguazu.mp4" data-boucle aria-label="Ver el vídeo de las cataratas del Iguazú, 12 segundos">
+        <button type="button" class="tel" data-src="../media/iguazu.mp4" data-boucle aria-label="Ver el vídeo de las cataratas del Iguazú (12 segundos)">
               <img src="../media/iguazu-cover.jpg" alt="" loading="lazy" decoding="async"><video src="../media/iguazu-apercu.mp4" muted loop playsinline preload="none"></video>
               <span class="lire"><svg viewBox="0 0 18 18"><circle cx="9" cy="9" r="9" fill="#1A1714"/><path d="M7 5.5l5 3.5-5 3.5z" fill="#F4F1EB"/></svg>0:12</span>
             </button>
-        <div><h3>Iguazú, Argentina</h3><p class="txt">Un cuadro en un museo y después las cataratas de verdad. Doce segundos, grabados y editados por mí.</p></div>
+        <div><h3>Iguazú, Argentina</h3><p class="txt">Empieza con un cuadro en un museo y termina en las cataratas de verdad. Doce segundos que grabé y monté yo.</p></div>
         <div class="profondeur">
-          <button type="button" class="zoom prof p1" data-z="1"><img src="../media/photos/iguazu-chutes-m.jpg" srcset="../media/photos/iguazu-chutes-m.jpg 675w, ../media/photos/iguazu-chutes-l.jpg 1350w" sizes="(min-width: 760px) 260px, 46vw" width="675" height="900" alt="Las cataratas del Iguazú entre la selva" loading="lazy" decoding="async" data-grand="../media/photos/iguazu-chutes-l.jpg"></button>
-          <button type="button" class="zoom prof p2" data-z="0.45"><img src="../media/photos/voyage-perito-moreno-m.jpg" width="800" height="1000" alt="Front du glacier au-dessus d’un lac gris" loading="lazy" decoding="async" data-grand="../media/photos/voyage-perito-moreno-l.jpg"></button>
+          <button type="button" class="zoom prof p1" data-z="1"><img src="../media/photos/iguazu-chutes-m.jpg" srcset="../media/photos/iguazu-chutes-m.jpg 675w, ../media/photos/iguazu-chutes-l.jpg 1350w" sizes="(min-width: 760px) 260px, 46vw" width="675" height="900" alt="Las cataratas del Iguazú en medio de la selva" loading="lazy" decoding="async" data-grand="../media/photos/iguazu-chutes-l.jpg"></button>
+          <button type="button" class="zoom prof p2" data-z="0.45"><img src="../media/photos/voyage-perito-moreno-m.jpg" width="800" height="1000" alt="El frente del glaciar sobre un lago gris" loading="lazy" decoding="async" data-grand="../media/photos/voyage-perito-moreno-l.jpg"></button>
         </div>
       </div>
     </div>
@@ -1422,10 +1570,10 @@ html.hzg .grille-photos .ph{pointer-events:auto}
   <section id="savoir-faire">
     <div class="sf-flottants" aria-hidden="true"><span class="sf-i" data-z="0.9" style="left:3%;top:38%;--z:0.9"><img src="../media/apps/capcut.svg" alt="" width="64" height="64" loading="lazy" decoding="async"></span><span class="sf-i" data-z="0.85" style="left:60%;top:15%;--z:0.85"><img src="../media/apps/davinci.svg" alt="" width="64" height="64" loading="lazy" decoding="async"></span><span class="sf-i" data-z="1" style="left:88%;top:10%;--z:1"><img src="../media/apps/premiere.svg" alt="" width="64" height="64" loading="lazy" decoding="async"></span><span class="sf-i" data-z="0.3" style="left:93%;top:52%;--z:0.3"><img src="../media/apps/aftereffects.svg" alt="" width="64" height="64" loading="lazy" decoding="async"></span><span class="sf-i" data-z="0.7" style="left:4%;top:84%;--z:0.7"><img src="../media/apps/lightroom.svg" alt="" width="64" height="64" loading="lazy" decoding="async"></span><span class="sf-i" data-z="0.8" style="left:71%;top:24%;--z:0.8"><img src="../media/apps/photoshop.svg" alt="" width="64" height="64" loading="lazy" decoding="async"></span><span class="sf-i" data-z="0.55" style="left:47%;top:4%;--z:0.55"><img src="../media/apps/canva.svg" alt="" width="64" height="64" loading="lazy" decoding="async"></span><span class="sf-i" data-z="0.75" style="left:85%;top:15%;--z:0.75"><img src="../media/apps/notion.svg" alt="" width="64" height="64" loading="lazy" decoding="async"></span></div>
     <div class="wrap">
-      <p class="chapitre"><i>05</i><span>Mis herramientas</span></p><div class="tete-section"><h2>Habilidades y <em>herramientas</em></h2></div>
+      <p class="chapitre"><i>05</i><span>Mis herramientas</span></p><div class="tete-section"><h2>Lo que sé hacer y mis <em>herramientas</em></h2></div>
       <div class="sf">
-        <ul class="sf-liste"><li>Rodaje y montaje</li><li>Entrevistas a cámara</li><li>Redacción para redes</li><li>Anuncios de Meta</li><li>Foto de producto y retrato</li><li>Animaciones sencillas</li><li>Estadísticas y análisis de resultados</li><li>Respetar una guía de marca</li><li>Trabajo en tres idiomas</li></ul>
-        <div class="outils-g"><p class="outils-note">Son mis favoritos, aunque también uso otros.</p><div class="groupe"><h3>Vídeo</h3><ul><li><img src="../media/apps/capcut.svg" alt="" width="28" height="28" loading="lazy" decoding="async">CapCut Pro</li><li><img src="../media/apps/davinci.svg" alt="" width="28" height="28" loading="lazy" decoding="async">DaVinci Resolve</li><li><img src="../media/apps/premiere.svg" alt="" width="28" height="28" loading="lazy" decoding="async">Premiere Pro</li><li><img src="../media/apps/aftereffects.svg" alt="" width="28" height="28" loading="lazy" decoding="async">After Effects</li></ul></div><div class="groupe"><h3>Fotografía</h3><ul><li><img src="../media/apps/lightroom.svg" alt="" width="28" height="28" loading="lazy" decoding="async">Lightroom</li><li><img src="../media/apps/photoshop.svg" alt="" width="28" height="28" loading="lazy" decoding="async">Photoshop</li><li><img src="../media/apps/illustrator.svg" alt="" width="28" height="28" loading="lazy" decoding="async">Illustrator</li></ul></div><div class="groupe"><h3>Redes y organización</h3><ul><li><img src="../media/apps/meta.svg" alt="" width="28" height="28" loading="lazy" decoding="async">Meta Business Suite</li><li><img src="../media/apps/analytics.svg" alt="" width="28" height="28" loading="lazy" decoding="async">Google Analytics</li><li><img src="../media/apps/canva.svg" alt="" width="28" height="28" loading="lazy" decoding="async">Canva</li><li><img src="../media/apps/notion.svg" alt="" width="28" height="28" loading="lazy" decoding="async">Notion</li></ul></div><figure class="materiel"><span class="mat-photo"><img src="../media/sony-a7iv.jpg" alt="Mi cámara, una Sony A7 IV" width="480" height="480" loading="lazy" decoding="async"></span><figcaption><b>Equipo</b>Sony A7 IV, objetivo Tamron 28-200 mm.</figcaption></figure></div>
+        <ul class="sf-liste"><li>Grabación y montaje</li><li>Entrevistas a cámara</li><li>Redacción para redes</li><li>Anuncios en Meta</li><li>Fotografía de producto y retrato</li><li>Animaciones sencillas</li><li>Métricas y análisis de resultados</li><li>Aplicar una identidad visual</li><li>Trabajo en tres idiomas</li></ul>
+        <div class="outils-g"><p class="outils-note">Son los que más uso, pero no los únicos.</p><div class="groupe"><h3>Vídeo</h3><ul><li><img src="../media/apps/capcut.svg" alt="" width="28" height="28" loading="lazy" decoding="async">CapCut Pro</li><li><img src="../media/apps/davinci.svg" alt="" width="28" height="28" loading="lazy" decoding="async">DaVinci Resolve</li><li><img src="../media/apps/premiere.svg" alt="" width="28" height="28" loading="lazy" decoding="async">Premiere Pro</li><li><img src="../media/apps/aftereffects.svg" alt="" width="28" height="28" loading="lazy" decoding="async">After Effects</li></ul></div><div class="groupe"><h3>Fotografía</h3><ul><li><img src="../media/apps/lightroom.svg" alt="" width="28" height="28" loading="lazy" decoding="async">Lightroom</li><li><img src="../media/apps/photoshop.svg" alt="" width="28" height="28" loading="lazy" decoding="async">Photoshop</li><li><img src="../media/apps/illustrator.svg" alt="" width="28" height="28" loading="lazy" decoding="async">Illustrator</li></ul></div><div class="groupe"><h3>Redes y organización</h3><ul><li><img src="../media/apps/meta.svg" alt="" width="28" height="28" loading="lazy" decoding="async">Meta Business Suite</li><li><img src="../media/apps/analytics.svg" alt="" width="28" height="28" loading="lazy" decoding="async">Google Analytics</li><li><img src="../media/apps/canva.svg" alt="" width="28" height="28" loading="lazy" decoding="async">Canva</li><li><img src="../media/apps/notion.svg" alt="" width="28" height="28" loading="lazy" decoding="async">Notion</li></ul></div><figure class="materiel"><span class="mat-photo"><img src="../media/sony-a7iv.jpg" alt="Mi cámara, una Sony A7 IV" width="480" height="480" loading="lazy" decoding="async"></span><figcaption><b>Equipo</b>Sony A7 IV con un objetivo Tamron 28-200 mm.</figcaption></figure></div>
       </div>
     </div>
   </section>
@@ -1437,19 +1585,19 @@ html.hzg .grille-photos .ph{pointer-events:auto}
         <figure class="photo-apropos" tabindex="0" role="button" aria-label="Ampliar mi retrato"><img src="../media/portrait-apropos.jpg" data-grand="../media/portrait-apropos-l.jpg" alt="Retrato de Juan Cedeño Sánchez en Toulouse" width="640" height="800" loading="lazy"></figure>
         <div class="txt">
           <p class="logos-parcours"><img src="../media/logos/ut2j.png" alt="Universidad Toulouse Jean Jaurès" width="168" height="40" loading="lazy" decoding="async"><img src="../media/logos/arimoc.png" alt="ARIMOC du Béarn" width="104" height="40" loading="lazy" decoding="async"></p>
-          <p class="grand">Busco unas prácticas en el equipo de comunicación de una gran empresa, para hacer vídeo y aprender de gente con experiencia.</p>
-          <h3 class="contact-autres">Trabajar en contacto con los demás</h3>
-          <p>Durante mis estudios trabajé en hostelería y en un centro de llamadas. También acompañé durante tres años a personas con discapacidad en la ARIMOC du Béarn, en Pau. <span class="coupe-m"></span>Estas experiencias me enseñaron a encontrar rápido mi sitio en un equipo y a adaptar mi forma de comunicar. Hoy, en un rodaje o en una entrevista, sé seguir el ritmo del equipo sin perder de vista a la persona que tengo delante.</p>
-          <a class="btn clair cv" id="cv" href="../media/cv-juan-cedeno.pdf" download hidden>Descargar mi CV (PDF, en francés)</a>
+          <p class="grand">Me gustaría entrar en el equipo de comunicación de una gran empresa, hacer vídeo y aprender de gente con mucha experiencia.</p>
+          <h3 class="contact-autres">Trabajar con gente</h3>
+          <p>Mientras estudiaba trabajé en hostelería y en un centro de atención telefónica, y pasé tres años acompañando a personas con discapacidad en la ARIMOC du Béarn, en Pau. <span class="coupe-m"></span>Estos trabajos me enseñaron a integrarme rápido en un equipo y a adaptar mi manera de comunicar. Hoy, tanto en un rodaje como en una entrevista, sé seguir el ritmo del equipo sin dejar de estar pendiente de la persona que tengo delante.</p>
+          <a class="btn clair cv" id="cv" href="../media/cv-juan-cedeno-es.pdf" download hidden>Descargar mi CV (PDF)</a>
         </div>
         <ul class="fiche">
           <li><span>Máster en Comunicación Internacional</span><span>UT2J, 2025-2027</span></li>
-          <li><span>Grado en Lenguas Extranjeras Aplicadas, matrícula de honor</span><span>Pau, 2022-2025</span></li>
+          <li><span>Grado en Lenguas Extranjeras Aplicadas, con matrícula</span><span>Pau, 2022-2025</span></li>
           <li><span>Español</span><span>lengua materna</span></li>
           <li><span>Francés y catalán</span><span>bilingüe</span></li>
-          <li><span>Inglés</span><span>fluido (C2)</span></li>
-          <li><span>Alemán</span><span>intermedio (B1)</span></li>
-          <li><span>Carné de conducir B</span><span>disponible para moverme</span></li>
+          <li><span>Inglés</span><span>nivel C2</span></li>
+          <li><span>Alemán</span><span>nivel intermedio (B1)</span></li>
+          <li><span>Carné de conducir B</span><span>disponibilidad para trasladarme</span></li>
         </ul>
       </div>
     </div>
@@ -1458,11 +1606,11 @@ html.hzg .grille-photos .ph{pointer-events:auto}
   <section id="contact" class="contact">
     <div class="wrap">
       <p class="chapitre"><i>07</i><span>¿Hablamos?</span></p>
-      <h2><em>Contacto</em></h2>
-      <p class="chapeau">Disponible para hablar, por videollamada o en Toulouse.</p>
+      <h2>Escríbe<em>me</em></h2>
+      <p class="chapeau">Encantado de hablar contigo, por videollamada o en persona en Toulouse.</p>
       <div class="coords">
         <a id="mail" href="#contact" data-u="juanfranschz" data-d="gmail.com"><span><img src="../media/apps/gmail.svg" alt="" width="22" height="22" loading="lazy" decoding="async">Correo</span><b>juanfranschz [at] gmail.com</b></a>
-        <a id="tel" href="#contact" data-p="33 6 30 74 72 10"><span><img src="../media/apps/telephone.svg" alt="" width="22" height="22" loading="lazy" decoding="async">Teléfono</span><b>Mostrar el número</b></a>
+        <a id="tel" href="#contact" data-p="33 6 30 74 72 10"><span><img src="../media/apps/telephone.svg" alt="" width="22" height="22" loading="lazy" decoding="async">Teléfono</span><b>Ver el número</b></a>
         <a href="https://www.linkedin.com/in/juan-cedeno-s%C3%A1nchez-24a3b8312/" target="_blank" rel="noopener noreferrer"><span><img src="../media/apps/linkedin.svg" alt="" width="22" height="22" loading="lazy" decoding="async">LinkedIn</span><b>Juan Cedeño Sánchez</b></a>
         <a href="https://www.instagram.com/juanfran.cs/" target="_blank" rel="noopener noreferrer"><span><img src="../media/apps/instagram.svg" alt="" width="22" height="22" loading="lazy" decoding="async">Instagram</span><b>@juanfran.cs</b></a>
       </div>
@@ -1470,14 +1618,14 @@ html.hzg .grille-photos .ph{pointer-events:auto}
     </div>
   </section>
 </main>
-<nav class="guide" id="guide" aria-label="Visita guiada"><span class="g-num" id="g-num">00</span><span class="g-nom" id="g-nom" aria-live="polite">Bienvenida</span><a class="g-suite" id="g-suite" href="#showreel" data-debut="Empezar la visita" data-suite="Siguiente" data-fin="Volver al inicio"><span id="g-mot">Empezar la visita</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M3.5 8.5 8 13l4.5-4.5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></a></nav>
+<nav class="guide" id="guide" aria-label="Recorrido guiado"><span class="g-num" id="g-num">00</span><span class="g-nom" id="g-nom" aria-live="polite">Hola</span><a class="g-suite" id="g-suite" href="#showreel" data-debut="Empezar el recorrido" data-suite="Siguiente" data-fin="Volver al principio"><span id="g-mot">Empezar el recorrido</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M3.5 8.5 8 13l4.5-4.5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></a></nav>
 <div class="curseur" aria-hidden="true" data-lire="Ver" data-voir="Abrir"><span></span></div>
 
 <footer>
   <div class="wrap">
     <img src="../media/jc-monogramme-noir.svg" alt="Logo JC" loading="lazy" decoding="async">
     <span>© 2026 Juan Cedeño Sánchez, Toulouse</span>
-    <details class="legal"><summary>Aviso legal</summary><p>Web personal y no comercial editada por Juan Cedeño Sánchez, Toulouse, Francia (contacto arriba). Alojamiento: GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, Estados Unidos. Sin cookies, sin estadísticas, sin recogida de datos. Los vídeos se muestran con el consentimiento de las organizaciones y personas que aparecen en ellos, y siguen siendo propiedad de quienes los encargaron. Música libre de derechos o creada para los proyectos. Fuentes Archivo, Instrument Sans e Instrument Serif (licencia SIL OFL), alojadas en esta web. Textos y fotos © Juan Cedeño Sánchez, prohibida su reproducción sin permiso. Para cualquier solicitud, incluida la retirada de contenido, escribe a la dirección de correo de arriba.</p></details>
+    <details class="legal"><summary>Aviso legal</summary><p>Web personal sin fines comerciales, gestionada por Juan Cedeño Sánchez desde Toulouse, Francia (datos de contacto más arriba). Alojamiento: GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, Estados Unidos. No usa cookies ni herramientas de analítica, y no recoge ningún dato. Los vídeos se publican con el permiso de las entidades y personas que aparecen en ellos y pertenecen a quienes los encargaron. La música es libre de derechos o se creó para cada proyecto. Las fuentes Archivo, Instrument Sans e Instrument Serif (licencia SIL OFL) están alojadas en esta web. Textos y fotos © Juan Cedeño Sánchez; no se permite su reproducción sin autorización. Para cualquier petición, incluida la retirada de contenido, escribe a la dirección de correo indicada más arriba.</p></details>
   </div>
 </footer>
 
@@ -1495,10 +1643,28 @@ html.hzg .grille-photos .ph{pointer-events:auto}
   <button type="button" class="v-nav" id="v-suiv" aria-label="Foto siguiente"><span aria-hidden="true">→</span></button>
 </dialog>
 
+<div class="defile" aria-hidden="true"><span></span></div>
+<div class="fil" aria-hidden="true"><b></b><span class="fil-tc">00:00:00:00<small></small></span></div>
+<script>/* Lenis 1.1.13, darkroom.engineering, licence MIT */
+!function(t,i){"object"==typeof exports&&"undefined"!=typeof module?module.exports=i():"function"==typeof define&&define.amd?define(i):(t="undefined"!=typeof globalThis?globalThis:t||self).Lenis=i()}(this,(function(){"use strict";function clamp(t,i,e){return Math.max(t,Math.min(i,e))}class Animate{constructor(){this.isRunning=!1,this.value=0,this.from=0,this.to=0,this.currentTime=0}advance(t){var i;if(!this.isRunning)return;let e=!1;if(this.duration&&this.easing){this.currentTime+=t;const i=clamp(0,this.currentTime/this.duration,1);e=i>=1;const s=e?1:this.easing(i);this.value=this.from+(this.to-this.from)*s}else this.lerp?(this.value=function damp(t,i,e,s){return function lerp(t,i,e){return(1-e)*t+e*i}(t,i,1-Math.exp(-e*s))}(this.value,this.to,60*this.lerp,t),Math.round(this.value)===this.to&&(this.value=this.to,e=!0)):(this.value=this.to,e=!0);e&&this.stop(),null===(i=this.onUpdate)||void 0===i||i.call(this,this.value,e)}stop(){this.isRunning=!1}fromTo(t,i,{lerp:e,duration:s,easing:o,onStart:n,onUpdate:l}){this.from=this.value=t,this.to=i,this.lerp=e,this.duration=s,this.easing=o,this.currentTime=0,this.isRunning=!0,null==n||n(),this.onUpdate=l}}class Dimensions{constructor(t,i,{autoResize:e=!0,debounce:s=250}={}){this.wrapper=t,this.content=i,this.width=0,this.height=0,this.scrollHeight=0,this.scrollWidth=0,this.resize=()=>{this.onWrapperResize(),this.onContentResize()},this.onWrapperResize=()=>{this.wrapper instanceof Window?(this.width=window.innerWidth,this.height=window.innerHeight):(this.width=this.wrapper.clientWidth,this.height=this.wrapper.clientHeight)},this.onContentResize=()=>{this.wrapper instanceof Window?(this.scrollHeight=this.content.scrollHeight,this.scrollWidth=this.content.scrollWidth):(this.scrollHeight=this.wrapper.scrollHeight,this.scrollWidth=this.wrapper.scrollWidth)},e&&(this.debouncedResize=function debounce(t,i){let e;return function(...s){let o=this;clearTimeout(e),e=setTimeout((()=>{e=void 0,t.apply(o,s)}),i)}}(this.resize,s),this.wrapper instanceof Window?window.addEventListener("resize",this.debouncedResize,!1):(this.wrapperResizeObserver=new ResizeObserver(this.debouncedResize),this.wrapperResizeObserver.observe(this.wrapper)),this.contentResizeObserver=new ResizeObserver(this.debouncedResize),this.contentResizeObserver.observe(this.content)),this.resize()}destroy(){var t,i;null===(t=this.wrapperResizeObserver)||void 0===t||t.disconnect(),null===(i=this.contentResizeObserver)||void 0===i||i.disconnect(),this.wrapper===window&&this.debouncedResize&&window.removeEventListener("resize",this.debouncedResize,!1)}get limit(){return{x:this.scrollWidth-this.width,y:this.scrollHeight-this.height}}}class Emitter{constructor(){this.events={}}emit(t,...i){var e;let s=this.events[t]||[];for(let t=0,o=s.length;t<o;t++)null===(e=s[t])||void 0===e||e.call(s,...i)}on(t,i){var e;return(null===(e=this.events[t])||void 0===e?void 0:e.push(i))||(this.events[t]=[i]),()=>{var e;this.events[t]=null===(e=this.events[t])||void 0===e?void 0:e.filter((t=>i!==t))}}off(t,i){var e;this.events[t]=null===(e=this.events[t])||void 0===e?void 0:e.filter((t=>i!==t))}destroy(){this.events={}}}const t=100/6,i={passive:!1};class VirtualScroll{constructor(e,s={wheelMultiplier:1,touchMultiplier:1}){this.element=e,this.options=s,this.touchStart={x:0,y:0},this.lastDelta={x:0,y:0},this.window={width:0,height:0},this.emitter=new Emitter,this.onTouchStart=t=>{const{clientX:i,clientY:e}=t.targetTouches?t.targetTouches[0]:t;this.touchStart.x=i,this.touchStart.y=e,this.lastDelta={x:0,y:0},this.emitter.emit("scroll",{deltaX:0,deltaY:0,event:t})},this.onTouchMove=t=>{const{clientX:i,clientY:e}=t.targetTouches?t.targetTouches[0]:t,s=-(i-this.touchStart.x)*this.options.touchMultiplier,o=-(e-this.touchStart.y)*this.options.touchMultiplier;this.touchStart.x=i,this.touchStart.y=e,this.lastDelta={x:s,y:o},this.emitter.emit("scroll",{deltaX:s,deltaY:o,event:t})},this.onTouchEnd=t=>{this.emitter.emit("scroll",{deltaX:this.lastDelta.x,deltaY:this.lastDelta.y,event:t})},this.onWheel=i=>{let{deltaX:e,deltaY:s,deltaMode:o}=i;e*=1===o?t:2===o?this.window.width:1,s*=1===o?t:2===o?this.window.height:1,e*=this.options.wheelMultiplier,s*=this.options.wheelMultiplier,this.emitter.emit("scroll",{deltaX:e,deltaY:s,event:i})},this.onWindowResize=()=>{this.window={width:window.innerWidth,height:window.innerHeight}},window.addEventListener("resize",this.onWindowResize,!1),this.onWindowResize(),this.element.addEventListener("wheel",this.onWheel,i),this.element.addEventListener("touchstart",this.onTouchStart,i),this.element.addEventListener("touchmove",this.onTouchMove,i),this.element.addEventListener("touchend",this.onTouchEnd,i)}on(t,i){return this.emitter.on(t,i)}destroy(){this.emitter.destroy(),window.removeEventListener("resize",this.onWindowResize,!1),this.element.removeEventListener("wheel",this.onWheel,i),this.element.removeEventListener("touchstart",this.onTouchStart,i),this.element.removeEventListener("touchmove",this.onTouchMove,i),this.element.removeEventListener("touchend",this.onTouchEnd,i)}}return class Lenis{constructor({wrapper:t=window,content:i=document.documentElement,eventsTarget:e=t,smoothWheel:s=!0,syncTouch:o=!1,syncTouchLerp:n=.075,touchInertiaMultiplier:l=35,duration:r,easing:h=(t=>Math.min(1,1.001-Math.pow(2,-10*t))),lerp:a=.1,infinite:c=!1,orientation:u="vertical",gestureOrientation:d="vertical",touchMultiplier:p=1,wheelMultiplier:m=1,autoResize:v=!0,prevent:g,virtualScroll:S,__experimental__naiveDimensions:w=!1}={}){this._isScrolling=!1,this._isStopped=!1,this._isLocked=!1,this._preventNextNativeScrollEvent=!1,this._resetVelocityTimeout=null,this.time=0,this.userData={},this.lastVelocity=0,this.velocity=0,this.direction=0,this.animate=new Animate,this.emitter=new Emitter,this.onPointerDown=t=>{1===t.button&&this.reset()},this.onVirtualScroll=t=>{if("function"==typeof this.options.virtualScroll&&!1===this.options.virtualScroll(t))return;const{deltaX:i,deltaY:e,event:s}=t;if(this.emitter.emit("virtual-scroll",{deltaX:i,deltaY:e,event:s}),s.ctrlKey)return;const o=s.type.includes("touch"),n=s.type.includes("wheel");this.isTouching="touchstart"===s.type||"touchmove"===s.type;if(this.options.syncTouch&&o&&"touchstart"===s.type&&!this.isStopped&&!this.isLocked)return void this.reset();const l=0===i&&0===e,r="vertical"===this.options.gestureOrientation&&0===e||"horizontal"===this.options.gestureOrientation&&0===i;if(l||r)return;let h=s.composedPath();h=h.slice(0,h.indexOf(this.rootElement));const a=this.options.prevent;if(h.find((t=>{var i,e,s,l,r;return t instanceof HTMLElement&&("function"==typeof a&&(null==a?void 0:a(t))||(null===(i=t.hasAttribute)||void 0===i?void 0:i.call(t,"data-lenis-prevent"))||o&&(null===(e=t.hasAttribute)||void 0===e?void 0:e.call(t,"data-lenis-prevent-touch"))||n&&(null===(s=t.hasAttribute)||void 0===s?void 0:s.call(t,"data-lenis-prevent-wheel"))||(null===(l=t.classList)||void 0===l?void 0:l.contains("lenis"))&&!(null===(r=t.classList)||void 0===r?void 0:r.contains("lenis-stopped")))})))return;if(this.isStopped||this.isLocked)return void s.preventDefault();if(!(this.options.syncTouch&&o||this.options.smoothWheel&&n))return this.isScrolling="native",void this.animate.stop();s.preventDefault();let c=e;"both"===this.options.gestureOrientation?c=Math.abs(e)>Math.abs(i)?e:i:"horizontal"===this.options.gestureOrientation&&(c=i);const u=o&&this.options.syncTouch,d=o&&"touchend"===s.type&&Math.abs(c)>5;d&&(c=this.velocity*this.options.touchInertiaMultiplier),this.scrollTo(this.targetScroll+c,Object.assign({programmatic:!1},u?{lerp:d?this.options.syncTouchLerp:1}:{lerp:this.options.lerp,duration:this.options.duration,easing:this.options.easing}))},this.onNativeScroll=()=>{if(null!==this._resetVelocityTimeout&&(clearTimeout(this._resetVelocityTimeout),this._resetVelocityTimeout=null),this._preventNextNativeScrollEvent)this._preventNextNativeScrollEvent=!1;else if(!1===this.isScrolling||"native"===this.isScrolling){const t=this.animatedScroll;this.animatedScroll=this.targetScroll=this.actualScroll,this.lastVelocity=this.velocity,this.velocity=this.animatedScroll-t,this.direction=Math.sign(this.animatedScroll-t),this.isScrolling="native",this.emit(),0!==this.velocity&&(this._resetVelocityTimeout=setTimeout((()=>{this.lastVelocity=this.velocity,this.velocity=0,this.isScrolling=!1,this.emit()}),400))}},window.lenisVersion="1.1.13",t&&t!==document.documentElement&&t!==document.body||(t=window),this.options={wrapper:t,content:i,eventsTarget:e,smoothWheel:s,syncTouch:o,syncTouchLerp:n,touchInertiaMultiplier:l,duration:r,easing:h,lerp:a,infinite:c,gestureOrientation:d,orientation:u,touchMultiplier:p,wheelMultiplier:m,autoResize:v,prevent:g,virtualScroll:S,__experimental__naiveDimensions:w},this.dimensions=new Dimensions(t,i,{autoResize:v}),this.updateClassName(),this.targetScroll=this.animatedScroll=this.actualScroll,this.options.wrapper.addEventListener("scroll",this.onNativeScroll,!1),this.options.wrapper.addEventListener("pointerdown",this.onPointerDown,!1),this.virtualScroll=new VirtualScroll(e,{touchMultiplier:p,wheelMultiplier:m}),this.virtualScroll.on("scroll",this.onVirtualScroll)}destroy(){this.emitter.destroy(),this.options.wrapper.removeEventListener("scroll",this.onNativeScroll,!1),this.options.wrapper.removeEventListener("pointerdown",this.onPointerDown,!1),this.virtualScroll.destroy(),this.dimensions.destroy(),this.cleanUpClassName()}on(t,i){return this.emitter.on(t,i)}off(t,i){return this.emitter.off(t,i)}setScroll(t){this.isHorizontal?this.rootElement.scrollLeft=t:this.rootElement.scrollTop=t}resize(){this.dimensions.resize(),this.animatedScroll=this.targetScroll=this.actualScroll,this.emit()}emit(){this.emitter.emit("scroll",this)}reset(){this.isLocked=!1,this.isScrolling=!1,this.animatedScroll=this.targetScroll=this.actualScroll,this.lastVelocity=this.velocity=0,this.animate.stop()}start(){this.isStopped&&(this.isStopped=!1,this.reset())}stop(){this.isStopped||(this.isStopped=!0,this.animate.stop(),this.reset())}raf(t){const i=t-(this.time||t);this.time=t,this.animate.advance(.001*i)}scrollTo(t,{offset:i=0,immediate:e=!1,lock:s=!1,duration:o=this.options.duration,easing:n=this.options.easing,lerp:l=this.options.lerp,onStart:r,onComplete:h,force:a=!1,programmatic:c=!0,userData:u}={}){if(!this.isStopped&&!this.isLocked||a){if("string"==typeof t&&["top","left","start"].includes(t))t=0;else if("string"==typeof t&&["bottom","right","end"].includes(t))t=this.limit;else{let e;if("string"==typeof t?e=document.querySelector(t):t instanceof HTMLElement&&(null==t?void 0:t.nodeType)&&(e=t),e){if(this.options.wrapper!==window){const t=this.rootElement.getBoundingClientRect();i-=this.isHorizontal?t.left:t.top}const s=e.getBoundingClientRect();t=(this.isHorizontal?s.left:s.top)+this.animatedScroll}}if("number"==typeof t){if(t+=i,t=Math.round(t),this.options.infinite?c&&(this.targetScroll=this.animatedScroll=this.scroll):t=clamp(0,t,this.limit),t===this.targetScroll)return null==r||r(this),void(null==h||h(this));if(this.userData=null!=u?u:{},e)return this.animatedScroll=this.targetScroll=t,this.setScroll(this.scroll),this.reset(),this.preventNextNativeScrollEvent(),this.emit(),null==h||h(this),void(this.userData={});c||(this.targetScroll=t),this.animate.fromTo(this.animatedScroll,t,{duration:o,easing:n,lerp:l,onStart:()=>{s&&(this.isLocked=!0),this.isScrolling="smooth",null==r||r(this)},onUpdate:(t,i)=>{this.isScrolling="smooth",this.lastVelocity=this.velocity,this.velocity=t-this.animatedScroll,this.direction=Math.sign(this.velocity),this.animatedScroll=t,this.setScroll(this.scroll),c&&(this.targetScroll=t),i||this.emit(),i&&(this.reset(),this.emit(),null==h||h(this),this.userData={},this.preventNextNativeScrollEvent())}})}}}preventNextNativeScrollEvent(){this._preventNextNativeScrollEvent=!0,requestAnimationFrame((()=>{this._preventNextNativeScrollEvent=!1}))}get rootElement(){return this.options.wrapper===window?document.documentElement:this.options.wrapper}get limit(){return this.options.__experimental__naiveDimensions?this.isHorizontal?this.rootElement.scrollWidth-this.rootElement.clientWidth:this.rootElement.scrollHeight-this.rootElement.clientHeight:this.dimensions.limit[this.isHorizontal?"x":"y"]}get isHorizontal(){return"horizontal"===this.options.orientation}get actualScroll(){return this.isHorizontal?this.rootElement.scrollLeft:this.rootElement.scrollTop}get scroll(){return this.options.infinite?function modulo(t,i){return(t%i+i)%i}(this.animatedScroll,this.limit):this.animatedScroll}get progress(){return 0===this.limit?1:this.scroll/this.limit}get isScrolling(){return this._isScrolling}set isScrolling(t){this._isScrolling!==t&&(this._isScrolling=t,this.updateClassName())}get isStopped(){return this._isStopped}set isStopped(t){this._isStopped!==t&&(this._isStopped=t,this.updateClassName())}get isLocked(){return this._isLocked}set isLocked(t){this._isLocked!==t&&(this._isLocked=t,this.updateClassName())}get isSmooth(){return"smooth"===this.isScrolling}get className(){let t="lenis";return this.isStopped&&(t+=" lenis-stopped"),this.isLocked&&(t+=" lenis-locked"),this.isScrolling&&(t+=" lenis-scrolling"),"smooth"===this.isScrolling&&(t+=" lenis-smooth"),t}updateClassName(){this.cleanUpClassName(),this.rootElement.className=`${this.rootElement.className} ${this.className}`.trim()}cleanUpClassName(){this.rootElement.className=this.rootElement.className.replace(/lenis(-\w+)?/g,"").trim()}}}));
+</script>
 <script>
 (() => {
   const body = document.body, intro = document.getElementById('intro'), iv = document.getElementById('intro-video');
   const calme = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // v59 : défilement Lenis (comme landonorris.com, lenis.dev). Arrêté pendant l'intro ; coupé dans les fenêtres, les carrousels horizontaux
+  let lenis = null;
+  if (!calme && window.Lenis && matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    lenis = new Lenis({ lerp: .09, wheelMultiplier: 1, prevent: n => !!(n && n.closest && n.closest('dialog, .parcours, [data-lenis-prevent]')) });
+    window.lenis = lenis;
+    const tour = t => { lenis.raf(t); requestAnimationFrame(tour); }; requestAnimationFrame(tour);
+    if (!body.classList.contains('ouvert')) { lenis.stop(); new MutationObserver((_, o) => { if (body.classList.contains('ouvert')) { o.disconnect(); lenis.start(); } }).observe(body, { attributes: true, attributeFilter: ['class'] }); }
+    document.addEventListener('click', e => {
+      const a = e.target.closest && e.target.closest('a[href^="#"]'); if (!a || e.defaultPrevented) return;
+      const id = a.getAttribute('href').slice(1), t = id && document.getElementById(id); if (!t) return;
+      e.preventDefault(); lenis.scrollTo(t, { offset: t.closest('.ouverture') ? 0 : -60, duration: 1.4 }); history.replaceState(null, '', '#' + id);
+    });
+  }
   let deja = false; try { deja = sessionStorage.getItem('intro') === '1'; } catch(e) {}
   let fait = false;
   // Compteur 100 → 000 pendant l'intro (approche lente tant que la page charge, puis fin rapide)
@@ -1820,6 +1986,7 @@ html.hzg .grille-photos .ph{pointer-events:auto}
       hzRaf = 0;
       const r = gpin.getBoundingClientRect(), course = gpin.offsetHeight - ch;
       const p = course > 0 ? Math.min(1, Math.max(0, (st - r.top) / course)) : 0, x = -p * dist;
+      const gi = gpin.querySelector('.gal-indice'); if (gi) gi.style.opacity = p > .85 ? 0 : 1;
       piste.style.transform = 'translate3d(' + x + 'px,0,0)';
       barre.style.setProperty('--p', p);
       piste.querySelectorAll('.ph:not([hidden])').forEach(c => {
@@ -1901,111 +2068,139 @@ gl_FragColor=vec4(c,1.);}`;
     els.forEach(e => { const fr = [...e.parentElement.children].filter(c => els.includes(c)); e.style.setProperty('--i', Math.min(fr.indexOf(e), 8)); e.classList.add('rv'); obs.observe(e); });
     document.documentElement.classList.add('rv');
   }
-  const pi = document.getElementById('portrait-img');
-  const ecr = pi.closest('.ecran');
-  const manque = () => ecr.classList.add('manque');
-  pi.addEventListener('error', manque); if (pi.complete && !pi.naturalWidth) manque();
-  // Scène du hero : traînée liquide WebGL, le portrait apparaît en noir & blanc dessous
+  // v58 : hero. Tête détourée qui suit un appareil photo (curseur) ; au défilement, l'écran se rétracte en carte, la photo passe en gris, la signature JC se dessine
   const fin = matchMedia('(hover: hover) and (pointer: fine)').matches;
   if (!fin) document.documentElement.classList.add('tactile');
-  const tcEl = ecr.querySelector('.v-tc'), deux = n => String(n).padStart(2, '0');
-  let tc0 = performance.now(), tcDer = 0;
-  const majTc = now => { if (now - tcDer < 40) return; tcDer = now; const f = Math.floor((now - tc0) / 40); tcEl.textContent = '00:' + deux(Math.floor(f / 1500) % 60) + ':' + deux(Math.floor(f / 25) % 60) + ':' + deux(f % 25); };
-  ecr.addEventListener('pointerenter', () => { tc0 = performance.now(); });
-  const cnv = ecr.querySelector('.liquide');
-  const gl = !calme && cnv.getContext('webgl', { antialias: false, premultipliedAlpha: false, preserveDrawingBuffer: false });
-  if (gl) {
-    const vs = 'attribute vec2 p;varying vec2 v;void main(){v=p*.5+.5;gl_Position=vec4(p,0.,1.);}';
-    const fs = `precision highp float;varying vec2 v;uniform sampler2D uP,uT;uniform vec2 uR;uniform float uPA,uTime;
-vec2 cover(vec2 uv,float b,float m){vec2 s=b>m?vec2(1.,m/b):vec2(b/m,1.);return uv*s+vec2(.5*(1.-s.x),.2*(1.-s.y));}
-float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
-float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}
-float fbm(vec2 p){return n(p)*.5+n(p*2.03)*.3+n(p*4.1)*.2;}
-void main(){float a=uR.x/uR.y,t=uTime;vec2 q=v*vec2(a,1.);
-vec2 w=vec2(fbm(q*2.2+t*.16),fbm(q*2.2+5.1-t*.13))-.5;
-float m=texture2D(uT,v+w*.14).r;
-float k=fbm(q*2.6+vec2(t*.2,-t*.14));
-float e=smoothstep(.28,.52,m*1.4+(k-.5)*.95);
-vec2 d=vec2(fbm(q*5.+t*.25)-.5,fbm(q*5.+3.7-t*.22)-.5);
-float b=e*(1.-e)*4.;
-vec3 ph=texture2D(uP,cover(v+d*.06*m,a,uPA)).rgb;
-vec2 uv=cover(v+d*.035*(1.-e),a,uPA);vec2 ab=d*.03*b+vec2(.005*b,0.);
-vec3 L=vec3(.299,.587,.114);
-vec3 ng=vec3(dot(texture2D(uP,uv+ab).rgb,L),dot(texture2D(uP,uv).rgb,L),dot(texture2D(uP,uv-ab).rgb,L));
-ng=smoothstep(.06,.94,ng);
-vec3 c=mix(ph,ng,e);
-c+=b*.22*vec3(.95,.98,1.);
-c+=(h(v*uR+fract(t))-.5)*.05*e;
-gl_FragColor=vec4(c,1.);}`;
-    const sh = (type, src) => { const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); return gl.getShaderParameter(s, gl.COMPILE_STATUS) ? s : null; };
-    const a = sh(gl.VERTEX_SHADER, vs), b = sh(gl.FRAGMENT_SHADER, fs);
-    const pg = a && b && gl.createProgram();
-    if (pg) { gl.attachShader(pg, a); gl.attachShader(pg, b); gl.linkProgram(pg); }
-    if (pg && gl.getProgramParameter(pg, gl.LINK_STATUS)) {
-      gl.useProgram(pg);
-      gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
-      gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
-      const loc = gl.getAttribLocation(pg, 'p'); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
-      const U = n => gl.getUniformLocation(pg, n);
-      gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true);
-      const tex = unit => { const t = gl.createTexture(); gl.activeTexture(gl.TEXTURE0 + unit); gl.bindTexture(gl.TEXTURE_2D, t); [gl.TEXTURE_WRAP_S, gl.TEXTURE_WRAP_T].forEach(w => gl.texParameteri(gl.TEXTURE_2D, w, gl.CLAMP_TO_EDGE)); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR); return t; };
-      const tP = tex(0), tT = tex(2);
-      gl.uniform1i(U('uP'), 0); gl.uniform1i(U('uT'), 2);
-      const T = document.createElement('canvas'), tx = T.getContext('2d');
-      let W = 0, H = 0, photoOk = false, vu = false, dernier = 0, raf = 0, pts = [], auto0 = 0;
-      const taille = () => {
-        const r = ecr.getBoundingClientRect(), d = Math.min(devicePixelRatio || 1, 2);
-        W = Math.round(r.width * d); H = Math.round(r.height * d); if (!W || !H) return;
-        cnv.width = W; cnv.height = H; gl.viewport(0, 0, W, H); gl.uniform2f(U('uR'), W, H);
-        T.width = 128; T.height = Math.round(128 * H / W); tx.fillStyle = '#000'; tx.fillRect(0, 0, T.width, T.height);
-      };
-      const peindre = (x, y, f) => {
-        const R = T.width * .25 * f, g = tx.createRadialGradient(x, y, 0, x, y, R);
-        g.addColorStop(0, 'rgba(255,255,255,.62)'); g.addColorStop(.55, 'rgba(255,255,255,.3)'); g.addColorStop(1, 'rgba(255,255,255,0)');
-        tx.fillStyle = g; tx.fillRect(x - R, y - R, R * 2, R * 2);
-      };
-      const image = now => {
-        tx.fillStyle = 'rgba(0,0,0,.045)'; tx.fillRect(0, 0, T.width, T.height);
-        if (!fin && auto0 && now > auto0 && now - auto0 < 4200) {
-          const s = (now - auto0) / 1000, k = Math.sin(s / 4.2 * Math.PI);
-          pts.push([.5 + .3 * Math.sin(s * 1.4), .42 + .22 * Math.sin(s * 2 + 1), .6 + .6 * k]); dernier = now;
+  (() => {
+    const om = document.querySelector('.ouverture.om'); if (!om) return;
+    const H = document.documentElement, colle = om.querySelector('.om-colle'), carte = om.querySelector('.om-carte'), scene = om.querySelector('.om-scene'), rig = om.querySelector('.om-rig'), moi = om.querySelector('.om-moi'), gris = om.querySelector('.om-gris');
+    const cam = om.querySelector('.om-cam'), corps = cam.querySelector('.cam-corps'), ecran = cam.querySelector('.cam-ecran'), lcd = ecran.querySelector('img'), af = cam.querySelector('.cam-af'), cpt = cam.querySelector('.cam-cpt');
+    const fond = om.querySelector('.om-fond'), sig = om.querySelector('.om-sig'), sigP = [...sig.querySelectorAll('path')], cotes = [...om.querySelectorAll('.om-textes, .om-indice')], flash = om.querySelector('.om-flash');
+    // lignes topographiques (dessinées une fois, fond sombre, puis carte claire)
+    let d = '';
+    [[260, 300, 11, 1.3], [770, 720, 12, 4.1], [880, 140, 6, 2.2]].forEach(([cx, cy, n, ph]) => {
+      for (let k = 1; k <= n; k++) {
+        const r0 = 26 * k + 10;
+        for (let i = 0; i <= 96; i++) {
+          const a = i / 96 * Math.PI * 2, r = r0 * (1 + .16 * Math.sin(3 * a + ph + k * .35) + .09 * Math.sin(5 * a - ph * 2 + k * .2) + .05 * Math.sin(8 * a + k));
+          d += (i ? 'L' : 'M') + (cx + Math.cos(a) * r).toFixed(1) + ' ' + (cy + Math.sin(a) * r).toFixed(1);
         }
-        let prev = null;
-        pts.forEach(pt => {
-          const x = pt[0] * T.width, y = pt[1] * T.height;
-          if (prev) { const dx = x - prev[0], dy = y - prev[1], n = Math.max(1, Math.ceil(Math.hypot(dx, dy) / 3)); for (let i = 1; i <= n; i++) peindre(prev[0] + dx * i / n, prev[1] + dy * i / n, pt[2]); }
-          else peindre(x, y, pt[2]);
-          prev = [x, y];
-        });
-        pts = pts.length ? [pts[pts.length - 1]] : [];
-        if (pts.length && now - dernier > 60) pts = [];
-        gl.activeTexture(gl.TEXTURE2); gl.bindTexture(gl.TEXTURE_2D, tT); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, T);
-        gl.uniform1f(U('uTime'), now / 1000);
-        gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
-      };
-      const boucle = now => {
-        raf = 0; if (!photoOk || !vu) return;
-        image(now); majTc(now);
-        if (now - dernier < 2600 || (auto0 && now - auto0 < 4200)) raf = requestAnimationFrame(boucle);
-        else { tx.fillStyle = '#000'; tx.fillRect(0, 0, T.width, T.height); image(now); }
-      };
-      const relancer = () => { if (!raf) raf = requestAnimationFrame(boucle); };
-      const charger = () => {
-        gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, tP); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, pi);
-        gl.uniform1f(U('uPA'), pi.naturalWidth / pi.naturalHeight); photoOk = true;
-        taille(); image(performance.now()); cnv.classList.add('pret'); relancer();
-      };
-      (pi.decode ? pi.decode() : Promise.resolve()).then(charger).catch(() => {});
-      new ResizeObserver(() => { if (photoOk) { taille(); image(performance.now()); } }).observe(ecr);
-      new IntersectionObserver(es => { vu = es[0].isIntersecting; if (vu && !fin && !auto0) auto0 = performance.now() + 600; if (vu) relancer(); }, { threshold: .5 }).observe(ecr);
-      ecr.addEventListener('pointermove', e => {
-        const r = ecr.getBoundingClientRect();
-        pts.push([(e.clientX - r.left) / r.width, (e.clientY - r.top) / r.height, Math.min(1.5, .8 + Math.hypot(e.movementX || 0, e.movementY || 0) / 60)]);
-        dernier = performance.now(); relancer();
-      }, { passive: true });
-    }
-  }
-  if (!gl) { const tick = () => { majTc(performance.now()); requestAnimationFrame(tick); }; if (!calme) ecr.addEventListener('pointerenter', () => requestAnimationFrame(tick), { once: true }); }
+        d += 'Z';
+      }
+    });
+    om.querySelectorAll('.om-topo').forEach(t => { t.innerHTML = '<path d="' + d + '"/>'; });
+    const haut = () => H.classList.toggle('haut-hero', scrollY < 40);
+    addEventListener('scroll', haut, { passive: true }); haut();
+    if (calme) return;
+
+    let W = 0, Hh = 0, fx = 0, fy = 0, sw = 0, cw = 0, ch = 0, lw = 0, lh = 0;
+    const FACE = [.478, .29], FACE_IMG = [.496, .46]; // centre du visage : découpe, puis photo d'origine
+    const mesurer = () => {
+      W = colle.clientWidth; Hh = colle.clientHeight;
+      sw = scene.offsetWidth; const sh = scene.offsetHeight;
+      fx = W / 2 - sw / 2 + sw * FACE[0]; fy = Hh - sh + sh * FACE[1];
+      cw = corps.offsetWidth; ch = corps.offsetHeight; lw = ecran.offsetWidth; lh = ecran.offsetHeight;
+    };
+    mesurer(); new ResizeObserver(mesurer).observe(colle);
+
+    let mx = W * .74, my = Hh * .45, cx = mx, cy = my, pcx = cx, tilt = 0, rx = 0, ry = 0, tx = 0, ty = 0, dernier = 0, vis = true, raf = 0, auto0 = performance.now(), prochain = 0, n = 0, sp = -1, pret = body.classList.contains('ouvert');
+    if (!pret) new MutationObserver((_, o) => { if (body.classList.contains('ouvert')) { o.disconnect(); pret = true; auto0 = performance.now(); prochain = auto0 + 1800; } }).observe(body, { attributes: true, attributeFilter: ['class'] });
+    else prochain = performance.now() + 1800;
+
+    colle.addEventListener('pointermove', e => {
+      if (e.pointerType !== 'mouse') return;
+      const r = colle.getBoundingClientRect(); mx = e.clientX - r.left; my = e.clientY - r.top; dernier = performance.now();
+    }, { passive: true });
+    colle.addEventListener('pointerleave', () => { dernier = 0; auto0 = performance.now(); });
+
+    const tirage = (x, y) => {
+      const t = document.createElement('span'); t.className = 'om-tirage';
+      t.style.left = x + 'px'; t.style.top = y + 'px';
+      t.style.setProperty('--tx', ((Math.random() - .5) * 160).toFixed(0) + 'px'); t.style.setProperty('--tr', ((Math.random() - .5) * 30).toFixed(0) + 'deg');
+      t.innerHTML = '<img src="../media/portrait.jpg" alt="">';
+      colle.append(t); setTimeout(() => t.remove(), 1700);
+    };
+    const declencher = fort => {
+      n++; cpt.textContent = String(n).padStart(4, '0');
+      cam.classList.remove('clic'); void cam.offsetWidth; cam.classList.add('clic');
+      moi.classList.remove('bump'); void moi.offsetWidth; moi.classList.add('bump');
+      if (fort) { flash.classList.remove('go'); void flash.offsetWidth; flash.classList.add('go'); tirage(cx, cy + ch * .3); }
+    };
+    colle.addEventListener('click', e => { if (e.target.closest('a, button') || sp > .12) return; declencher(true); const ind = om.querySelector('.om-indice'); if (ind) ind.style.visibility = 'hidden'; });
+
+    const borne = (v, a, b) => Math.min(b, Math.max(a, v));
+    const doux = t => t * t * (3 - 2 * t), sortie = t => 1 - Math.pow(1 - t, 3);
+    const pas = now => {
+      raf = 0; if (!vis) return;
+      const r = om.getBoundingClientRect(), p = borne(-r.top / Math.max(1, om.offsetHeight - Hh), 0, 1);
+      sp = sp < 0 || lenis ? p : sp + (p - sp) * .12; // Lenis lisse déjà le défilement
+      if (Math.abs(p - sp) < .0004) sp = p;
+      const libre = !fin || !dernier || now - dernier > 2600;
+      if (libre) {
+        const t = (now - auto0) / 1000;
+        mx = fx + Math.cos(t * .55) * Math.min(W * .3, 360) + Math.sin(t * 1.3) * 30;
+        my = fy + Math.sin(t * .8) * Math.min(Hh * .14, 110) - 10;
+        if (pret && now > prochain && sp < .05) { prochain = now + 3400; declencher(false); }
+      }
+      cx += (mx - cx) * (libre ? .06 : .12); cy += (my - cy) * (libre ? .06 : .12);
+      tilt += (borne((cx - pcx) * .8, -14, 14) - tilt) * .12; pcx = cx;
+      om.classList.toggle('cam-on', pret && sp < .1);
+      cam.style.transform = 'translate3d(' + (cx - cw / 2).toFixed(1) + 'px,' + (cy - ch / 2).toFixed(1) + 'px,0) rotate(' + tilt.toFixed(2) + 'deg)';
+      // la tête suit l'appareil, comme aimantée ; elle revient de face quand on descend
+      const att = 1 - borne(sp / .2, 0, 1);
+      const dx = borne((cx - fx) / W, -.6, .6) * att, dy = borne((cy - fy) / Hh, -.6, .6) * att;
+      ry += (dx * 21 - ry) * .055; rx += (-dy * 12 - rx) * .055; tx += (dx * sw * .04 - tx) * .055; ty += (dy * sw * .024 - ty) * .055;
+      rig.style.transform = 'translate3d(' + tx.toFixed(1) + 'px,' + ty.toFixed(1) + 'px,0) rotateX(' + rx.toFixed(2) + 'deg) rotateY(' + ry.toFixed(2) + 'deg)';
+      const iw = lw * 3, ih = iw * 1.25, k = (iw / 1200) / (sw / 1160);
+      let ix = lw / 2 - (iw * FACE_IMG[0] + (cx - fx - tx) * k), iy = lh / 2 - (ih * FACE_IMG[1] + (cy - fy - ty) * k);
+      ix = borne(ix, lw - iw, 0); iy = borne(iy, lh - ih, 0);
+      lcd.style.transform = 'translate3d(' + ix.toFixed(1) + 'px,' + iy.toFixed(1) + 'px,0)';
+      const ax = ix + iw * FACE_IMG[0], ay = iy + ih * FACE_IMG[1];
+      af.style.transform = 'translate(' + ax.toFixed(1) + 'px,' + ay.toFixed(1) + 'px)';
+      af.classList.toggle('ok', Math.abs(ax - lw / 2) < lw * .2 && Math.abs(ay - lh / 2) < lh * .25);
+      // défilement : l'écran se rétracte en carte, la photo passe en gris, la signature se dessine, puis tout monte
+      // défilement : l'écran se rétracte en carte, la photo passe en gris, la signature se dessine ; la suite de la page remonte par-dessus
+      const kc = doux(borne(sp / .42, 0, 1)), s = 1 - kc * .56;
+      carte.style.transform = 'scale(' + s.toFixed(4) + ')';
+      carte.style.borderRadius = (kc * 20 / s).toFixed(1) + 'px';
+      gris.style.opacity = borne((sp - .08) / .28, 0, 1).toFixed(3);
+      const q = borne((sp - .16) / .44, 0, 1);
+      sigP.forEach((el, i) => { const pi = borne(q * 1.3 - i * .15, 0, 1); el.style.setProperty('--d', (1 - pi).toFixed(3)); el.style.setProperty('--f', borne((pi - .7) / .3, 0, 1).toFixed(3)); });
+      sig.style.opacity = q > 0 ? 1 : 0;
+      fond.style.opacity = (kc * (1 - borne((sp - .7) / .3, 0, 1))).toFixed(3);
+      H.classList.toggle('om-nuit', sp > .12 && sp < .85 && r.bottom > 60);
+      const o = borne(1 - sp * 5, 0, 1).toFixed(3); cotes.forEach(c => { c.style.opacity = o; });
+      raf = requestAnimationFrame(pas);
+    };
+    new IntersectionObserver(es => { vis = es[0].isIntersecting; if (!vis) H.classList.remove('om-nuit'); if (vis && !raf) raf = requestAnimationFrame(pas); }).observe(om);
+    raf = requestAnimationFrame(pas);
+  })();
+  // v59 : barre de progression en haut, tête de lecture façon timeline de montage, qui accompagne toute la page
+  (() => {
+    const H = document.documentElement, barre = document.querySelector('.defile span'), fil = document.querySelector('.fil'), tete = fil.querySelector('b'), tc = fil.querySelector('.fil-tc'), etq = tc.querySelector('small'), om = document.querySelector('.ouverture.om');
+    const marques = [...document.querySelectorAll('main section[id], body > section[id]')].filter(x => x.querySelector('.chapitre, h2') && !x.closest('.ouverture'));
+    const ticks = marques.map(x => { const i = document.createElement('i'), c = x.querySelector('.chapitre i'); i.dataset.n = c ? c.textContent.trim() : ''; fil.append(i); return i; });
+    const noms = marques.map(x => { const c = x.querySelector('.chapitre span'), h = x.querySelector('h2'); return ((c && c.textContent) || (h && h.textContent) || '').trim(); });
+    let tops = [], max = 1, fh = 1, raf = 0;
+    const mesurer = () => { max = Math.max(1, H.scrollHeight - innerHeight); fh = fil.offsetHeight; tops = marques.map(x => x.getBoundingClientRect().top + scrollY); tops.forEach((t, k) => { ticks[k].style.top = (t / max * fh).toFixed(1) + 'px'; }); };
+    const z = n => String(n).padStart(2, '0');
+    let ici = -1;
+    const maj = () => {
+      raf = 0; const y = scrollY, f = Math.min(1, Math.max(0, y / max));
+      barre.style.transform = 'scaleX(' + f.toFixed(4) + ')';
+      const py = (f * fh).toFixed(1);
+      tete.style.transform = tc.style.transform = 'translate3d(0,' + py + 'px,0)';
+      const im = Math.round(f * 150 * 25); // la page lue comme un film de 2 min 30, à 25 images par seconde
+      tc.firstChild.nodeValue = '00:' + z(Math.floor(im / 1500)) + ':' + z(Math.floor(im / 25) % 60) + ':' + z(im % 25);
+      let k = -1; tops.forEach((t, j) => { if (y + innerHeight * .4 >= t) k = j; });
+      if (k !== ici) { if (ticks[ici]) ticks[ici].classList.remove('ici'); if (ticks[k]) ticks[k].classList.add('ici'); etq.textContent = k >= 0 ? noms[k] : ''; ici = k; }
+      H.classList.toggle('fil-on', !om || om.getBoundingClientRect().bottom < innerHeight * .5);
+    };
+    const demander = () => { if (!raf) raf = requestAnimationFrame(maj); };
+    addEventListener('scroll', demander, { passive: true });
+    new ResizeObserver(() => { mesurer(); demander(); }).observe(document.body);
+    mesurer(); maj();
+  })();
   const t = document.getElementById('tel'), num = '+' + t.dataset.p;
   t.href = 'tel:' + num.replace(/ /g, ''); t.querySelector('b').textContent = num;
   const m = document.getElementById('mail'), adr = m.dataset.u + '@' + m.dataset.d;
@@ -2035,7 +2230,7 @@ gl_FragColor=vec4(c,1.);}`;
     const montrer = () => g.classList.toggle('cache', !body.classList.contains('ouvert') || (scrollY < 40 && innerWidth < 760));
     montrer(); addEventListener('scroll', montrer, { passive: true });
     new MutationObserver(montrer).observe(body, { attributes: true, attributeFilter: ['class'] });
-    suite.addEventListener('click', e => { const id = suite.getAttribute('href').slice(1), t = document.getElementById(id); if (!t) return; e.preventDefault(); t.scrollIntoView({ behavior: calme ? 'auto' : 'smooth', block: 'start' }); });
+    suite.addEventListener('click', e => { const id = suite.getAttribute('href').slice(1), t = document.getElementById(id); if (!t) return; e.preventDefault(); if (lenis) lenis.scrollTo(t, { offset: -60, duration: 1.4 }); else t.scrollIntoView({ behavior: calme ? 'auto' : 'smooth', block: 'start' }); });
   })();
 
   // Matécito : la planche bascule en 3D sous la souris
