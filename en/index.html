@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-/ML2Bh38aSfc7Gv3DC1ll8atVoqrRhzrStHr0X4mt/k=' 'sha256-nwBqMoIEtJJW0xI+adWqZM3PdTOSOdWbybS1jG2Q4CU='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; media-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-/ML2Bh38aSfc7Gv3DC1ll8atVoqrRhzrStHr0X4mt/k=' 'sha256-aOWrqc6kZZd2z1FY64k+LY+YdD+IT1U5YXEY7SBJfwk='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; media-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Juan Cedeño Sánchez</title>
@@ -1154,6 +1154,31 @@ html.om-nuit .barre .langues.verre a[aria-current]{background:#F4F1EB;color:#1A1
 }
 @media(prefers-reduced-motion:reduce){.ouverture.om{height:auto}.om-colle{position:relative}.om-topo{animation:none}.om-cam,.om-indice{display:none}.om-sig{display:none}}
 
+/* v60 : hero + Solia */
+.h1-s{display:block;height:.55em}
+.om-textes{top:clamp(120px,20vh,210px)}
+@media(min-width:901px){
+.om-d{width:min(26vw,390px);padding-top:clamp(10px,5vh,60px)}
+.ouverture.om .ligne{font-size:clamp(18px,1.55vw,23px)}
+.ouverture.om .dispo{margin-top:20px;font-size:clamp(15px,1.15vw,17.5px);line-height:1.55}}
+.om-ident{margin-bottom:22px}
+.om-sig .sig-l{stroke-width:1.1}
+.om-sig .sig-t{stroke-width:1.1}
+.om-sig .sig-c{stroke:currentColor}
+.vues{display:flex;flex-direction:column;gap:6px;margin-top:26px;max-width:48ch;font-size:16px;color:var(--gris)}
+.vues b{font:800 clamp(46px,5.4vw,72px)/1 var(--titre);font-stretch:118%;letter-spacing:-.03em;color:var(--c-accent)}
+.vues strong{display:block;font:700 clamp(19px,1.9vw,24px)/1.25 var(--titre);color:var(--encre);margin-bottom:4px}
+.vues+.resultat{margin-top:20px}
+@media(max-width:900px){
+.om-textes{top:clamp(80px,11vh,110px)}
+.om-d{padding-top:6px}
+.ouverture.om .ligne{font-size:17px}
+.ouverture.om .dispo{font-size:15px;margin-top:8px;line-height:1.45}}
+@media(max-width:640px){
+.h1-s{height:.35em}
+.om-ident{margin-bottom:10px}
+.ouverture.om .dispo{font-size:14px;margin-top:0}}
+
 /* v57 : corrections de mise en page */
 .mate-reco,.mate-reco[class]{grid-template-columns:minmax(0,1fr)!important;max-width:62ch}
 @media(min-width:761px){
@@ -1161,7 +1186,9 @@ html.om-nuit .barre .langues.verre a[aria-current]{background:#F4F1EB;color:#1A1
 .solia .planche-duo .pl-groupe{display:grid;grid-template-columns:subgrid;grid-column:span 7;margin:0}
 .solia .planche-duo .pl-groupe.moi{grid-column:span 4}
 .solia .planche-duo .pl-groupe .planche-grille{display:grid;grid-template-columns:subgrid;grid-column:1/-1;column-gap:10px}
-.solia .planche-duo .pl-groupe figcaption{grid-column:1/-1}}
+.solia .planche-duo .pl-groupe figcaption{grid-column:1/-1}
+.solia .planche-duo .pl-groupe .planche-grille,.solia .planche-duo .pl-groupe .zoom{align-self:start}
+.solia .planche-duo .pl-groupe{align-content:start}}
 .profondeur{pointer-events:none}.profondeur .prof{pointer-events:auto}
 .gal-indice{display:none}
 html.hzg .gal-indice{display:inline-flex;align-self:center;align-items:center;gap:8px;margin:0;padding:8px 16px;border-radius:99px;border:1px solid rgba(244,241,235,.22);font:600 12px/1 var(--texte);letter-spacing:.08em;text-transform:uppercase;color:#E2DCCF;transition:opacity .4s}
@@ -1215,7 +1242,7 @@ html.lenis,html.lenis body{height:auto}
         <div class="om-textes">
           <div class="om-g">
             <p class="om-ident">International communication<br>Video editing and social media content<br>Toulouse</p>
-            <h1 id="titre" class="entree d1">I help companies and non-profits get their work noticed through <em>photo</em> and <em>video</em>.</h1>
+            <h1 id="titre" class="entree d1">I help <em>companies</em> and <em>non-profits</em> <span class="h1-s"></span>get their work noticed through <em>photo</em> and <em>video</em>.</h1>
           </div>
           <div class="om-d">
             <p class="ligne">Ads, client testimonials and content for Instagram, TikTok and LinkedIn. I write, shoot and edit.</p>
@@ -1286,12 +1313,13 @@ html.lenis,html.lenis body{height:auto}
             <ul class="fait">
               <li>I made a Meta ad from start to finish, from the first idea to the final cut.</li>
               <li>I filmed and edited testimonials so that clients could talk about their experience in their own words.</li>
-              <li>I created over 30 posts for Instagram, TikTok, LinkedIn and Facebook.</li>
+              <li>I created content for Instagram, TikTok, LinkedIn and Facebook.</li>
             </ul>
+            <p class="vues"><b>280,000+</b><span><strong>views from more than 30 posts</strong> during my two-month internship, working with SOLIA Toulouse’s communications team. Mostly thanks to Reels, plus a few carousels.</span></p>
             <p class="resultat"><b>6</b> new clients in three weeks thanks to the ad, and 11,000 views on one client interview.</p>
           </div>
         </div>
-        <div class="planche"><p class="planche-titre">Behind the scenes at SOLIA</p><div class="planche-duo"><figure class="pl-groupe"><div class="planche-grille"><!--solia--><button type="button" class="zoom"><img src="../media/photos/solia-lets-go-led-m.jpg" srcset="../media/photos/solia-lets-go-led-m.jpg 667w, ../media/photos/solia-lets-go-led-l.jpg 1200w" sizes="(min-width: 860px) 150px, 25vw" width="667" height="1000" alt="Young woman crossing the street with a “Let’s go LED” sign" loading="lazy" decoding="async" data-grand="../media/photos/solia-lets-go-led-l.jpg"></button><button type="button" class="zoom"><img src="../media/photos/solia-capitole-pancarte-m.jpg" srcset="../media/photos/solia-capitole-pancarte-m.jpg 800w, ../media/photos/solia-capitole-pancarte-l.jpg 1440w" sizes="(min-width: 860px) 150px, 25vw" width="800" height="1000" alt="Young woman holding a sign in front of the Capitole" loading="lazy" decoding="async" data-grand="../media/photos/solia-capitole-pancarte-l.jpg"></button><button type="button" class="zoom"><img src="../media/photos/solia-visage-led-m.jpg" srcset="../media/photos/solia-visage-led-m.jpg 800w, ../media/photos/solia-visage-led-l.jpg 1440w" sizes="(min-width: 860px) 150px, 25vw" width="800" height="1000" alt="Face lit by the red light of the treatment" loading="lazy" decoding="async" data-grand="../media/photos/solia-visage-led-l.jpg"></button><button type="button" class="zoom"><img src="../media/photos/solia-visage-rouge-m.jpg" srcset="../media/photos/solia-visage-rouge-m.jpg 667w, ../media/photos/solia-visage-rouge-l.jpg 1200w" sizes="(min-width: 860px) 150px, 25vw" width="667" height="1000" alt="Client lying under the red LEDs" loading="lazy" decoding="async" data-grand="../media/photos/solia-visage-rouge-l.jpg"></button><button type="button" class="zoom"><img src="../media/photos/solia-lumiere-bleue-m.jpg" srcset="../media/photos/solia-lumiere-bleue-m.jpg 667w, ../media/photos/solia-lumiere-bleue-l.jpg 1200w" sizes="(min-width: 860px) 150px, 25vw" width="667" height="1000" alt="Profile of a face in blue light" loading="lazy" decoding="async" data-grand="../media/photos/solia-lumiere-bleue-l.jpg"></button><button type="button" class="zoom"><img src="../media/photos/solia-panneau-led-m.jpg" srcset="../media/photos/solia-panneau-led-m.jpg 667w, ../media/photos/solia-panneau-led-l.jpg 1200w" sizes="(min-width: 860px) 150px, 25vw" width="667" height="1000" alt="Person lying under the red LED panel" loading="lazy" decoding="async" data-grand="../media/photos/solia-panneau-led-l.jpg"></button><button type="button" class="zoom"><img src="../media/photos/solia-cabine-m.jpg" srcset="../media/photos/solia-cabine-m.jpg 667w, ../media/photos/solia-cabine-l.jpg 1200w" sizes="(min-width: 860px) 150px, 25vw" width="667" height="1000" alt="The treatment room at Solia" loading="lazy" decoding="async" data-grand="../media/photos/solia-cabine-l.jpg"></button><!--/solia--></div><figcaption>Photos I took during my internship</figcaption></figure><figure class="pl-groupe moi"><div class="planche-grille"><!--solia2--><button type="button" class="zoom"><img src="../media/photos/solia-coulisses-camera-m.jpg" srcset="../media/photos/solia-coulisses-camera-m.jpg 800w, ../media/photos/solia-coulisses-camera-l.jpg 1440w" sizes="(min-width: 860px) 150px, 25vw" width="800" height="1000" alt="Me filming a client under the red light" loading="lazy" decoding="async" data-grand="../media/photos/solia-coulisses-camera-l.jpg"></button><button type="button" class="zoom"><img src="../media/photos/solia-coulisses-miroir-m.jpg" srcset="../media/photos/solia-coulisses-miroir-m.jpg 460w, ../media/photos/solia-coulisses-miroir-l.jpg 829w" sizes="(min-width: 860px) 150px, 25vw" width="460" height="1000" alt="Me in the mirror, camera in hand, under the red light" loading="lazy" decoding="async" data-grand="../media/photos/solia-coulisses-miroir-l.jpg"></button><button type="button" class="zoom"><img src="../media/photos/scene-coulisses-portrait-m.jpg" srcset="../media/photos/scene-coulisses-portrait-m.jpg 800w, ../media/photos/scene-coulisses-portrait-l.jpg 1440w" sizes="(min-width: 860px) 150px, 25vw" width="800" height="1000" alt="Me photographing a young woman in a hallway" loading="lazy" decoding="async" data-grand="../media/photos/scene-coulisses-portrait-l.jpg"></button><button type="button" class="zoom"><img src="../media/photos/solia-moi-led-rouge-m.jpg" srcset="../media/photos/solia-moi-led-rouge-m.jpg 460w, ../media/photos/solia-moi-led-rouge-l.jpg 829w" sizes="(min-width: 860px) 150px, 25vw" width="460" height="1000" alt="Me under the red light of the treatment" loading="lazy" decoding="async" data-grand="../media/photos/solia-moi-led-rouge-l.jpg"></button><!--/solia2--></div></figure></div></div>
+        <div class="planche"><p class="planche-titre">Behind the scenes at SOLIA</p><div class="planche-duo"><figure class="pl-groupe"><div class="planche-grille"><!--solia--><button type="button" class="zoom"><img src="../media/photos/solia-lets-go-led-m.jpg" srcset="../media/photos/solia-lets-go-led-m.jpg 800w, ../media/photos/solia-lets-go-led-l.jpg 1440w" sizes="(min-width: 860px) 150px, 25vw" width="800" height="1000" alt="Young woman crossing the street with a “Let’s go LED” sign" loading="lazy" decoding="async" data-grand="../media/photos/solia-lets-go-led-l.jpg"></button><button type="button" class="zoom"><img src="../media/photos/solia-capitole-pancarte-m.jpg" srcset="../media/photos/solia-capitole-pancarte-m.jpg 800w, ../media/photos/solia-capitole-pancarte-l.jpg 1440w" sizes="(min-width: 860px) 150px, 25vw" width="800" height="1000" alt="Young woman holding a sign in front of the Capitole" loading="lazy" decoding="async" data-grand="../media/photos/solia-capitole-pancarte-l.jpg"></button><button type="button" class="zoom"><img src="../media/photos/solia-visage-led-m.jpg" srcset="../media/photos/solia-visage-led-m.jpg 800w, ../media/photos/solia-visage-led-l.jpg 1440w" sizes="(min-width: 860px) 150px, 25vw" width="800" height="1000" alt="Face lit by the red light of the treatment" loading="lazy" decoding="async" data-grand="../media/photos/solia-visage-led-l.jpg"></button><button type="button" class="zoom"><img src="../media/photos/solia-visage-rouge-m.jpg" srcset="../media/photos/solia-visage-rouge-m.jpg 800w, ../media/photos/solia-visage-rouge-l.jpg 1440w" sizes="(min-width: 860px) 150px, 25vw" width="800" height="1000" alt="Client lying under the red LEDs" loading="lazy" decoding="async" data-grand="../media/photos/solia-visage-rouge-l.jpg"></button><button type="button" class="zoom"><img src="../media/photos/solia-lumiere-bleue-m.jpg" srcset="../media/photos/solia-lumiere-bleue-m.jpg 800w, ../media/photos/solia-lumiere-bleue-l.jpg 1440w" sizes="(min-width: 860px) 150px, 25vw" width="800" height="1000" alt="Profile of a face in blue light" loading="lazy" decoding="async" data-grand="../media/photos/solia-lumiere-bleue-l.jpg"></button><button type="button" class="zoom"><img src="../media/photos/solia-panneau-led-m.jpg" srcset="../media/photos/solia-panneau-led-m.jpg 800w, ../media/photos/solia-panneau-led-l.jpg 1440w" sizes="(min-width: 860px) 150px, 25vw" width="800" height="1000" alt="Person lying under the red LED panel" loading="lazy" decoding="async" data-grand="../media/photos/solia-panneau-led-l.jpg"></button><button type="button" class="zoom"><img src="../media/photos/solia-cabine-m.jpg" srcset="../media/photos/solia-cabine-m.jpg 800w, ../media/photos/solia-cabine-l.jpg 1440w" sizes="(min-width: 860px) 150px, 25vw" width="800" height="1000" alt="The treatment room at Solia" loading="lazy" decoding="async" data-grand="../media/photos/solia-cabine-l.jpg"></button><!--/solia--></div><figcaption>Photos I took during my internship</figcaption></figure><figure class="pl-groupe moi"><div class="planche-grille"><!--solia2--><button type="button" class="zoom"><img src="../media/photos/solia-coulisses-camera-m.jpg" srcset="../media/photos/solia-coulisses-camera-m.jpg 800w, ../media/photos/solia-coulisses-camera-l.jpg 1440w" sizes="(min-width: 860px) 150px, 25vw" width="800" height="1000" alt="Me filming a client under the red light" loading="lazy" decoding="async" data-grand="../media/photos/solia-coulisses-camera-l.jpg"></button><button type="button" class="zoom"><img src="../media/photos/solia-coulisses-miroir-m.jpg" srcset="../media/photos/solia-coulisses-miroir-m.jpg 800w, ../media/photos/solia-coulisses-miroir-l.jpg 1320w" sizes="(min-width: 860px) 150px, 25vw" width="800" height="1000" alt="Me in the mirror, camera in hand, under the red light" loading="lazy" decoding="async" data-grand="../media/photos/solia-coulisses-miroir-l.jpg"></button><button type="button" class="zoom"><img src="../media/photos/scene-coulisses-portrait-m.jpg" srcset="../media/photos/scene-coulisses-portrait-m.jpg 800w, ../media/photos/scene-coulisses-portrait-l.jpg 1440w" sizes="(min-width: 860px) 150px, 25vw" width="800" height="1000" alt="Me photographing a young woman in a hallway" loading="lazy" decoding="async" data-grand="../media/photos/scene-coulisses-portrait-l.jpg"></button><button type="button" class="zoom"><img src="../media/photos/solia-moi-led-rouge-m.jpg" srcset="../media/photos/solia-moi-led-rouge-m.jpg 800w, ../media/photos/solia-moi-led-rouge-l.jpg 1320w" sizes="(min-width: 860px) 150px, 25vw" width="800" height="1000" alt="Me under the red light of the treatment" loading="lazy" decoding="async" data-grand="../media/photos/solia-moi-led-rouge-l.jpg"></button><!--/solia2--></div></figure></div></div>
       </div>
     </article>
 
@@ -2081,11 +2109,18 @@ gl_FragColor=vec4(c,1.);}`;
     const FACE = [.478, .29], FACE_IMG = [.496, .46]; // centre du visage : découpe, puis photo d'origine
     const mesurer = () => {
       W = colle.clientWidth; Hh = colle.clientHeight;
+      // petit écran : la tête reste sous le texte (elle rétrécit, puis descend)
+      scene.style.width = scene.style.marginLeft = scene.style.bottom = '';
+      if (W <= 900) {
+        const txt = om.querySelector('.om-textes'), place = Hh - txt.offsetTop - txt.offsetHeight - 4, ratio = 1160 / 1140;
+        const w = Math.max(Math.min(W * .7, 360), Math.min(scene.offsetWidth, place * ratio));
+        scene.style.width = w + 'px'; scene.style.marginLeft = -w / 2 + 'px'; scene.style.bottom = Math.min(0, place - w / ratio) + 'px';
+      }
       sw = scene.offsetWidth; const sh = scene.offsetHeight;
-      fx = W / 2 - sw / 2 + sw * FACE[0]; fy = Hh - sh + sh * FACE[1];
+      fx = W / 2 - sw / 2 + sw * FACE[0]; fy = scene.offsetTop + sh * FACE[1];
       cw = corps.offsetWidth; ch = corps.offsetHeight; lw = ecran.offsetWidth; lh = ecran.offsetHeight;
     };
-    mesurer(); new ResizeObserver(mesurer).observe(colle);
+    mesurer(); const ro = new ResizeObserver(mesurer); ro.observe(colle); ro.observe(om.querySelector('.om-textes'));
 
     let mx = W * .74, my = Hh * .45, cx = mx, cy = my, pcx = cx, tilt = 0, rx = 0, ry = 0, tx = 0, ty = 0, dernier = 0, vis = true, raf = 0, auto0 = performance.now(), prochain = 0, n = 0, sp = -1, pret = body.classList.contains('ouvert');
     if (!pret) new MutationObserver((_, o) => { if (body.classList.contains('ouvert')) { o.disconnect(); pret = true; auto0 = performance.now(); prochain = auto0 + 1800; } }).observe(body, { attributes: true, attributeFilter: ['class'] });
@@ -2149,7 +2184,7 @@ gl_FragColor=vec4(c,1.);}`;
       carte.style.borderRadius = (kc * 20 / s).toFixed(1) + 'px';
       gris.style.opacity = borne((sp - .08) / .28, 0, 1).toFixed(3);
       const q = borne((sp - .16) / .44, 0, 1);
-      sigP.forEach((el, i) => { const pi = borne(q * 1.3 - i * .15, 0, 1); el.style.setProperty('--d', (1 - pi).toFixed(3)); el.style.setProperty('--f', borne((pi - .7) / .3, 0, 1).toFixed(3)); });
+      sigP.forEach((el, i) => { const pi = borne(q * 1.35 - i * .17, 0, 1); el.style.setProperty('--d', (1 - pi).toFixed(3)); el.style.setProperty('--f', borne((pi - .75) / .25, 0, 1).toFixed(3)); });
       sig.style.opacity = q > 0 ? 1 : 0;
       fond.style.opacity = (kc * (1 - borne((sp - .7) / .3, 0, 1))).toFixed(3);
       H.classList.toggle('om-nuit', sp > .12 && sp < .85 && r.bottom > 60);
