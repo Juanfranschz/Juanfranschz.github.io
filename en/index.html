@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-/ML2Bh38aSfc7Gv3DC1ll8atVoqrRhzrStHr0X4mt/k=' 'sha256-MFLo/Xh3EceGYOOJE+ANySGEU0nkRTxPtWCsSfEokOk='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; media-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-/ML2Bh38aSfc7Gv3DC1ll8atVoqrRhzrStHr0X4mt/k=' 'sha256-9KDV6aQFMkVoYK24hV8xq5psBklxwBSP93J9N0Z28E8='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; media-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Juan Cedeño Sánchez</title>
@@ -1154,6 +1154,24 @@ html.lenis,html.lenis body{height:auto}
 #recharger{min-height:44px;padding:0 20px;border:0;border-radius:12px;background:var(--encre);color:var(--papier);font:600 15px var(--texte);cursor:pointer}
 .intro.fini .intro-note{display:none}
 .deco{z-index:0}
+
+/* v64 : entrées lentes des décors (briques du CHU, Matécito, Breakaway, Swap) */
+@keyframes entre{from{opacity:0;translate:var(--ex,0px) var(--ey,70px);scale:.55;rotate:var(--er,-10deg)}}
+@keyframes entre-b{from{opacity:0;translate:calc(-50% + var(--ex,0px)) calc(-50% + var(--ey,0px));scale:.5;rotate:var(--er,-12deg)}}
+html.dec :is(.deco,.mate-concu,.mate-etiquette){animation-name:entre;animation-duration:2.2s;animation-timing-function:cubic-bezier(.22,1,.36,1);animation-fill-mode:backwards;animation-play-state:paused}
+html.dec .briques i{animation:entre-b 2.2s cubic-bezier(.22,1,.36,1) backwards paused}
+html.dec .vue-dec :is(.deco,.mate-concu,.mate-etiquette),html.dec .vue-dec .briques i{animation-play-state:running}
+html.dec .mp{animation-name:flotte,entre;animation-duration:7s,2.2s;animation-timing-function:ease-in-out,cubic-bezier(.22,1,.36,1);animation-delay:0s,0s;animation-iteration-count:infinite,1;animation-fill-mode:none,backwards;animation-play-state:running,paused}
+html.dec .mp2{animation-duration:8.5s,2.2s;animation-delay:-2.5s,.2s}html.dec .mp3{animation-duration:9s,2.2s;animation-delay:-4s,.4s}
+html.dec #p-breakaway.vue-dec .mp{animation-play-state:running,running}
+.deco.d1{--ex:220px;--ey:-50px;--er:20deg}.deco.d2{--ex:-170px;--ey:130px}.deco.d3{--ex:170px;--ey:110px}.deco.d4{--ex:0px;--ey:-130px}
+.deco:nth-child(2){animation-delay:.2s}.deco:nth-child(3){animation-delay:.4s}.deco:nth-child(4){animation-delay:.6s}
+.briques i:nth-child(odd){--ex:-300px;--ey:60px}.briques i:nth-child(even){--ex:300px;--ey:-60px}
+.briques i:nth-child(2){animation-delay:.15s!important}.briques i:nth-child(3){animation-delay:.3s!important}.briques i:nth-child(4){animation-delay:.45s!important}.briques i:nth-child(5){animation-delay:.6s!important}.briques i:nth-child(n+6){animation-delay:.75s!important}
+.mate-concu.c1{--ex:-170px;--ey:30px}.mate-concu.c2{--ex:0px;--ey:-150px}.mate-concu.c3{--ex:0px;--ey:170px}.mate-etiquette{--ex:-150px;--ey:40px}
+.mate-concu.c2,.mate-etiquette{animation-delay:.25s}.mate-concu.c3{animation-delay:.5s}
+.mp1{--ex:200px;--ey:-30px}.mp2{--ex:200px;--ey:140px}.mp3{--ex:-180px;--ey:150px}
+@media(prefers-reduced-motion:reduce){html.dec :is(.deco,.mate-concu,.mate-etiquette),html.dec .briques i{animation:none}}
 </style>
 </head>
 <body>
@@ -1344,7 +1362,7 @@ html.lenis,html.lenis body{height:auto}
             </button>
           </div>
         </div>
-        <div class="planche graphisme"><p class="meta">I also redrew the common room’s logo in Illustrator (old version on the left, new one on the right). It now appears on Le Moulin’s business cards.</p><div class="planche-grille"><button type="button" class="zoom aimant" data-zone="#p-moulin" data-force="1.8"><img src="../media/moulin-logos.jpg" width="713" height="399" alt="Le Moulin’s old and new logo" loading="lazy" decoding="async" data-grand="../media/moulin-logos.jpg"></button></div></div>
+        <div class="planche graphisme"><p class="meta">I also redrew the common room’s logo in Illustrator (old version on the left, new one on the right). It now appears on Le Moulin’s business cards.</p><div class="planche-grille"><button type="button" class="zoom aimant" data-zone="#p-moulin" data-force="1.2"><img src="../media/moulin-logos.jpg" width="713" height="399" alt="Le Moulin’s old and new logo" loading="lazy" decoding="async" data-grand="../media/moulin-logos.jpg"></button></div></div>
       </div>
     </article>
 
@@ -1905,7 +1923,7 @@ html.lenis,html.lenis body{height:auto}
     const sf = document.getElementById('savoir-faire'), sfi = sf ? [...sf.querySelectorAll('.sf-i')] : [];
     if (sfi.length) {
       let mx = 0, my = 0, sRaf = 0, sVu = false, ax = null, ay = null;
-      const placerS = () => { sRaf = 0; const r = sf.getBoundingClientRect(), sc = (r.top + r.height / 2 - innerHeight / 2) / innerHeight; let encore = false; sfi.forEach(el => { const z = +el.dataset.z; let tx = mx * 300 * z, ty = my * 240 * z + sc * -220 * z; if (ax !== null) { const ddx = ax - el.offsetLeft - (el._x || 0), ddy = ay - el.offsetTop - (el._y || 0), d = Math.hypot(ddx, ddy); if (d < 420) { const f = (1 - d / 420) * .8; tx += ddx * f; ty += ddy * f; } } el._x = (el._x || 0) + (tx - (el._x || 0)) * .2; el._y = (el._y || 0) + (ty - (el._y || 0)) * .2; if (Math.abs(tx - el._x) + Math.abs(ty - el._y) > .5) encore = true; el.style.transform = 'translate3d(' + el._x.toFixed(1) + 'px,' + el._y.toFixed(1) + 'px,0) rotate(' + (mx * 45 * z).toFixed(1) + 'deg)'; }); if (encore && sVu) sRaf = requestAnimationFrame(placerS); };
+      const placerS = () => { sRaf = 0; const r = sf.getBoundingClientRect(), sc = (r.top + r.height / 2 - innerHeight / 2) / innerHeight; let encore = false; sfi.forEach(el => { const z = +el.dataset.z; let tx = mx * 200 * z, ty = my * 160 * z + sc * -160 * z; if (ax !== null) { const ddx = ax - el.offsetLeft - (el._x || 0), ddy = ay - el.offsetTop - (el._y || 0), d = Math.hypot(ddx, ddy); if (d < 420) { const f = (1 - d / 420) * .8; tx += ddx * f; ty += ddy * f; } } el._x = (el._x || 0) + (tx - (el._x || 0)) * .2; el._y = (el._y || 0) + (ty - (el._y || 0)) * .2; if (Math.abs(tx - el._x) + Math.abs(ty - el._y) > .5) encore = true; el.style.transform = 'translate3d(' + el._x.toFixed(1) + 'px,' + el._y.toFixed(1) + 'px,0) rotate(' + (mx * 45 * z).toFixed(1) + 'deg)'; }); if (encore && sVu) sRaf = requestAnimationFrame(placerS); };
       const demS = () => { if (sVu && !sRaf) sRaf = requestAnimationFrame(placerS); };
       new IntersectionObserver(es => { sVu = es[0].isIntersecting; demS(); }).observe(sf);
       addEventListener('scroll', demS, { passive: true });
@@ -2231,7 +2249,7 @@ gl_FragColor=vec4(c,1.);}`;
   if (plan && pf && !calme) {
     const sc = document.getElementById('p-matecito') || plan.parentElement; let raf = 0, px = 0, py = 0;
     sc.addEventListener('pointermove', e => { const r = plan.getBoundingClientRect(); px = Math.max(-1, Math.min(1, ((e.clientX - r.left) / r.width - .5) / 1.2)); py = Math.max(-1, Math.min(1, ((e.clientY - r.top) / r.height - .5) / 1.2));
-      if (!raf) raf = requestAnimationFrame(() => { raf = 0; plan.classList.add('pris'); plan.style.setProperty('--ry', (px * 30).toFixed(2) + 'deg'); plan.style.setProperty('--rx', (-py * 22).toFixed(2) + 'deg'); plan.style.translate = (px * 26).toFixed(1) + 'px ' + (py * 20).toFixed(1) + 'px'; }); });
+      if (!raf) raf = requestAnimationFrame(() => { raf = 0; plan.classList.add('pris'); plan.style.setProperty('--ry', (px * 18).toFixed(2) + 'deg'); plan.style.setProperty('--rx', (-py * 13).toFixed(2) + 'deg'); plan.style.translate = (px * 16).toFixed(1) + 'px ' + (py * 20).toFixed(1) + 'px'; }); });
     sc.addEventListener('pointerleave', () => { plan.classList.remove('pris'); plan.style.removeProperty('--rx'); plan.style.removeProperty('--ry'); plan.style.translate = ''; });
   }
 })();
@@ -2282,6 +2300,15 @@ gl_FragColor=vec4(c,1.);}`;
 
   // largeur de la barre de défilement (100vw l'inclut)
   (() => { const r = document.documentElement, m = () => r.style.setProperty('--sb', Math.max(0, innerWidth - r.clientWidth) + 'px'); m(); addEventListener('resize', m); })();
+  // v64 : les décors entrent lentement dans l'écran à l'arrivée sur leur section
+  (() => {
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
+    const zs = ['p-autres', 'p-matecito', 'p-breakaway', 'p-swap'].map(id => document.getElementById(id)).filter(Boolean);
+    if (!zs.length) return;
+    document.documentElement.classList.add('dec');
+    const io = new IntersectionObserver(es => es.forEach(x => { if (x.isIntersecting) { x.target.classList.add('vue-dec'); io.unobserve(x.target); } }), { rootMargin: '0px 0px -22% 0px', threshold: .12 });
+    zs.forEach(z => io.observe(z));
+  })();
   // v63 : formes de couleur de Swap aimantées (parallaxe à la souris, légèrement attirées par le curseur comme les briques du CHU)
   (() => {
     if (matchMedia('(prefers-reduced-motion: reduce)').matches || !matchMedia('(hover: hover) and (pointer: fine)').matches) return;
@@ -2290,8 +2317,8 @@ gl_FragColor=vec4(c,1.);}`;
     if (!ds.length) return;
     let mx = 0, my = 0, ax = null, ay = null, raf = 0, vu = false;
     const placer = () => { raf = 0; const r = zone.getBoundingClientRect(), sc = (r.top + r.height / 2 - innerHeight / 2) / innerHeight; let encore = false;
-      ds.forEach((el, i) => { const z = Z[i] || .6; let tx = mx * 110 * z, ty = my * 80 * z - sc * 110 * z;
-        if (ax !== null) { const cx = r.left + el.offsetLeft + el.offsetWidth / 2, cy = r.top + el.offsetTop + el.offsetHeight / 2, dx = ax - cx, dy = ay - cy, d = Math.hypot(dx, dy); if (d < 340) { const p = Math.min(46, (1 - d / 340) * d * .6); tx += dx / (d || 1) * p; ty += dy / (d || 1) * p; } }
+      ds.forEach((el, i) => { const z = Z[i] || .6; let tx = mx * 70 * z, ty = my * 50 * z - sc * 70 * z;
+        if (ax !== null) { const cx = r.left + el.offsetLeft + el.offsetWidth / 2, cy = r.top + el.offsetTop + el.offsetHeight / 2, dx = ax - cx, dy = ay - cy, d = Math.hypot(dx, dy); if (d < 340) { const p = Math.min(30, (1 - d / 340) * d * .5); tx += dx / (d || 1) * p; ty += dy / (d || 1) * p; } }
         el._x = (el._x || 0) + (tx - (el._x || 0)) * .14; el._y = (el._y || 0) + (ty - (el._y || 0)) * .14;
         if (Math.abs(tx - el._x) + Math.abs(ty - el._y) > .4) encore = true;
         el.style.translate = el._x.toFixed(1) + 'px ' + el._y.toFixed(1) + 'px'; });
@@ -2346,7 +2373,7 @@ gl_FragColor=vec4(c,1.);}`;
     const bk = document.getElementById('p-breakaway'), mps = bk ? [...bk.querySelectorAll('.mp')] : [];
     if (mps.length) {
       let raf = 0, ev = null;
-      const bouger = () => { raf = 0; mps.forEach((el, i) => { const r = el.getBoundingClientRect(), dx = ev.clientX - (r.left + r.width / 2), dy = ev.clientY - (r.top + r.height / 2), d = Math.hypot(dx, dy), f = Math.max(0, 1 - d / 520) * .32; el.style.translate = (dx * f).toFixed(1) + 'px ' + (dy * f).toFixed(1) + 'px'; el.style.scale = (1 + f * .35).toFixed(3); }); };
+      const bouger = () => { raf = 0; mps.forEach((el, i) => { const r = el.getBoundingClientRect(), dx = ev.clientX - (r.left + r.width / 2), dy = ev.clientY - (r.top + r.height / 2), d = Math.hypot(dx, dy), f = Math.max(0, 1 - d / 520) * .22; el.style.translate = (dx * f).toFixed(1) + 'px ' + (dy * f).toFixed(1) + 'px'; el.style.scale = (1 + f * .2).toFixed(3); }); };
       bk.addEventListener('pointermove', e => { ev = e; if (!raf) raf = requestAnimationFrame(bouger); }, { passive: true });
       bk.addEventListener('pointerleave', () => mps.forEach(el => { el.style.translate = ''; el.style.scale = ''; }));
     }
