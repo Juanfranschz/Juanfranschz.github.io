@@ -2,14 +2,14 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-/ML2Bh38aSfc7Gv3DC1ll8atVoqrRhzrStHr0X4mt/k=' 'sha256-udICB7mmf2tJVbsAoitvI7ZchEKD6xbjMFWq+ninhIU='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; media-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-/ML2Bh38aSfc7Gv3DC1ll8atVoqrRhzrStHr0X4mt/k=' 'sha256-qAYZbT7pyjkIRleAJe3XRaK8q+vo7HjGKcPbPNcLSAg='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; media-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Juan Cedeño Sánchez</title>
 <meta name="description" content="Juan Cedeño Sánchez: comunicación internacional, edición de vídeo y contenido para redes sociales. Showreel, proyectos y contacto. Busco prácticas de fin de máster de 6 meses a partir de finales de marzo de 2027, desde Toulouse.">
-<link rel="canonical" href="https://juan-cedeno.com/">
+<link rel="canonical" href="https://juan-cedeno.com/es/">
 <meta property="og:type" content="profile">
-<meta property="og:url" content="https://juan-cedeno.com/">
+<meta property="og:url" content="https://juan-cedeno.com/es/">
 <meta property="og:site_name" content="Juan Cedeño Sánchez">
 <meta property="og:locale" content="es_ES">
 <meta property="og:title" content="Juan Cedeño Sánchez · Comunicación internacional, edición de vídeo y contenido para redes sociales">
@@ -316,8 +316,9 @@ footer img{width:30px;height:30px}
 .deco.d1{width:180px;height:56px;background:#F0D038;top:56px;right:-40px;transform:rotate(-12deg)}
 .deco.d2{width:110px;height:110px;background:#30A0C8;bottom:-36px;left:-30px}
 .deco.d3{width:70px;height:70px;background:#80B050;bottom:120px;right:8%}
-.deco.d4{width:44px;height:44px;background:#E86088;top:36%;left:46%}
+.deco.d4{width:44px;height:44px;background:#E86088;top:1%;left:46%}
 @media(max-width:860px){.deco.d4{display:none}.deco.d1{top:24px}}
+@media(max-width:900px){.swap .deco.d2{left:-72px;bottom:-40px}}
 .moulin{--c-fond:var(--encre);--c-encre:var(--papier);--c-accent:#E8B530;--c-doux:#A39C91}
 .moulin h3{color:var(--papier)}
 .moulin .defi{color:#D8D2C8}
@@ -599,7 +600,7 @@ html.curs .curseur{display:block;position:fixed;left:0;top:0;z-index:70;pointer-
 .vi-tc{right:0;top:0;font-variant-numeric:tabular-nums;color:var(--encre)}
 .vi-info{left:50%;top:0;translate:-50% 0;white-space:nowrap}
 .vi-af{left:50%;top:50%;width:clamp(120px,22vw,300px);aspect-ratio:1.6;translate:-50% -50%;border:1.5px solid var(--or);border-radius:4px;opacity:0;scale:1.6}
-.intro.joue .vi-af{animation:af 1.5s var(--ease) .9s both}
+.intro.joue .vi-af{animation:af 1s var(--ease) .4s both}
 @keyframes af{0%{opacity:0;scale:1.6}30%{opacity:1;scale:1}55%{opacity:1;scale:1.04}62%{opacity:1;scale:1}100%{opacity:0;scale:1}}
 @keyframes clignote{to{visibility:hidden}}
 .intro.fini .viseur-intro,.intro.fini .iris,.intro.fini #passer{opacity:0;transition:opacity .25s}
@@ -1136,15 +1137,35 @@ html.lenis,html.lenis body{height:auto}
 .lenis.lenis-stopped{overflow:hidden}
 .ouverture.om+.bande-reel{position:relative;z-index:2;margin-top:-24vh;background:var(--papier)}
 @media(prefers-reduced-motion:reduce){.ouverture.om+.bande-reel{margin-top:0}}
+/* v62 : hero plus lisible, intro 1,5 s, écran de connexion lente */
+.ouverture.om h1{font-size:clamp(30px,3.7vw,56px);line-height:1.05}
+.om-g{max-width:700px}
+.om-ident{margin:0 0 24px;font-size:clamp(14px,1.1vw,16px);line-height:1.5;color:var(--doux)}
+.om-ident::first-line{font-weight:700;color:var(--encre)}
+.ouverture.om .ligne{margin-top:24px;font-size:clamp(17px,1.5vw,21px);color:var(--gris)}
+.ouverture.om .dispo{display:flex;align-items:flex-start;gap:12px;width:fit-content;max-width:54ch;margin-top:22px;padding:12px 16px;border:1px solid var(--filet);border-radius:14px;background:rgba(251,249,245,.85);color:var(--encre);font-size:clamp(14px,1.05vw,16px);line-height:1.5}
+.ouverture.om .dispo::before{content:"";flex:none;width:9px;height:9px;margin-top:.55em;border-radius:50%;background:#2E9E5B}
+.cta-hero{display:flex;flex-wrap:wrap;gap:12px;margin:22px 0 0}
+.cta-hero .btn{text-decoration:none}
+@media(max-width:640px){.ouverture.om h1{font-size:clamp(25px,7vw,29px)}.ouverture.om .dispo{margin-top:14px;padding:10px 12px;font-size:13px}.cta-hero{margin-top:14px;gap:10px}.cta-hero .btn{min-height:44px;padding:0 16px;font-size:15px}.om-ident{font-size:13px}}
+.intro-note{position:absolute;left:50%;bottom:clamp(64px,12vh,110px);translate:-50% 0;z-index:3;display:flex;flex-direction:column;align-items:center;gap:12px;width:min(90vw,420px);text-align:center;font:500 15px/1.45 var(--texte);color:var(--encre)}
+.intro-note p{margin:0}
+.intro-note[hidden],.intro-note button[hidden]{display:none}
+#recharger{min-height:44px;padding:0 20px;border:0;border-radius:12px;background:var(--encre);color:var(--papier);font:600 15px var(--texte);cursor:pointer}
+.intro.fini .intro-note{display:none}
+.deco{z-index:0}
 </style>
 </head>
 <body>
+<noscript><style>.intro{display:none!important}
+</style></noscript>
 
 <div class="intro" id="intro" aria-hidden="true">
   <div class="intro-cadre" id="intro-cadre"><video id="intro-video" src="../media/intro-logo.mp4" data-son="media/sons/intro.mp3" muted playsinline preload="auto"></video></div>
   <svg class="iris" viewBox="-100 -100 200 200" preserveAspectRatio="xMidYMid slice"><g><path fill-rule="evenodd" d="M-6000-6000H6000V6000H-6000ZM60 0L30 52L-30 52L-60 0L-30-52L30-52Z"/><path class="lames" d="M60 0L-30-52M30 52L30-52M-30 52L60 0M-60 0L30 52M-30-52L-30 52M30-52L-60 0"/></g></svg>
   <div class="viseur-intro"><span class="vi-rec">REC</span><span class="vi-tc" id="intro-tc">00:00:00:00</span><span class="vi-info">f/1.8 · 1/50 · ISO 400</span><span class="vi-af"></span></div>
   <button type="button" id="passer">Saltar</button>
+  <div class="intro-note" id="intro-note" role="status" hidden><p data-hors="Parece que no tienes conexión. Revisa tu conexión a internet.">Conexión lenta, la página está en camino…</p><button type="button" id="recharger" hidden>Recargar la página</button></div>
   <span class="compte" id="compte">100</span><span class="compte-ligne"><span id="compte-barre"></span></span>
 </div>
 
@@ -1174,6 +1195,7 @@ html.lenis,html.lenis body{height:auto}
             <h1 id="titre" class="entree d1">Ayudo a <em>empresas</em> y <em>asociaciones</em> <span class="h1-s"></span>a que su trabajo se vea, con <em>foto</em> y <em>vídeo</em>.</h1>
             <p class="ligne">Anuncios, testimonios y contenido para Instagram, TikTok y LinkedIn. Escribo el guion, grabo y monto.</p>
             <p class="dispo">Busco prácticas de 6 meses, de finales de marzo a septiembre de 2027, en Francia o en cualquier país de Europa. Estudio un máster en la Universidad Toulouse Jean Jaurès.</p>
+            <p class="cta-hero"><a class="btn" href="#showreel"><svg viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="9" fill="#F4F1EB"/><path d="M7 5.5l5 3.5-5 3.5z" fill="#1A1714"/></svg>Ver el showreel</a><a class="btn clair" href="#contact">Escríbeme</a></p>
           </div>
           <div class="reel scene om-portrait entree d3">
         <div class="ecran" tabindex="0" role="button" aria-label="Ampliar mi retrato">
@@ -1234,7 +1256,7 @@ html.lenis,html.lenis body{height:auto}
           </div>
           <div>
             <h3 id="t-solia">Explicar la fotobiomodulación a todo el mundo</h3>
-            <p class="defi">Durante mis prácticas en SOLIA, una start-up de Toulouse, llevé la comunicación sobre la fotobiomodulación, una terapia suave que usa la luz para activar los mecanismos naturales de reparación del cuerpo. Mi trabajo consistía en encontrar las palabras y las imágenes adecuadas para que alguien que nunca había oído hablar de ella entendiera de qué se trata.</p>
+            <p class="defi">Durante mis prácticas en SOLIA, una start-up de Toulouse, llevé la comunicación sobre la fotobiomodulación, que SOLIA presenta como una terapia suave que usa la luz para favorecer los mecanismos naturales de reparación del cuerpo. Mi trabajo consistía en encontrar las palabras y las imágenes adecuadas para que alguien que nunca había oído hablar de ella entendiera de qué se trata.</p>
             <ul class="fait">
               <li>Hice un anuncio para Meta de principio a fin, desde la idea hasta el montaje final.</li>
               <li>Grabé y monté testimonios para que las clientas contaran su experiencia con sus propias palabras.</li>
@@ -1281,7 +1303,7 @@ html.lenis,html.lenis body{height:auto}
       <svg class="croix-malte" aria-hidden="true" viewBox="0 0 100 100"><path fill="currentColor" d="M50 50 L28 6 L50 18 L72 6 Z M50 50 L94 28 L82 50 L94 72 Z M50 50 L72 94 L50 82 L28 94 Z M50 50 L6 72 L18 50 L6 28 Z"/></svg>
       <div class="malte-photos" aria-hidden="true"><figure class="mp mp1"><img src="../media/photos/voyage-la-valette-malte-m.jpg" alt="" loading="lazy" decoding="async"></figure><figure class="mp mp2"><img src="../media/malte-bus.jpg" alt="" loading="lazy" decoding="async"></figure><figure class="mp mp3"><img src="../media/malte-port.jpg" alt="" loading="lazy" decoding="async"></figure></div>
       <div class="wrap">
-        <header class="chap-tete"><img class="logo-client" src="../media/logos/breakaway.png" alt="Breakaway, Malta" width="223" height="60" loading="lazy" decoding="async"><p class="meta"><span class="ctx">Prácticas y luego freelance</span>Malta, de septiembre de 2024 a enero de 2025</p></header>
+        <header class="chap-tete"><img class="logo-client" src="../media/logos/breakaway.png" alt="Breakaway, Malta" width="223" height="60" loading="lazy" decoding="async"><p class="meta"><span class="ctx">Prácticas</span>Malta, de septiembre de 2024 a enero de 2025</p></header>
         <div class="cas">
           <div class="medias">
             <div class="avec-coulisse">
@@ -1531,7 +1553,7 @@ html.lenis,html.lenis body{height:auto}
         </div>
         <ul class="fiche">
           <li><span>Máster en Comunicación Internacional</span><span>UT2J, 2025-2027</span></li>
-          <li><span>Grado en Lenguas Extranjeras Aplicadas, con matrícula</span><span>Pau, 2022-2025</span></li>
+          <li><span>Grado en Lenguas Extranjeras Aplicadas, con distinción (mention très bien)</span><span>Pau, 2022-2025</span></li>
           <li><span>Español</span><span>lengua materna</span></li>
           <li><span>Francés y catalán</span><span>bilingüe</span></li>
           <li><span>Inglés</span><span>nivel C2</span></li>
@@ -1564,7 +1586,7 @@ html.lenis,html.lenis body{height:auto}
   <div class="wrap">
     <img src="../media/jc-monogramme-noir.svg" alt="Logo JC" loading="lazy" decoding="async">
     <span>© 2026 Juan Cedeño Sánchez, Toulouse</span>
-    <details class="legal"><summary>Aviso legal</summary><p>Web personal sin fines comerciales, gestionada por Juan Cedeño Sánchez desde Toulouse, Francia (datos de contacto más arriba). Alojamiento: GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, Estados Unidos. No usa cookies ni herramientas de analítica, y no recoge ningún dato. Los vídeos se publican con el permiso de las entidades y personas que aparecen en ellos y pertenecen a quienes los encargaron. La música es libre de derechos o se creó para cada proyecto. Las fuentes Archivo, Instrument Sans e Instrument Serif (licencia SIL OFL) están alojadas en esta web. Textos y fotos © Juan Cedeño Sánchez; no se permite su reproducción sin autorización. Para cualquier petición, incluida la retirada de contenido, escribe a la dirección de correo indicada más arriba.</p></details>
+    <details class="legal"><summary>Aviso legal</summary><p>Web personal para presentar mi trayectoria y mi búsqueda de prácticas, gestionada por Juan Cedeño Sánchez desde Toulouse, Francia (datos de contacto más arriba). Alojamiento: GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, Estados Unidos, que conserva registros técnicos (incluida la dirección IP de los visitantes) para prestar el servicio. Por mi parte, no hay cookies, ni analítica, ni datos cedidos a terceros; solo la intro recuerda en tu navegador, mientras dure la sesión, que ya se ha mostrado. Los vídeos y las fotos se publican con el permiso de las entidades y personas que aparecen en ellos; los vídeos pertenecen a quienes los encargaron. La música tiene una licencia que permite este uso o se creó para cada proyecto. Las fuentes Archivo, Instrument Sans e Instrument Serif (licencia SIL OFL) están alojadas en esta web. Las marcas y logos citados pertenecen a sus propietarios. Textos y fotos © Juan Cedeño Sánchez; no se permite su reproducción sin autorización. Para cualquier petición, incluidos el acceso, la rectificación o la retirada, escribe a la dirección de correo indicada más arriba.</p></details>
   </div>
 </footer>
 
@@ -1609,7 +1631,7 @@ html.lenis,html.lenis body{height:auto}
   let c0 = 0, cFin = 0, cVal = 100, cRaf = 0;
   const compter = now => {
     let v;
-    if (!cFin) v = 100 - 82 * (1 - Math.exp(-(now - c0) / 900));
+    if (!cFin) v = 100 - 82 * (1 - Math.exp(-(now - c0) / 450));
     else { const k = Math.min(1, (now - cFin) / 280); v = cVal * (1 - k); if (k < 1) cRaf = requestAnimationFrame(compter); else cRaf = 0; }
     if (!cFin) { cVal = v; cRaf = requestAnimationFrame(compter); }
     cpt.textContent = String(Math.round(v)).padStart(3, '0');
@@ -1628,7 +1650,7 @@ html.lenis,html.lenis body{height:auto}
   };
   // Seul son du site : un impact cinéma léger dont le coup tombe sur le flash. Le navigateur peut le bloquer au premier chargement (pas encore de clic) ; il joue toujours quand on rejoue l'intro.
   const sonIntro = new Audio(new URL(iv.dataset.son.replace(/^media\//, ''), iv.src).href); sonIntro.preload = 'auto'; sonIntro.volume = .55;
-  const jouerIntro = () => { try { sonIntro.currentTime = 0; const q = sonIntro.play(); if (q) q.catch(() => {}); } catch(e) {} intro.classList.remove('joue'); void intro.offsetWidth; intro.classList.add('joue'); };
+  const jouerIntro = () => { try { sonIntro.currentTime = .5; const q = sonIntro.play(); if (q) q.catch(() => {}); } catch(e) {} intro.classList.remove('joue'); void intro.offsetWidth; intro.classList.add('joue'); };
   const lancerCompte = () => { cancelAnimationFrame(cRaf); c0 = performance.now(); cFin = 0; cVal = 100; cRaf = requestAnimationFrame(compter); };
   const finirCompte = () => { if (!cFin) { cFin = performance.now(); cancelAnimationFrame(cRaf); cRaf = requestAnimationFrame(compter); } };
   const ouvrir = () => {
@@ -1644,13 +1666,18 @@ html.lenis,html.lenis body{height:auto}
     iv.playbackRate = 1.6; lancerCompte(); jouerIntro();
     const t0 = performance.now();
     const p = iv.play(); if (p) p.catch(ouvrir);
-    const pret = () => setTimeout(ouvrir, Math.max(0, 1900 - (performance.now() - t0)));
+    const pret = () => setTimeout(ouvrir, Math.max(0, 1500 - (performance.now() - t0)));
     if (document.readyState === 'complete') pret(); else addEventListener('load', pret, { once: true });
-    setTimeout(ouvrir, 4000);
+    // Connexion lente : l'intro reste en attente (compteur) puis prévient ; hors ligne : message, bouton. Ouverture forcée après 12 s.
+    const noteI = document.getElementById('intro-note'), rech = document.getElementById('recharger');
+    const prevenir = () => { if (fait) return; noteI.hidden = false; const p = noteI.firstElementChild; if (navigator.onLine === false) { p.textContent = p.dataset.hors; rech.hidden = false; } };
+    rech.addEventListener('click', () => location.reload());
+    setTimeout(prevenir, 4000); addEventListener('offline', prevenir); addEventListener('online', () => { noteI.hidden = true; });
+    setTimeout(ouvrir, 12000);
   }
   if (!calme) document.querySelector('.barre .logo img').addEventListener('click', () => {
     fait = false; intro.classList.remove('fini'); iv.currentTime = 0; iv.playbackRate = 1.6; lancerCompte(); jouerIntro();
-    iv.play().catch(ouvrir); setTimeout(ouvrir, 3400);
+    iv.play().catch(ouvrir); setTimeout(ouvrir, 1700);
   });
   const ra = document.getElementById('reel-apercu'), pb = document.getElementById('pause');
   const etat = joue => { pb.setAttribute('aria-pressed', String(!joue)); pb.innerHTML = joue ? '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2h3v12H4zM9 2h3v12H9z" fill="currentColor"/></svg>' : '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2l10 6-10 6z" fill="currentColor"/></svg>'; };

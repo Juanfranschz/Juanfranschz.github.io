@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-/ML2Bh38aSfc7Gv3DC1ll8atVoqrRhzrStHr0X4mt/k=' 'sha256-udICB7mmf2tJVbsAoitvI7ZchEKD6xbjMFWq+ninhIU='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; media-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-/ML2Bh38aSfc7Gv3DC1ll8atVoqrRhzrStHr0X4mt/k=' 'sha256-qAYZbT7pyjkIRleAJe3XRaK8q+vo7HjGKcPbPNcLSAg='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; media-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Juan Cedeño Sánchez</title>
@@ -316,8 +316,9 @@ footer img{width:30px;height:30px}
 .deco.d1{width:180px;height:56px;background:#F0D038;top:56px;right:-40px;transform:rotate(-12deg)}
 .deco.d2{width:110px;height:110px;background:#30A0C8;bottom:-36px;left:-30px}
 .deco.d3{width:70px;height:70px;background:#80B050;bottom:120px;right:8%}
-.deco.d4{width:44px;height:44px;background:#E86088;top:36%;left:46%}
+.deco.d4{width:44px;height:44px;background:#E86088;top:1%;left:46%}
 @media(max-width:860px){.deco.d4{display:none}.deco.d1{top:24px}}
+@media(max-width:900px){.swap .deco.d2{left:-72px;bottom:-40px}}
 .moulin{--c-fond:var(--encre);--c-encre:var(--papier);--c-accent:#E8B530;--c-doux:#A39C91}
 .moulin h3{color:var(--papier)}
 .moulin .defi{color:#D8D2C8}
@@ -599,7 +600,7 @@ html.curs .curseur{display:block;position:fixed;left:0;top:0;z-index:70;pointer-
 .vi-tc{right:0;top:0;font-variant-numeric:tabular-nums;color:var(--encre)}
 .vi-info{left:50%;top:0;translate:-50% 0;white-space:nowrap}
 .vi-af{left:50%;top:50%;width:clamp(120px,22vw,300px);aspect-ratio:1.6;translate:-50% -50%;border:1.5px solid var(--or);border-radius:4px;opacity:0;scale:1.6}
-.intro.joue .vi-af{animation:af 1.5s var(--ease) .9s both}
+.intro.joue .vi-af{animation:af 1s var(--ease) .4s both}
 @keyframes af{0%{opacity:0;scale:1.6}30%{opacity:1;scale:1}55%{opacity:1;scale:1.04}62%{opacity:1;scale:1}100%{opacity:0;scale:1}}
 @keyframes clignote{to{visibility:hidden}}
 .intro.fini .viseur-intro,.intro.fini .iris,.intro.fini #passer{opacity:0;transition:opacity .25s}
@@ -1136,15 +1137,35 @@ html.lenis,html.lenis body{height:auto}
 .lenis.lenis-stopped{overflow:hidden}
 .ouverture.om+.bande-reel{position:relative;z-index:2;margin-top:-24vh;background:var(--papier)}
 @media(prefers-reduced-motion:reduce){.ouverture.om+.bande-reel{margin-top:0}}
+/* v62 : hero plus lisible, intro 1,5 s, écran de connexion lente */
+.ouverture.om h1{font-size:clamp(30px,3.7vw,56px);line-height:1.05}
+.om-g{max-width:700px}
+.om-ident{margin:0 0 24px;font-size:clamp(14px,1.1vw,16px);line-height:1.5;color:var(--doux)}
+.om-ident::first-line{font-weight:700;color:var(--encre)}
+.ouverture.om .ligne{margin-top:24px;font-size:clamp(17px,1.5vw,21px);color:var(--gris)}
+.ouverture.om .dispo{display:flex;align-items:flex-start;gap:12px;width:fit-content;max-width:54ch;margin-top:22px;padding:12px 16px;border:1px solid var(--filet);border-radius:14px;background:rgba(251,249,245,.85);color:var(--encre);font-size:clamp(14px,1.05vw,16px);line-height:1.5}
+.ouverture.om .dispo::before{content:"";flex:none;width:9px;height:9px;margin-top:.55em;border-radius:50%;background:#2E9E5B}
+.cta-hero{display:flex;flex-wrap:wrap;gap:12px;margin:22px 0 0}
+.cta-hero .btn{text-decoration:none}
+@media(max-width:640px){.ouverture.om h1{font-size:clamp(25px,7vw,29px)}.ouverture.om .dispo{margin-top:14px;padding:10px 12px;font-size:13px}.cta-hero{margin-top:14px;gap:10px}.cta-hero .btn{min-height:44px;padding:0 16px;font-size:15px}.om-ident{font-size:13px}}
+.intro-note{position:absolute;left:50%;bottom:clamp(64px,12vh,110px);translate:-50% 0;z-index:3;display:flex;flex-direction:column;align-items:center;gap:12px;width:min(90vw,420px);text-align:center;font:500 15px/1.45 var(--texte);color:var(--encre)}
+.intro-note p{margin:0}
+.intro-note[hidden],.intro-note button[hidden]{display:none}
+#recharger{min-height:44px;padding:0 20px;border:0;border-radius:12px;background:var(--encre);color:var(--papier);font:600 15px var(--texte);cursor:pointer}
+.intro.fini .intro-note{display:none}
+.deco{z-index:0}
 </style>
 </head>
 <body>
+<noscript><style>.intro{display:none!important}
+</style></noscript>
 
 <div class="intro" id="intro" aria-hidden="true">
   <div class="intro-cadre" id="intro-cadre"><video id="intro-video" src="media/intro-logo.mp4" data-son="media/sons/intro.mp3" muted playsinline preload="auto"></video></div>
   <svg class="iris" viewBox="-100 -100 200 200" preserveAspectRatio="xMidYMid slice"><g><path fill-rule="evenodd" d="M-6000-6000H6000V6000H-6000ZM60 0L30 52L-30 52L-60 0L-30-52L30-52Z"/><path class="lames" d="M60 0L-30-52M30 52L30-52M-30 52L60 0M-60 0L30 52M-30-52L-30 52M30-52L-60 0"/></g></svg>
   <div class="viseur-intro"><span class="vi-rec">REC</span><span class="vi-tc" id="intro-tc">00:00:00:00</span><span class="vi-info">f/1.8 · 1/50 · ISO 400</span><span class="vi-af"></span></div>
   <button type="button" id="passer">Passer</button>
+  <div class="intro-note" id="intro-note" role="status" hidden><p data-hors="Vous semblez hors ligne. Vérifiez votre connexion.">Connexion lente, la page arrive…</p><button type="button" id="recharger" hidden>Recharger la page</button></div>
   <span class="compte" id="compte">100</span><span class="compte-ligne"><span id="compte-barre"></span></span>
 </div>
 
@@ -1174,6 +1195,7 @@ html.lenis,html.lenis body{height:auto}
             <h1 id="titre" class="entree d1">J’aide les <em>entreprises</em> et les <em>associations</em> <span class="h1-s"></span>à faire connaître leurs projets en <em>photo</em> et en <em>vidéo</em>.</h1>
             <p class="ligne">Pubs, témoignages et contenus pour Instagram, TikTok et LinkedIn, du script au montage.</p>
             <p class="dispo">Je cherche un stage de 6 mois, de fin mars à septembre 2027, en France ou en Europe. Master à l’Université Toulouse Jean Jaurès.</p>
+            <p class="cta-hero"><a class="btn" href="#showreel"><svg viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="9" fill="#F4F1EB"/><path d="M7 5.5l5 3.5-5 3.5z" fill="#1A1714"/></svg>Voir le showreel</a><a class="btn clair" href="#contact">Me contacter</a></p>
           </div>
           <div class="reel scene om-portrait entree d3">
         <div class="ecran" tabindex="0" role="button" aria-label="Agrandir mon portrait">
@@ -1234,7 +1256,7 @@ html.lenis,html.lenis body{height:auto}
           </div>
           <div>
             <h3 id="t-solia">Rendre la photobiomodulation accessible au grand public</h3>
-            <p class="defi">Pendant mon stage chez SOLIA, une start-up toulousaine, j’ai assuré la communication autour de la photobiomodulation, une thérapie douce qui utilise la lumière pour stimuler les mécanismes naturels de réparation du corps. Mon rôle était de trouver les mots et les images qui permettent à quelqu’un qui la découvre d’en comprendre le principe.</p>
+            <p class="defi">Pendant mon stage chez SOLIA, une start-up toulousaine, j’ai assuré la communication autour de la photobiomodulation, que SOLIA présente comme une thérapie douce qui utilise la lumière pour soutenir les mécanismes naturels de réparation du corps. Mon rôle était de trouver les mots et les images qui permettent à quelqu’un qui la découvre d’en comprendre le principe.</p>
             <ul class="fait">
               <li>J’ai conçu une publicité pour Meta, de l’idée initiale au montage final.</li>
               <li>J’ai filmé et monté des témoignages de clientes pour leur donner la parole sur leur expérience.</li>
@@ -1281,7 +1303,7 @@ html.lenis,html.lenis body{height:auto}
       <svg class="croix-malte" aria-hidden="true" viewBox="0 0 100 100"><path fill="currentColor" d="M50 50 L28 6 L50 18 L72 6 Z M50 50 L94 28 L82 50 L94 72 Z M50 50 L72 94 L50 82 L28 94 Z M50 50 L6 72 L18 50 L6 28 Z"/></svg>
       <div class="malte-photos" aria-hidden="true"><figure class="mp mp1"><img src="media/photos/voyage-la-valette-malte-m.jpg" alt="" loading="lazy" decoding="async"></figure><figure class="mp mp2"><img src="media/malte-bus.jpg" alt="" loading="lazy" decoding="async"></figure><figure class="mp mp3"><img src="media/malte-port.jpg" alt="" loading="lazy" decoding="async"></figure></div>
       <div class="wrap">
-        <header class="chap-tete"><img class="logo-client" src="media/logos/breakaway.png" alt="Breakaway, Malte" width="223" height="60" loading="lazy" decoding="async"><p class="meta"><span class="ctx">Stage, puis freelance</span>Malte, de septembre 2024 à janvier 2025</p></header>
+        <header class="chap-tete"><img class="logo-client" src="media/logos/breakaway.png" alt="Breakaway, Malte" width="223" height="60" loading="lazy" decoding="async"><p class="meta"><span class="ctx">Stage</span>Malte, de septembre 2024 à janvier 2025</p></header>
         <div class="cas">
           <div class="medias">
             <div class="avec-coulisse">
@@ -1564,7 +1586,7 @@ html.lenis,html.lenis body{height:auto}
   <div class="wrap">
     <img src="media/jc-monogramme-noir.svg" alt="Logo JC" loading="lazy" decoding="async">
     <span>© 2026 Juan Cedeño Sánchez, Toulouse</span>
-    <details class="legal"><summary>Mentions légales</summary><p>Site personnel et non commercial édité par Juan Cedeño Sánchez, Toulouse (contact ci-dessus). Hébergement : GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis. Aucun cookie, aucune mesure d’audience, aucune donnée collectée. Les vidéos sont présentées avec l’accord des structures et des personnes qui y apparaissent ; elles restent la propriété de leurs commanditaires. Musiques sous licence libre ou créées pour les projets. Polices Archivo, Instrument Sans et Instrument Serif (licence SIL OFL), hébergées sur ce site. Textes et photos © Juan Cedeño Sánchez, reproduction interdite sans accord. Pour toute demande, y compris de retrait, écrire à l’adresse e-mail ci-dessus.</p></details>
+    <details class="legal"><summary>Mentions légales</summary><p>Site personnel de présentation de mon parcours et de recherche de stage, édité par Juan Cedeño Sánchez, Toulouse (contact ci-dessus). Hébergement : GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis, qui conserve des journaux techniques (dont l’adresse IP des visiteurs) pour assurer le service. De mon côté, aucun cookie, aucune mesure d’audience et aucune donnée transmise à un tiers ; seule l’intro mémorise dans votre navigateur, le temps de la session, qu’elle a déjà été vue. Les vidéos et les photos sont présentées avec l’accord des structures et des personnes qui y apparaissent ; les vidéos restent la propriété de leurs commanditaires. Musiques sous licence autorisant cet usage ou créées pour les projets. Polices Archivo, Instrument Sans et Instrument Serif (licence SIL OFL), hébergées sur ce site. Les marques et logos cités appartiennent à leurs propriétaires. Textes et photos © Juan Cedeño Sánchez, reproduction interdite sans accord. Pour toute demande, y compris d’accès, de rectification ou de retrait, écrire à l’adresse e-mail ci-dessus.</p></details>
   </div>
 </footer>
 
@@ -1609,7 +1631,7 @@ html.lenis,html.lenis body{height:auto}
   let c0 = 0, cFin = 0, cVal = 100, cRaf = 0;
   const compter = now => {
     let v;
-    if (!cFin) v = 100 - 82 * (1 - Math.exp(-(now - c0) / 900));
+    if (!cFin) v = 100 - 82 * (1 - Math.exp(-(now - c0) / 450));
     else { const k = Math.min(1, (now - cFin) / 280); v = cVal * (1 - k); if (k < 1) cRaf = requestAnimationFrame(compter); else cRaf = 0; }
     if (!cFin) { cVal = v; cRaf = requestAnimationFrame(compter); }
     cpt.textContent = String(Math.round(v)).padStart(3, '0');
@@ -1628,7 +1650,7 @@ html.lenis,html.lenis body{height:auto}
   };
   // Seul son du site : un impact cinéma léger dont le coup tombe sur le flash. Le navigateur peut le bloquer au premier chargement (pas encore de clic) ; il joue toujours quand on rejoue l'intro.
   const sonIntro = new Audio(new URL(iv.dataset.son.replace(/^media\//, ''), iv.src).href); sonIntro.preload = 'auto'; sonIntro.volume = .55;
-  const jouerIntro = () => { try { sonIntro.currentTime = 0; const q = sonIntro.play(); if (q) q.catch(() => {}); } catch(e) {} intro.classList.remove('joue'); void intro.offsetWidth; intro.classList.add('joue'); };
+  const jouerIntro = () => { try { sonIntro.currentTime = .5; const q = sonIntro.play(); if (q) q.catch(() => {}); } catch(e) {} intro.classList.remove('joue'); void intro.offsetWidth; intro.classList.add('joue'); };
   const lancerCompte = () => { cancelAnimationFrame(cRaf); c0 = performance.now(); cFin = 0; cVal = 100; cRaf = requestAnimationFrame(compter); };
   const finirCompte = () => { if (!cFin) { cFin = performance.now(); cancelAnimationFrame(cRaf); cRaf = requestAnimationFrame(compter); } };
   const ouvrir = () => {
@@ -1644,13 +1666,18 @@ html.lenis,html.lenis body{height:auto}
     iv.playbackRate = 1.6; lancerCompte(); jouerIntro();
     const t0 = performance.now();
     const p = iv.play(); if (p) p.catch(ouvrir);
-    const pret = () => setTimeout(ouvrir, Math.max(0, 1900 - (performance.now() - t0)));
+    const pret = () => setTimeout(ouvrir, Math.max(0, 1500 - (performance.now() - t0)));
     if (document.readyState === 'complete') pret(); else addEventListener('load', pret, { once: true });
-    setTimeout(ouvrir, 4000);
+    // Connexion lente : l'intro reste en attente (compteur) puis prévient ; hors ligne : message, bouton. Ouverture forcée après 12 s.
+    const noteI = document.getElementById('intro-note'), rech = document.getElementById('recharger');
+    const prevenir = () => { if (fait) return; noteI.hidden = false; const p = noteI.firstElementChild; if (navigator.onLine === false) { p.textContent = p.dataset.hors; rech.hidden = false; } };
+    rech.addEventListener('click', () => location.reload());
+    setTimeout(prevenir, 4000); addEventListener('offline', prevenir); addEventListener('online', () => { noteI.hidden = true; });
+    setTimeout(ouvrir, 12000);
   }
   if (!calme) document.querySelector('.barre .logo img').addEventListener('click', () => {
     fait = false; intro.classList.remove('fini'); iv.currentTime = 0; iv.playbackRate = 1.6; lancerCompte(); jouerIntro();
-    iv.play().catch(ouvrir); setTimeout(ouvrir, 3400);
+    iv.play().catch(ouvrir); setTimeout(ouvrir, 1700);
   });
   const ra = document.getElementById('reel-apercu'), pb = document.getElementById('pause');
   const etat = joue => { pb.setAttribute('aria-pressed', String(!joue)); pb.innerHTML = joue ? '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2h3v12H4zM9 2h3v12H9z" fill="currentColor"/></svg>' : '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2l10 6-10 6z" fill="currentColor"/></svg>'; };
