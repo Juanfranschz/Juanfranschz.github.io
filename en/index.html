@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-/ML2Bh38aSfc7Gv3DC1ll8atVoqrRhzrStHr0X4mt/k=' 'sha256-qAYZbT7pyjkIRleAJe3XRaK8q+vo7HjGKcPbPNcLSAg='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; media-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-/ML2Bh38aSfc7Gv3DC1ll8atVoqrRhzrStHr0X4mt/k=' 'sha256-MFLo/Xh3EceGYOOJE+ANySGEU0nkRTxPtWCsSfEokOk='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; media-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Juan Cedeño Sánchez</title>
@@ -316,7 +316,7 @@ footer img{width:30px;height:30px}
 .deco.d1{width:180px;height:56px;background:#F0D038;top:56px;right:-40px;transform:rotate(-12deg)}
 .deco.d2{width:110px;height:110px;background:#30A0C8;bottom:-36px;left:-30px}
 .deco.d3{width:70px;height:70px;background:#80B050;bottom:120px;right:8%}
-.deco.d4{width:44px;height:44px;background:#E86088;top:1%;left:46%}
+.deco.d4{width:44px;height:44px;background:#E86088;top:7%;left:46%}
 @media(max-width:860px){.deco.d4{display:none}.deco.d1{top:24px}}
 @media(max-width:900px){.swap .deco.d2{left:-72px;bottom:-40px}}
 .moulin{--c-fond:var(--encre);--c-encre:var(--papier);--c-accent:#E8B530;--c-doux:#A39C91}
@@ -1195,7 +1195,7 @@ html.lenis,html.lenis body{height:auto}
             <h1 id="titre" class="entree d1">I help <em>companies</em> and <em>non-profits</em> <span class="h1-s"></span>get their work noticed through <em>photo</em> and <em>video</em>.</h1>
             <p class="ligne">Ads, client testimonials and content for Instagram, TikTok and LinkedIn. I write, shoot and edit.</p>
             <p class="dispo">I’m looking for a 6-month internship from late March to September 2027, in France or anywhere in Europe. Currently doing my master’s at Université Toulouse Jean Jaurès.</p>
-            <p class="cta-hero"><a class="btn" href="#showreel"><svg viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="9" fill="#F4F1EB"/><path d="M7 5.5l5 3.5-5 3.5z" fill="#1A1714"/></svg>Watch the showreel</a><a class="btn clair" href="#contact">Get in touch</a></p>
+            <p class="cta-hero"><a class="btn" href="#contact">Get in touch</a></p>
           </div>
           <div class="reel scene om-portrait entree d3">
         <div class="ecran" tabindex="0" role="button" aria-label="Enlarge my portrait">
@@ -2282,6 +2282,25 @@ gl_FragColor=vec4(c,1.);}`;
 
   // largeur de la barre de défilement (100vw l'inclut)
   (() => { const r = document.documentElement, m = () => r.style.setProperty('--sb', Math.max(0, innerWidth - r.clientWidth) + 'px'); m(); addEventListener('resize', m); })();
+  // v63 : formes de couleur de Swap aimantées (parallaxe à la souris, légèrement attirées par le curseur comme les briques du CHU)
+  (() => {
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches || !matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+    const zone = document.getElementById('p-swap'); if (!zone) return;
+    const ds = [...zone.querySelectorAll('.deco')], Z = [.5, .9, .6, .8];
+    if (!ds.length) return;
+    let mx = 0, my = 0, ax = null, ay = null, raf = 0, vu = false;
+    const placer = () => { raf = 0; const r = zone.getBoundingClientRect(), sc = (r.top + r.height / 2 - innerHeight / 2) / innerHeight; let encore = false;
+      ds.forEach((el, i) => { const z = Z[i] || .6; let tx = mx * 110 * z, ty = my * 80 * z - sc * 110 * z;
+        if (ax !== null) { const cx = r.left + el.offsetLeft + el.offsetWidth / 2, cy = r.top + el.offsetTop + el.offsetHeight / 2, dx = ax - cx, dy = ay - cy, d = Math.hypot(dx, dy); if (d < 340) { const p = Math.min(46, (1 - d / 340) * d * .6); tx += dx / (d || 1) * p; ty += dy / (d || 1) * p; } }
+        el._x = (el._x || 0) + (tx - (el._x || 0)) * .14; el._y = (el._y || 0) + (ty - (el._y || 0)) * .14;
+        if (Math.abs(tx - el._x) + Math.abs(ty - el._y) > .4) encore = true;
+        el.style.translate = el._x.toFixed(1) + 'px ' + el._y.toFixed(1) + 'px'; });
+      if (encore && vu) raf = requestAnimationFrame(placer); };
+    const dem = () => { if (vu && !raf) raf = requestAnimationFrame(placer); };
+    new IntersectionObserver(es => { vu = es[0].isIntersecting; dem(); }).observe(zone);
+    addEventListener('scroll', dem, { passive: true });
+    addEventListener('pointermove', e => { mx = e.clientX / innerWidth - .5; my = e.clientY / innerHeight - .5; const r = zone.getBoundingClientRect(); ax = e.clientX - r.left + r.left; ay = e.clientY; dem(); }, { passive: true });
+  })();
   // v49 : photos qui tombent de partout, éléments aimantés, briques du CHU
   (() => {
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
