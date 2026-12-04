@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-/ML2Bh38aSfc7Gv3DC1ll8atVoqrRhzrStHr0X4mt/k=' 'sha256-8FljXS+akJxtji3ez0m8wEvx1rUeyn1eX0ksMfw18po='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; media-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-/ML2Bh38aSfc7Gv3DC1ll8atVoqrRhzrStHr0X4mt/k=' 'sha256-w4ktdGLYxFvfPb6AYMk+JQK7ZjwJ7xvQ4a6+Du2UjNU='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; media-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Juan Cedeño Sánchez</title>
@@ -124,7 +124,7 @@ section{padding-block:clamp(56px,7vw,96px)}
 .ouverture .dispo{font-size:15px;color:var(--doux);margin-top:14px;max-width:52ch}
 .entree{opacity:0;transform:translateY(16px)}
 body.ouvert .entree{opacity:1;transform:none;transition:opacity .9s var(--ease),transform .9s var(--ease)}
-body.ouvert .d1{transition-delay:.1s}body.ouvert .d2{transition-delay:.2s}body.ouvert .d3{transition-delay:.3s}
+body.ouvert .entree.d1{transition-delay:.1s}body.ouvert .entree.d2{transition-delay:.2s}body.ouvert .entree.d3{transition-delay:.3s}
 .reel{position:relative;justify-self:center;width:min(100%,330px)}
 .reel.scene{width:min(100%,480px)}
 .reel.scene .ecran{cursor:default}
@@ -1153,7 +1153,7 @@ html.lenis,html.lenis body{height:auto}
 .intro-note[hidden],.intro-note button[hidden]{display:none}
 #recharger{min-height:44px;padding:0 20px;border:0;border-radius:12px;background:var(--encre);color:var(--papier);font:600 15px var(--texte);cursor:pointer}
 .intro.fini .intro-note{display:none}
-.deco{z-index:0}
+.deco{z-index:0;will-change:translate,rotate}
 
 /* v64 : entrées lentes des décors (briques du CHU, Matécito, Breakaway, Swap) */
 @keyframes entre{from{opacity:0;translate:var(--ex,0px) var(--ey,70px);scale:.55;rotate:var(--er,-10deg)}}
@@ -2309,24 +2309,28 @@ gl_FragColor=vec4(c,1.);}`;
     const io = new IntersectionObserver(es => es.forEach(x => { if (x.isIntersecting) { x.target.classList.add('vue-dec'); io.unobserve(x.target); } }), { rootMargin: '0px 0px -22% 0px', threshold: .12 });
     zs.forEach(z => io.observe(z));
   })();
-  // v63 : formes de couleur de Swap aimantées (parallaxe à la souris, légèrement attirées par le curseur comme les briques du CHU)
+  // v63 : formes de couleur de Swap aimantées (parallaxe à la souris, attirées par le curseur comme les briques du CHU)
   (() => {
     if (matchMedia('(prefers-reduced-motion: reduce)').matches || !matchMedia('(hover: hover) and (pointer: fine)').matches) return;
     const zone = document.getElementById('p-swap'); if (!zone) return;
     const ds = [...zone.querySelectorAll('.deco')], Z = [.5, .9, .6, .8];
     if (!ds.length) return;
-    let mx = 0, my = 0, ax = null, ay = null, raf = 0, vu = false;
-    const placer = () => { raf = 0; const r = zone.getBoundingClientRect(), sc = (r.top + r.height / 2 - innerHeight / 2) / innerHeight; let encore = false;
+    let mx = 0, my = 0, px = null, py = null, raf = 0, vu = false, base = [];
+    // positions de repos mesurées une seule fois (pas de lecture de mise en page à chaque image : c'était la cause des saccades)
+    const mesurer = () => { base = ds.map(el => ({ x: el.offsetLeft + el.offsetWidth / 2, y: el.offsetTop + el.offsetHeight / 2 })); };
+    const placer = () => { raf = 0; const r = zone.getBoundingClientRect(), sc = (r.top + r.height / 2 - innerHeight / 2) / innerHeight; let encore = false; const sortie = [];
       ds.forEach((el, i) => { const z = Z[i] || .6; let tx = mx * 190 * z, ty = my * 140 * z - sc * 170 * z;
-        if (ax !== null) { const cx = r.left + el.offsetLeft + el.offsetWidth / 2, cy = r.top + el.offsetTop + el.offsetHeight / 2, dx = ax - cx, dy = ay - cy, d = Math.hypot(dx, dy); if (d < 380) { const f = (1 - d / 380) * .6; tx += dx * f; ty += dy * f; } }
+        if (px !== null) { const dx = px - r.left - base[i].x, dy = py - r.top - base[i].y, d = Math.hypot(dx, dy); if (d < 380) { const f = (1 - d / 380) * .6; tx += dx * f; ty += dy * f; } }
         el._x = (el._x || 0) + (tx - (el._x || 0)) * .2; el._y = (el._y || 0) + (ty - (el._y || 0)) * .2;
         if (Math.abs(tx - el._x) + Math.abs(ty - el._y) > .4) encore = true;
-        el.style.translate = el._x.toFixed(1) + 'px ' + el._y.toFixed(1) + 'px'; el.style.rotate = ((i % 2 ? -1 : 1) * mx * 14 * z).toFixed(1) + 'deg'; });
+        sortie.push(el._x.toFixed(1) + 'px ' + el._y.toFixed(1) + 'px', ((i % 2 ? -1 : 1) * mx * 14 * z).toFixed(1) + 'deg'); });
+      ds.forEach((el, i) => { el.style.translate = sortie[2 * i]; el.style.rotate = sortie[2 * i + 1]; });
       if (encore && vu) raf = requestAnimationFrame(placer); };
     const dem = () => { if (vu && !raf) raf = requestAnimationFrame(placer); };
-    new IntersectionObserver(es => { vu = es[0].isIntersecting; dem(); }).observe(zone);
+    new IntersectionObserver(es => { vu = es[0].isIntersecting; if (vu) mesurer(); dem(); }).observe(zone);
+    addEventListener('resize', mesurer);
     addEventListener('scroll', dem, { passive: true });
-    addEventListener('pointermove', e => { mx = e.clientX / innerWidth - .5; my = e.clientY / innerHeight - .5; const r = zone.getBoundingClientRect(); ax = e.clientX - r.left + r.left; ay = e.clientY; dem(); }, { passive: true });
+    addEventListener('pointermove', e => { mx = e.clientX / innerWidth - .5; my = e.clientY / innerHeight - .5; px = e.clientX; py = e.clientY; dem(); }, { passive: true });
   })();
   // v49 : photos qui tombent de partout, éléments aimantés, briques du CHU
   (() => {
